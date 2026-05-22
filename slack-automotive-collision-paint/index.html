@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slack Automotive Collision &amp; Paint | Gasport, NY</title>
+  <style>
+    :root{
+      --forest:#1a4d38;--deep:#0f2d20;--copper:#c47a3a;--gold:#e8b86d;
+      --cream:#f9f5ec;--mist:#eef4f0;--ink:#122218;--muted:#5a7268;--line:#cdd9d0;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:system-ui,'Inter',sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden}
+    a{color:inherit;text-decoration:none}
+    img{display:block;max-width:100%}
+
+    /* ── HEADER ── */
+    header{
+      position:sticky;top:0;z-index:20;
+      display:flex;align-items:center;justify-content:space-between;gap:24px;
+      padding:14px clamp(18px,5vw,72px);
+      background:rgba(249,245,236,.95);backdrop-filter:blur(16px);
+      border-bottom:1px solid rgba(26,77,56,.15);
+    }
+    .brand{display:flex;align-items:center;gap:12px;font-weight:900;font-size:.97rem;letter-spacing:-.01em}
+    nav{display:flex;gap:24px;font-size:.88rem;color:var(--muted)}
+    nav a:hover{color:var(--forest)}
+    .hdr-phone{background:var(--forest);color:#fff;border-radius:6px;padding:10px 18px;font-weight:800;font-size:.88rem}
+
+    /* ── HERO ── */
+    .hero{min-height:88vh;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;background:var(--deep)}
+    .hero-visual{position:relative;min-height:520px;overflow:hidden}
+    .hero-visual img{width:100%;height:100%;object-fit:cover;filter:saturate(.85)}
+    .hero-visual::before{
+      content:'';position:absolute;inset:0;
+      background:linear-gradient(145deg,rgba(15,45,32,.7),transparent 60%);
+    }
+
+    /* Paint drip SVG overlay */
+    .paint-drips{
+      position:absolute;bottom:0;left:0;right:0;height:60%;
+      pointer-events:none;overflow:hidden;
+    }
+    .drip{
+      stroke-dasharray:300;stroke-dashoffset:300;
+      animation:drip-fall 1.8s ease-out forwards;
+    }
+    .drip:nth-child(2){animation-delay:.25s}
+    .drip:nth-child(3){animation-delay:.5s}
+    .drip:nth-child(4){animation-delay:.15s}
+    @keyframes drip-fall{to{stroke-dashoffset:0}}
+    .paint-pool{opacity:0;animation:pool-fill .6s ease forwards}
+    .paint-pool:nth-child(2){animation-delay:1.9s}
+    .paint-pool:nth-child(3){animation-delay:2.1s}
+    @keyframes pool-fill{to{opacity:1}}
+
+    .hero-copy{
+      padding:clamp(64px,9vw,120px) clamp(22px,5vw,72px);
+      display:flex;flex-direction:column;justify-content:center;
+      background:var(--cream);position:relative;
+    }
+    .eyebrow{color:var(--copper);font-size:.72rem;font-weight:900;text-transform:uppercase;letter-spacing:.12em;margin-bottom:20px;display:flex;align-items:center;gap:10px}
+    .eyebrow::before{content:'';display:block;width:28px;height:2px;background:var(--copper);border-radius:2px}
+    h1{font-size:clamp(2.6rem,6.5vw,5.5rem);line-height:.92;font-weight:900;letter-spacing:-.035em;max-width:12ch}
+    h1 em{color:var(--forest);font-style:normal}
+    .hero-p{margin:22px 0 34px;max-width:540px;color:var(--muted);line-height:1.72;font-size:1.03rem}
+    .btns{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{padding:14px 24px;border-radius:8px;font-weight:800;font-size:.92rem;display:inline-flex;align-items:center;gap:8px;transition:.2s}
+    .btn-primary{background:var(--forest);color:#fff;border:2px solid var(--forest)}
+    .btn-primary:hover{background:#1f6347}
+    .btn-outline{border:2px solid var(--forest);color:var(--forest)}
+    .btn-outline:hover{background:rgba(26,77,56,.06)}
+
+    /* Animated pinstripe at bottom of hero copy */
+    .pinstripe-wrap{margin-top:40px}
+    .pinstripe svg{width:100%;height:40px;overflow:visible}
+    .ps-line{stroke-dasharray:800;stroke-dashoffset:800;animation:ps-draw 2.4s ease-out .8s forwards}
+    @keyframes ps-draw{to{stroke-dashoffset:0}}
+
+    /* ── SERVICES ── */
+    #services{padding:clamp(56px,8vw,100px) clamp(20px,5vw,72px);background:var(--mist)}
+    .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:44px;flex-wrap:wrap}
+    .sec-label{font-size:.72rem;font-weight:900;text-transform:uppercase;letter-spacing:.12em;color:var(--copper);margin-bottom:10px}
+    h2{font-size:clamp(2rem,5vw,3.2rem);font-weight:900;letter-spacing:-.03em;line-height:1.05}
+    .sub{color:var(--muted);line-height:1.65;max-width:400px;font-size:.95rem}
+    .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .tile{
+      background:#fff;border:1px solid var(--line);border-radius:12px;padding:32px 26px;
+      position:relative;overflow:hidden;transition:box-shadow .25s;
+    }
+    .tile:hover{box-shadow:0 8px 32px rgba(26,77,56,.1)}
+    .tile-ico{width:46px;height:46px;color:var(--forest);margin-bottom:22px}
+    .tile h3{font-size:1.05rem;font-weight:800;margin-bottom:10px}
+    .tile p{color:var(--muted);font-size:.9rem;line-height:1.65}
+    /* Paint swatch accent */
+    .tile::after{
+      content:'';position:absolute;bottom:0;left:0;right:0;height:6px;
+      background:repeating-linear-gradient(90deg,var(--forest) 0 30px,var(--copper) 30px 38px,var(--gold) 38px 46px);
+    }
+
+    /* ── CLASSIC CARS ── */
+    #classic{
+      padding:clamp(56px,8vw,100px) clamp(20px,5vw,72px);
+      background:var(--deep);color:#fff;
+      display:grid;grid-template-columns:.95fr 1.05fr;gap:56px;align-items:center;
+    }
+    #classic .sec-label{color:var(--gold)}
+    #classic h2{color:#fff}
+    #classic .sub{color:#a8c4b8;max-width:480px;margin-top:14px;font-size:1rem}
+    .classic-points{margin-top:28px;display:grid;gap:14px}
+    .cp{display:flex;align-items:flex-start;gap:14px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+    .cp:last-child{border:none}
+    .cp-dot{width:8px;height:8px;border-radius:50%;background:var(--gold);flex-shrink:0;margin-top:6px}
+    .cp p{color:#c8ddd6;font-size:.92rem;line-height:1.6}
+    .photo-duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .photo-duo img{height:260px;width:100%;object-fit:cover;border-radius:10px}
+
+    /* ── CTA ── */
+    #contact{
+      padding:clamp(56px,8vw,100px) clamp(20px,5vw,72px);
+      background:var(--cream);border-top:1px solid var(--line);
+      display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center;
+    }
+    .cta-addr{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin-bottom:10px}
+    #contact h2{color:var(--ink)}
+    #contact .sub{color:var(--muted);margin-top:10px}
+    .cta-side{display:flex;flex-direction:column;gap:10px}
+
+    /* ── FOOTER ── */
+    footer{background:var(--deep);color:#7aab96;padding:28px clamp(20px,5vw,72px);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;font-size:.86rem}
+    footer strong{color:#fff}
+
+    @media(max-width:900px){
+      nav{display:none}
+      .hero{grid-template-columns:1fr}
+      .hero-visual{min-height:380px}
+      .grid3{grid-template-columns:1fr 1fr}
+      #classic{grid-template-columns:1fr}
+      .photo-duo{grid-template-columns:1fr 1fr}
+      #contact{grid-template-columns:1fr}
+    }
+    @media(max-width:560px){
+      .grid3,.photo-duo{grid-template-columns:1fr}
+      .hdr-phone{display:none}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#">
+      <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="6" fill="#1a4d38"/>
+        <path fill="#fff" d="M5 12h18l6 6v8H5V12Zm3 3v8h18v-5l-5-3H8Z"/>
+        <path fill="#c47a3a" d="M9 19h5a3 3 0 1 1-5 0Zm12 0h4a3 3 0 1 1-4 0Z"/>
+      </svg>
+      Slack Collision &amp; Paint
+    </a>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#classic">Classic Cars</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="hdr-phone" href="tel:7164801792">(716) 480-1792</a>
+  </header>
+
+  <section class="hero">
+    <div class="hero-visual">
+      <svg viewBox="0 0 700 500" preserveAspectRatio="xMidYMid slice" style="display:block;width:100%;height:100%;position:absolute;inset:0" aria-label="Classic car paint and restoration work">
+        <style>
+          .drp{animation:drip 3s ease-in-out infinite;transform-origin:top center}
+          .drp:nth-child(2){animation-delay:.8s}.drp:nth-child(3){animation-delay:1.6s}
+          @keyframes drip{0%{transform:scaleY(0);opacity:0}30%{transform:scaleY(.6);opacity:.9}70%{transform:scaleY(1);opacity:.7}100%{transform:scaleY(1.1);opacity:0}}
+        </style>
+        <defs>
+          <linearGradient id="sl-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0f1e14"/><stop offset="100%" stop-color="#0a1510"/></linearGradient>
+          <radialGradient id="sl-hl" cx="60%" cy="30%" r="50%"><stop offset="0%" stop-color="rgba(196,122,58,.12)"/><stop offset="100%" stop-color="transparent"/></radialGradient>
+        </defs>
+        <rect width="700" height="500" fill="url(#sl-bg)"/>
+        <rect width="700" height="500" fill="url(#sl-hl)"/>
+        <!-- floor -->
+        <rect y="400" width="700" height="100" fill="#08120e"/>
+        <line x1="0" y1="400" x2="700" y2="400" stroke="#162212" stroke-width="2"/>
+        <!-- classic muscle car (1960s profile) -->
+        <g transform="translate(60,180)">
+          <!-- long low body -->
+          <path d="M0 190 L0 140 L30 90 L70 60 L160 42 L400 34 L500 48 L560 90 L578 140 L578 190Z" fill="#14261e"/>
+          <!-- fastback roof -->
+          <path d="M90 140 L110 38 L300 28 L400 34 L420 62" fill="#0e1c18"/>
+          <path d="M90 140 L110 38 L300 28 L400 34 L420 62Z" fill="#101e18"/>
+          <!-- long hood styling -->
+          <path d="M420 48 L500 48 L560 90 L578 140 L420 140Z" fill="#182c20"/>
+          <!-- window -->
+          <path d="M106 136 L124 42 L220 34 L224 128Z" fill="#081814" opacity=".9"/>
+          <path d="M232 126 L230 34 L340 28 L360 52 L360 118Z" fill="#081814" opacity=".9"/>
+          <!-- chrome strip -->
+          <line x1="2" y1="160" x2="576" y2="160" stroke="#2a4030" stroke-width="3.5"/>
+          <!-- front grille -->
+          <path d="M558 92 L578 140 L590 140 L576 88Z" fill="#1e3428"/>
+          <g stroke="#c47a3a" stroke-width="1.5" opacity=".6">
+            <line x1="562" y1="100" x2="582" y2="100"/><line x1="566" y1="110" x2="586" y2="110"/>
+            <line x1="566" y1="120" x2="586" y2="120"/><line x1="562" y1="130" x2="582" y2="130"/>
+          </g>
+          <!-- headlight -->
+          <rect x="560" y="120" width="20" height="14" rx="4" fill="#e8c060" opacity=".4"/>
+          <!-- rear tail light -->
+          <rect x="0" y="128" width="14" height="30" rx="3" fill="#c47a3a" opacity=".5"/>
+          <!-- wheels - larger for muscle car -->
+          <circle cx="110" cy="205" r="52" fill="#0a1410"/>
+          <circle cx="110" cy="205" r="38" fill="#121e18"/>
+          <circle cx="110" cy="205" r="22" fill="#1a2a20"/>
+          <circle cx="110" cy="205" r="10" fill="#0a1410"/>
+          <g stroke="#2a4030" stroke-width="2" opacity=".5">
+            <line x1="110" y1="180" x2="110" y2="230"/><line x1="85" y1="205" x2="135" y2="205"/>
+            <line x1="92" y1="187" x2="128" y2="223"/><line x1="128" y1="187" x2="92" y2="223"/>
+          </g>
+          <circle cx="450" cy="205" r="52" fill="#0a1410"/>
+          <circle cx="450" cy="205" r="38" fill="#121e18"/>
+          <circle cx="450" cy="205" r="22" fill="#1a2a20"/>
+          <circle cx="450" cy="205" r="10" fill="#0a1410"/>
+          <g stroke="#2a4030" stroke-width="2" opacity=".5">
+            <line x1="450" y1="180" x2="450" y2="230"/><line x1="425" y1="205" x2="475" y2="205"/>
+            <line x1="432" y1="187" x2="468" y2="223"/><line x1="468" y1="187" x2="432" y2="223"/>
+          </g>
+        </g>
+        <!-- paint drips from top -->
+        <rect class="drp" x="180" y="0" width="16" height="120" rx="8" fill="#1a4d38" opacity=".8"/>
+        <rect class="drp" x="360" y="0" width="12" height="90" rx="6" fill="#c47a3a" opacity=".8"/>
+        <rect class="drp" x="520" y="0" width="14" height="105" rx="7" fill="#e8b86d" opacity=".7"/>
+        <!-- paint pool at bottom of drip -->
+        <ellipse cx="188" cy="116" rx="24" ry="8" fill="#1a4d38" opacity=".5"/>
+        <ellipse cx="366" cy="86" rx="18" ry="6" fill="#c47a3a" opacity=".5"/>
+        <ellipse cx="527" cy="100" rx="20" ry="7" fill="#e8b86d" opacity=".45"/>
+      </svg>
+      <!-- Animated paint drips -->
+      <svg class="paint-drips" viewBox="0 0 600 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <path class="drip" d="M80 0 Q82 60 78 120 Q76 180 84 240 Q88 280 82 320" fill="none" stroke="#c47a3a" stroke-width="12" stroke-linecap="round"/>
+        <path class="drip" d="M200 0 Q204 80 196 160 Q190 230 200 300" fill="none" stroke="#1a4d38" stroke-width="9" stroke-linecap="round"/>
+        <path class="drip" d="M340 0 Q344 70 336 140 Q330 200 340 260" fill="none" stroke="#e8b86d" stroke-width="11" stroke-linecap="round"/>
+        <path class="drip" d="M480 0 Q482 55 476 110 Q472 160 480 210" fill="none" stroke="#c47a3a" stroke-width="8" stroke-linecap="round"/>
+        <ellipse class="paint-pool" cx="81" cy="326" rx="22" ry="8" fill="#c47a3a" opacity="0"/>
+        <ellipse class="paint-pool" cx="200" cy="306" rx="18" ry="6" fill="#1a4d38" opacity="0" style="animation-delay:2.2s"/>
+        <ellipse class="paint-pool" cx="340" cy="267" rx="20" ry="7" fill="#e8b86d" opacity="0" style="animation-delay:2.4s"/>
+      </svg>
+    </div>
+    <div class="hero-copy">
+      <div class="eyebrow">Collision · Paint · Restoration · Gasport, NY</div>
+      <h1>Paint work with a <em>steady hand.</em></h1>
+      <p class="hero-p">Slack Automotive serves Gasport drivers with collision repair, precision paint matching, insurance coordination, and classic car restoration built around careful, unhurried craft.</p>
+      <div class="btns">
+        <a class="btn btn-primary" href="#contact">Request repair time</a>
+        <a class="btn btn-outline" href="#classic">Classic car work</a>
+      </div>
+      <div class="pinstripe-wrap">
+        <svg viewBox="0 0 540 40" aria-hidden="true">
+          <path class="ps-line" d="M0 28 C100 8 200 36 300 18 S440 6 540 22" fill="none" stroke="#c47a3a" stroke-width="4.5" stroke-linecap="round"/>
+          <path class="ps-line" d="M0 32 C100 14 200 40 300 24 S440 10 540 28" fill="none" stroke="#1a4d38" stroke-width="2.5" stroke-linecap="round" style="animation-delay:.2s"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="sec-head">
+      <div>
+        <div class="sec-label">What we do</div>
+        <h2>Collision &amp; paint expertise.</h2>
+      </div>
+      <p class="sub">A clear repair path from damage to delivery — explained before anything is touched.</p>
+    </div>
+    <div class="grid3">
+      <article class="tile">
+        <svg class="tile-ico" viewBox="0 0 48 48" fill="none">
+          <path fill="currentColor" d="M9 27h30l-5-11H14L9 27Zm1 4h28v9h-6v-4H16v4h-6v-9Z"/>
+        </svg>
+        <h3>Collision Repair</h3>
+        <p>Body alignment, panel replacement, repair planning, and delivery detail done with precision.</p>
+      </article>
+      <article class="tile">
+        <svg class="tile-ico" viewBox="0 0 48 48" fill="none">
+          <path fill="currentColor" d="M24 7c6 6 11 12 11 19a11 11 0 1 1-22 0C13 19 18 13 24 7Z"/>
+        </svg>
+        <h3>Paint Matching</h3>
+        <p>Blends, refinishing, restoration paint, and a finish that looks like it always belonged on the car.</p>
+      </article>
+      <article class="tile">
+        <svg class="tile-ico" viewBox="0 0 48 48" fill="none">
+          <path fill="currentColor" d="M12 9h24v6H12V9Zm0 11h24v20H12V20Zm6 4v12h12V24H18Z"/>
+        </svg>
+        <h3>Insurance Support</h3>
+        <p>Estimates, documentation, supplements, and direct communication with your carrier.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="classic">
+    <div>
+      <div class="sec-label">Classic car capable</div>
+      <h2>Restoration deserves a slower eye.</h2>
+      <p class="sub">We give classics the time and material decisions they deserve — from metal work and surface prep to paint choice and final finish.</p>
+      <div class="classic-points">
+        <div class="cp"><div class="cp-dot"></div><p>Metal work and panel fabrication for vehicles that can't use modern replacements</p></div>
+        <div class="cp"><div class="cp-dot"></div><p>Period-correct paint mixing, custom color matching, and multi-stage finishes</p></div>
+        <div class="cp"><div class="cp-dot"></div><p>Insurance documentation and coordination for agreed-value collector policies</p></div>
+        <div class="cp"><div class="cp-dot"></div><p>Project photos and build notes shared throughout the process</p></div>
+      </div>
+    </div>
+    <div class="photo-duo">
+      <svg style="display:block;width:100%;height:260px;border-radius:10px" viewBox="0 0 800 260" preserveAspectRatio="xMidYMid slice" aria-label="Classic car restoration">
+        <defs>
+          <linearGradient id="sac-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#d4cfc0"/><stop offset="100%" stop-color="#b8b0a0"/></linearGradient>
+          <linearGradient id="sac-car" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#c47a3a"/><stop offset="55%" stop-color="#8a4e18"/><stop offset="100%" stop-color="#5a3010"/></linearGradient>
+        </defs>
+        <style>
+          .sac-chrome{animation:sac-sh 3s ease-in-out infinite}
+          @keyframes sac-sh{0%,100%{opacity:.3}50%{opacity:.8}}
+        </style>
+        <rect width="800" height="260" fill="url(#sac-sky)"/>
+        <rect x="0" y="200" width="800" height="60" fill="#8a8070"/>
+        <line x1="0" y1="200" x2="800" y2="200" stroke="#706a60" stroke-width="1"/>
+        <!-- Muscle car silhouette - low, wide, 1967 fastback style -->
+        <!-- Body -->
+        <path d="M50 205 L50 150 Q52 128 100 115 L240 95 Q310 80 400 78 L570 82 Q660 86 700 115 L730 145 L740 175 L745 205Z" fill="url(#sac-car)"/>
+        <!-- Fastback roofline -->
+        <path d="M200 112 Q260 85 370 80 L510 80 Q600 82 640 102 L570 82 Q400 78 240 95Z" fill="#b06828"/>
+        <!-- Windshield -->
+        <path d="M215 108 L258 82 L470 80 L510 108Z" fill="#b8d0cc" fill-opacity=".6"/>
+        <path d="M215 108 L258 82 L268 84 L228 108Z" fill="#cce0dc" fill-opacity=".4"/>
+        <!-- Rear window -->
+        <path d="M520 82 L570 82 L640 102 L625 108 L520 108Z" fill="#b8d0cc" fill-opacity=".55"/>
+        <!-- Chrome trim line -->
+        <path class="sac-chrome" d="M52 168 L740 162" stroke="#e8e0c8" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <!-- Chrome bumper -->
+        <rect class="sac-chrome" x="42" y="185" width="50" height="8" rx="4" fill="#d8d0b8"/>
+        <rect class="sac-chrome" x="710" y="185" width="38" height="8" rx="4" fill="#d8d0b8"/>
+        <!-- Headlights -->
+        <ellipse class="sac-chrome" cx="62" cy="148" rx="20" ry="14" fill="#e8d8b0" fill-opacity=".8"/>
+        <ellipse cx="62" cy="148" rx="12" ry="8" fill="#f0e8c0"/>
+        <!-- Door lines -->
+        <line x1="340" y1="108" x2="348" y2="205" stroke="#6a3810" stroke-width="2"/>
+        <line x1="510" y1="108" x2="516" y2="205" stroke="#6a3810" stroke-width="2"/>
+        <!-- Wheels -->
+        <circle cx="175" cy="210" r="44" fill="#222"/><circle cx="175" cy="210" r="34" fill="#2a2820"/><circle cx="175" cy="210" r="22" fill="#333"/>
+        <circle class="sac-chrome" cx="175" cy="210" r="14" fill="#c8b880"/>
+        <line x1="175" y1="196" x2="175" y2="224" stroke="#888" stroke-width="1.5"/><line x1="161" y1="210" x2="189" y2="210" stroke="#888" stroke-width="1.5"/>
+        <circle cx="605" cy="210" r="44" fill="#222"/><circle cx="605" cy="210" r="34" fill="#2a2820"/><circle cx="605" cy="210" r="22" fill="#333"/>
+        <circle class="sac-chrome" cx="605" cy="210" r="14" fill="#c8b880"/>
+        <line x1="605" y1="196" x2="605" y2="224" stroke="#888" stroke-width="1.5"/><line x1="591" y1="210" x2="619" y2="210" stroke="#888" stroke-width="1.5"/>
+        <!-- "RESTORED" badge -->
+        <rect x="580" y="18" width="110" height="28" rx="5" fill="#1a4d38" fill-opacity=".85"/>
+        <text x="635" y="36" text-anchor="middle" fill="#e8b86d" font-size="11" font-weight="900" font-family="system-ui,sans-serif">RESTORED</text>
+      </svg>
+      <svg style="display:block;width:100%;height:260px;border-radius:10px" viewBox="0 0 800 260" preserveAspectRatio="xMidYMid slice" aria-label="Paint shop work">
+        <defs>
+          <radialGradient id="sap-mist" cx="50%" cy="40%" r="50%">
+            <stop offset="0%" stop-color="#c8e0d8" stop-opacity=".6"/>
+            <stop offset="100%" stop-color="#c8e0d8" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <style>
+          .sap-mist{animation:sap-puff 3s ease-in-out infinite}
+          .sap-mist:nth-child(2){animation-delay:.8s}.sap-mist:nth-child(3){animation-delay:1.6s}
+          @keyframes sap-puff{0%{transform:translateX(0)scale(1);opacity:0}20%{opacity:.7}80%{opacity:.4}100%{transform:translateX(-80px)scale(1.6);opacity:0}}
+          .sap-scan{animation:sap-mv 4s linear infinite}
+          @keyframes sap-mv{0%{transform:translateY(-100%)}100%{transform:translateY(1200%)}}
+        </style>
+        <!-- Paint booth walls -->
+        <rect width="800" height="260" fill="#1a4d38"/>
+        <rect x="0" y="0" width="800" height="260" fill="rgba(255,255,255,.04)"/>
+        <!-- Ceiling lights -->
+        <rect x="80" y="0" width="180" height="6" rx="3" fill="#f0ffe8" fill-opacity=".8"/>
+        <rect x="320" y="0" width="180" height="6" rx="3" fill="#f0ffe8" fill-opacity=".8"/>
+        <rect x="560" y="0" width="180" height="6" rx="3" fill="#f0ffe8" fill-opacity=".8"/>
+        <ellipse cx="170" cy="6" rx="120" ry="40" fill="white" fill-opacity=".06"/>
+        <ellipse cx="410" cy="6" rx="120" ry="40" fill="white" fill-opacity=".06"/>
+        <ellipse cx="650" cy="6" rx="120" ry="40" fill="white" fill-opacity=".06"/>
+        <!-- Floor line -->
+        <rect x="0" y="215" width="800" height="45" fill="#122218"/>
+        <line x1="0" y1="215" x2="800" y2="215" stroke="#3d7060" stroke-width="1.5"/>
+        <!-- Car body being painted -->
+        <path d="M140 218 L140 160 Q144 140 200 128 L350 108 Q420 96 500 94 L640 98 Q695 102 720 128 L738 155 L744 188 L748 218Z" fill="#2e4d3e"/>
+        <!-- Fresh green paint sheen -->
+        <path d="M140 218 L140 160 Q144 140 200 128 L350 108 Q420 96 500 94 L640 98 Q695 102 720 128 L738 155 L744 188 L748 218Z" fill="#3d8060" fill-opacity=".45"/>
+        <!-- Car roofline -->
+        <path d="M290 126 Q340 100 430 96 L540 95 Q618 96 660 112 L640 98 Q500 94 350 108Z" fill="#2e6050" fill-opacity=".8"/>
+        <!-- Windshield -->
+        <path d="M305 122 L348 100 L540 96 L575 122Z" fill="#88ccb8" fill-opacity=".35"/>
+        <!-- Spray gun arm (painter's hand) -->
+        <line x1="760" y1="80" x2="720" y2="140" stroke="#c8b090" stroke-width="8" stroke-linecap="round"/>
+        <ellipse cx="714" cy="148" rx="12" ry="8" fill="#b09078" transform="rotate(-30,714,148)"/>
+        <!-- Spray mist -->
+        <ellipse class="sap-mist" cx="690" cy="145" rx="80" ry="50" fill="url(#sap-mist)"/>
+        <ellipse class="sap-mist" cx="680" cy="130" rx="65" ry="40" fill="url(#sap-mist)"/>
+        <ellipse class="sap-mist" cx="700" cy="160" rx="70" ry="45" fill="url(#sap-mist)"/>
+        <!-- Scan line effect -->
+        <rect class="sap-scan" x="0" y="0" width="800" height="2" fill="rgba(180,255,200,.12)"/>
+        <!-- Booth grid lines -->
+        <line x1="200" y1="0" x2="200" y2="215" stroke="rgba(255,255,255,.04)" stroke-width="1"/>
+        <line x1="400" y1="0" x2="400" y2="215" stroke="rgba(255,255,255,.04)" stroke-width="1"/>
+        <line x1="600" y1="0" x2="600" y2="215" stroke="rgba(255,255,255,.04)" stroke-width="1"/>
+        <text x="30" y="248" fill="#e8b86d" font-size="11" font-weight="900" font-family="system-ui,sans-serif" fill-opacity=".8">PAINT BOOTH · IN PROGRESS</text>
+      </svg>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div>
+      <div class="cta-addr">8979 Ridge Rd, Gasport, NY</div>
+      <h2>Bring the damage. Leave with a plan.</h2>
+      <p class="sub">Call for collision repair, paint work, and restoration scheduling. We pick up.</p>
+    </div>
+    <div class="cta-side">
+      <a class="btn btn-primary" href="tel:7164801792">(716) 480-1792</a>
+      <a class="btn btn-outline" href="#services">View services</a>
+    </div>
+  </section>
+
+  <footer>
+    <strong>Slack Automotive Collision &amp; Paint</strong>
+    <span>8979 Ridge Rd, Gasport, NY &nbsp;·&nbsp; (716) 480-1792</span>
+    <span>Collision · Paint · Classic Restoration</span>
+  </footer>
+</body>
+</html>

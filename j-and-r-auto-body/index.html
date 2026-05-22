@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>J &amp; R Auto Body &amp; Repair | Shirley, NY</title>
+  <style>
+    :root {
+      --red:#dc2626; --amber:#f59e0b; --dark:#0d1117;
+      --surface:#161d28; --card:#1c2433; --border:rgba(255,255,255,.07);
+      --text:#f1f5f9; --muted:#94a3b8;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:system-ui,'Inter',sans-serif;background:var(--dark);color:var(--text);overflow-x:hidden}
+    a{color:inherit;text-decoration:none}
+    img{display:block;max-width:100%}
+
+    /* ── HEADER ── */
+    header{
+      position:sticky;top:0;z-index:20;
+      display:flex;align-items:center;justify-content:space-between;gap:24px;
+      padding:14px clamp(18px,5vw,72px);
+      background:rgba(13,17,23,.95);backdrop-filter:blur(16px);
+      border-bottom:1px solid rgba(220,38,38,.2);
+    }
+    .brand{display:flex;align-items:center;gap:12px;font-weight:900;font-size:1rem;letter-spacing:-.01em}
+    nav{display:flex;gap:26px;font-size:.88rem;color:var(--muted)}
+    nav a:hover{color:var(--amber)}
+    .hdr-cta{background:var(--red);color:#fff;border-radius:6px;padding:10px 18px;font-weight:800;font-size:.88rem;white-space:nowrap}
+
+    /* ── HERO ── */
+    .hero{
+      position:relative;min-height:90vh;overflow:hidden;
+      display:flex;align-items:center;
+      background:var(--dark);
+    }
+    .hero-texture{
+      position:absolute;inset:0;
+      background:
+        repeating-linear-gradient(108deg,transparent 0,transparent 78px,rgba(255,255,255,.018) 78px,rgba(255,255,255,.018) 80px),
+        repeating-linear-gradient(18deg,transparent 0,transparent 115px,rgba(255,255,255,.012) 115px,rgba(255,255,255,.012) 117px),
+        linear-gradient(148deg,#1a2232 0%,var(--dark) 70%);
+    }
+    .hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.22;mix-blend-mode:luminosity;filter:contrast(1.15)}
+    .hero-overlay{position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,17,23,.96) 0%,rgba(13,17,23,.7) 55%,rgba(13,17,23,.15) 100%)}
+
+    /* weld spark path */
+    .weld{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+    .weld-line{
+      stroke-dasharray:1100;stroke-dashoffset:1100;
+      animation:weld-draw 2.8s cubic-bezier(.4,0,.2,1) .6s forwards;
+    }
+    @keyframes weld-draw{to{stroke-dashoffset:0}}
+    .weld-glow{
+      stroke-dasharray:80 1020;stroke-dashoffset:1100;
+      animation:weld-draw 2.8s cubic-bezier(.4,0,.2,1) .6s forwards;
+      filter:blur(4px);
+    }
+
+    .hero-content{position:relative;z-index:2;padding:clamp(60px,9vw,110px) clamp(20px,6vw,80px);max-width:820px}
+    .eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--amber);font-size:.72rem;font-weight:900;text-transform:uppercase;letter-spacing:.12em;margin-bottom:22px}
+    .eyebrow::before{content:'';display:block;width:32px;height:2px;background:var(--amber);border-radius:2px}
+    h1{font-size:clamp(3rem,7.5vw,6.5rem);line-height:.91;font-weight:900;letter-spacing:-.04em;max-width:9ch}
+    h1 em{color:var(--red);font-style:normal;display:block}
+    .hero-p{margin:24px 0 36px;max-width:560px;color:#cbd5e1;line-height:1.72;font-size:1.05rem}
+    .btns{display:flex;gap:14px;flex-wrap:wrap}
+    .btn{padding:15px 26px;border-radius:8px;font-weight:800;font-size:.93rem;display:inline-flex;align-items:center;gap:8px;transition:.2s}
+    .btn-red{background:var(--red);color:#fff;border:2px solid var(--red)}
+    .btn-red:hover{background:#b91c1c}
+    .btn-ghost{border:2px solid rgba(255,255,255,.2);color:var(--text)}
+    .btn-ghost:hover{border-color:rgba(255,255,255,.45)}
+
+    .hero-stats{
+      position:absolute;bottom:0;right:0;
+      display:flex;align-items:stretch;
+      background:var(--surface);border-top:1px solid var(--border);border-left:1px solid var(--border);
+    }
+    .stat{padding:22px 32px;text-align:center;border-right:1px solid var(--border)}
+    .stat:last-child{border-right:none}
+    .stat strong{display:block;font-size:clamp(2rem,5vw,3rem);font-weight:900;line-height:1;color:var(--amber)}
+    .stat span{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-top:4px;display:block}
+
+    /* ── SERVICES ── */
+    #services{padding:clamp(56px,8vw,100px) clamp(20px,6vw,80px);background:var(--surface)}
+    .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:44px;flex-wrap:wrap}
+    .sec-label{font-size:.72rem;font-weight:900;text-transform:uppercase;letter-spacing:.12em;color:var(--red);margin-bottom:10px}
+    h2{font-size:clamp(2rem,5vw,3.4rem);font-weight:900;letter-spacing:-.03em;line-height:1.05}
+    .sub{color:var(--muted);line-height:1.65;max-width:400px;font-size:.95rem}
+    .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .svc{
+      background:var(--card);border:1px solid var(--border);border-radius:12px;
+      padding:30px 24px;position:relative;overflow:hidden;
+      transition:border-color .25s,transform .25s;
+    }
+    .svc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--red),var(--amber))}
+    .svc:hover{border-color:rgba(220,38,38,.35);transform:translateY(-3px)}
+    .svc-ico{width:44px;height:44px;color:var(--amber);margin-bottom:20px}
+    .svc h3{font-size:1rem;font-weight:800;margin-bottom:10px}
+    .svc p{color:var(--muted);font-size:.88rem;line-height:1.65}
+
+    /* ── PROCESS ── */
+    #process{padding:clamp(56px,8vw,100px) clamp(20px,6vw,80px);display:grid;grid-template-columns:1fr 1.55fr;gap:72px;align-items:start;background:var(--dark)}
+    .rating-wrap{}
+    .big-rating{font-size:clamp(5rem,13vw,8.5rem);font-weight:900;line-height:.88;letter-spacing:-.05em;color:var(--amber)}
+    .stars{display:flex;gap:5px;margin:14px 0 16px}
+    .stars svg{width:22px;height:22px;fill:var(--amber)}
+    .rating-note{color:var(--muted);font-size:.92rem;line-height:1.65;max-width:280px}
+    .steps{display:grid;gap:0}
+    .step{display:grid;grid-template-columns:60px 1fr;gap:20px;padding:26px 0;border-bottom:1px solid var(--border)}
+    .step:first-child{padding-top:0}
+    .step-n{
+      width:48px;height:48px;border-radius:10px;flex-shrink:0;
+      background:linear-gradient(135deg,var(--red),#991b1b);
+      display:grid;place-items:center;font-weight:900;font-size:1.05rem;
+    }
+    .step h3{font-size:1.05rem;font-weight:800;margin-bottom:8px}
+    .step p{color:var(--muted);font-size:.9rem;line-height:1.62}
+
+    /* ── GALLERY ── */
+    #gallery{padding:clamp(56px,8vw,100px) clamp(20px,6vw,80px);background:var(--surface)}
+    .pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .photo-card{border-radius:12px;overflow:hidden;position:relative;aspect-ratio:4/3;background:var(--card)}
+    .photo-card img{width:100%;height:100%;object-fit:cover}
+    .photo-label{
+      position:absolute;bottom:0;left:0;right:0;padding:20px 18px;
+      background:linear-gradient(transparent,rgba(0,0,0,.85));
+      display:flex;align-items:center;gap:10px;
+    }
+    .badge{font-size:.7rem;font-weight:900;text-transform:uppercase;letter-spacing:.08em;padding:4px 10px;border-radius:4px}
+    .badge-before{background:var(--red)}
+    .badge-after{background:#059669}
+    .photo-label span{font-size:.88rem;font-weight:700}
+
+    /* ── CTA ── */
+    #contact{
+      padding:clamp(56px,8vw,100px) clamp(20px,6vw,80px);
+      background:linear-gradient(135deg,var(--red) 0%,#7f1d1d 100%);
+      position:relative;overflow:hidden;
+    }
+    #contact::before{
+      content:'';position:absolute;inset:0;
+      background:repeating-linear-gradient(108deg,transparent 0,transparent 78px,rgba(255,255,255,.04) 78px,rgba(255,255,255,.04) 80px);
+    }
+    .cta-row{position:relative;z-index:1;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center}
+    .cta-addr{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:rgba(255,255,255,.65);margin-bottom:10px}
+    #contact h2{color:#fff}
+    #contact .sub{color:rgba(255,255,255,.75);max-width:520px;margin-top:10px}
+    .cta-btns{display:flex;flex-direction:column;gap:10px}
+    .btn-wh{background:#fff;color:var(--red);border:2px solid #fff;font-weight:800}
+    .btn-wh:hover{background:rgba(255,255,255,.9)}
+    .btn-wr{border:2px solid rgba(255,255,255,.45);color:#fff}
+
+    /* ── FOOTER ── */
+    footer{
+      background:#060a10;border-top:1px solid var(--border);
+      padding:28px clamp(20px,6vw,80px);
+      display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;
+      color:var(--muted);font-size:.86rem;
+    }
+    footer strong{color:var(--text)}
+
+    @media(max-width:900px){
+      nav{display:none}
+      .grid4{grid-template-columns:1fr 1fr}
+      #process{grid-template-columns:1fr}
+      .cta-row{grid-template-columns:1fr}
+      .hero-stats{position:static;border:none;background:transparent;padding:0 clamp(20px,6vw,80px) 40px;gap:24px}
+      .stat{background:var(--surface);border:1px solid var(--border);border-radius:8px;flex:1}
+    }
+    @media(max-width:560px){
+      .grid4,.pair{grid-template-columns:1fr}
+      .hdr-cta{display:none}
+      .hero-stats{flex-direction:row}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#">
+      <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="6" fill="#1c2433"/>
+        <path fill="#dc2626" d="M4 18h4l3-7h10l3 7h4v6h-4a3 3 0 0 1-6 0H11a3 3 0 0 1-6 0H4v-6Z"/>
+        <circle cx="10" cy="24" r="1.6" fill="#f59e0b"/>
+        <circle cx="22" cy="24" r="1.6" fill="#f59e0b"/>
+      </svg>
+      J&amp;R Auto Body
+    </a>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="hdr-cta" href="tel:6312817261">(631) 281-7261</a>
+  </header>
+
+  <section class="hero">
+    <div class="hero-texture"></div>
+    <svg class="hero-photo" viewBox="0 0 900 560" preserveAspectRatio="xMidYMid slice" aria-label="Auto body repair shop interior">
+      <style>
+        .jr-sp{animation:jr-spark 2s ease-in-out infinite;transform-origin:center}
+        .jr-sp:nth-child(2){animation-delay:.45s}.jr-sp:nth-child(3){animation-delay:.9s}.jr-sp:nth-child(4){animation-delay:1.35s}
+        @keyframes jr-spark{0%,100%{transform:scale(0);opacity:0}40%{transform:scale(1);opacity:1}70%{transform:scale(.5);opacity:.6}}
+      </style>
+      <defs>
+        <linearGradient id="jr-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#07101a"/><stop offset="100%" stop-color="#121e2e"/></linearGradient>
+        <radialGradient id="jr-l1" cx="22%" cy="0" r="36%"><stop offset="0%" stop-color="rgba(220,240,255,.13)"/><stop offset="100%" stop-color="transparent"/></radialGradient>
+        <radialGradient id="jr-l2" cx="74%" cy="0" r="36%"><stop offset="0%" stop-color="rgba(220,240,255,.10)"/><stop offset="100%" stop-color="transparent"/></radialGradient>
+      </defs>
+      <rect width="900" height="560" fill="url(#jr-bg)"/>
+      <rect width="900" height="560" fill="url(#jr-l1)"/>
+      <rect width="900" height="560" fill="url(#jr-l2)"/>
+      <!-- wall lines -->
+      <g opacity=".05" stroke="#fff" stroke-width="1"><line x1="0" y1="130" x2="900" y2="130"/><line x1="0" y1="220" x2="900" y2="220"/><line x1="0" y1="310" x2="900" y2="310"/></g>
+      <!-- floor -->
+      <rect y="440" width="900" height="120" fill="#09111c"/>
+      <line x1="0" y1="440" x2="900" y2="440" stroke="#18283c" stroke-width="2"/>
+      <!-- perspective grid -->
+      <g opacity=".1" stroke="#22364d" stroke-width="1">
+        <line x1="450" y1="440" x2="0" y2="560"/><line x1="450" y1="440" x2="150" y2="560"/>
+        <line x1="450" y1="440" x2="300" y2="560"/><line x1="450" y1="440" x2="600" y2="560"/>
+        <line x1="450" y1="440" x2="750" y2="560"/><line x1="450" y1="440" x2="900" y2="560"/>
+      </g>
+      <!-- lift posts -->
+      <rect x="198" y="300" width="14" height="148" rx="3" fill="#18283c"/>
+      <rect x="692" y="300" width="14" height="148" rx="3" fill="#18283c"/>
+      <!-- lift platform + amber glow -->
+      <rect x="186" y="384" width="532" height="18" rx="4" fill="#1c2c40"/>
+      <rect x="200" y="388" width="505" height="5" rx="2" fill="#f59e0b" opacity=".28"/>
+      <!-- car body -->
+      <g transform="translate(202,210)">
+        <path d="M14 168 L14 130 L46 72 L96 46 L252 38 L318 54 L368 130 L368 168Z" fill="#16223a"/>
+        <path d="M70 130 L104 40 L250 32 L290 68" fill="#0e1a2c"/>
+        <path d="M70 130 L104 40 L250 32 L290 68Z" fill="#101c30"/>
+        <path d="M84 126 L112 44 L196 37 L199 120Z" fill="#081220" opacity=".9"/>
+        <path d="M206 118 L204 37 L268 32 L282 66 L282 112Z" fill="#081220" opacity=".9"/>
+        <line x1="14" y1="158" x2="366" y2="158" stroke="#22364d" stroke-width="3"/>
+        <line x1="199" y1="50" x2="199" y2="168" stroke="#0c1824" stroke-width="3"/>
+        <rect x="356" y="140" width="16" height="24" rx="3" fill="#18283c"/>
+        <rect x="360" y="144" width="9" height="10" rx="2" fill="#dc2626" opacity=".5"/>
+        <rect x="8" y="145" width="10" height="18" rx="2" fill="#dc2626" opacity=".45"/>
+        <circle cx="76" cy="178" r="42" fill="#0a1220"/>
+        <circle cx="76" cy="178" r="30" fill="#131e2e"/>
+        <circle cx="76" cy="178" r="14" fill="#182436"/>
+        <circle cx="76" cy="178" r="6" fill="#08101c"/>
+        <g stroke="#22364d" stroke-width="1.5" opacity=".4">
+          <line x1="76" y1="157" x2="76" y2="199"/><line x1="55" y1="178" x2="97" y2="178"/>
+          <line x1="61" y1="163" x2="91" y2="193"/><line x1="61" y1="193" x2="91" y2="163"/>
+        </g>
+        <circle cx="304" cy="178" r="42" fill="#0a1220"/>
+        <circle cx="304" cy="178" r="30" fill="#131e2e"/>
+        <circle cx="304" cy="178" r="14" fill="#182436"/>
+        <circle cx="304" cy="178" r="6" fill="#08101c"/>
+        <g stroke="#22364d" stroke-width="1.5" opacity=".4">
+          <line x1="304" y1="157" x2="304" y2="199"/><line x1="283" y1="178" x2="325" y2="178"/>
+          <line x1="289" y1="163" x2="319" y2="193"/><line x1="289" y1="193" x2="319" y2="163"/>
+        </g>
+      </g>
+      <!-- fluorescent tubes -->
+      <rect x="55" y="0" width="6" height="65" fill="#1c2c40"/><rect x="25" y="62" width="72" height="10" rx="2" fill="rgba(220,240,255,.65)"/>
+      <rect x="625" y="0" width="6" height="65" fill="#1c2c40"/><rect x="595" y="62" width="72" height="10" rx="2" fill="rgba(220,240,255,.65)"/>
+      <!-- tool pegboard -->
+      <rect x="0" y="105" width="72" height="210" fill="#0c1828" opacity=".9"/>
+      <g opacity=".3" stroke="#22364d" stroke-width="2">
+        <line x1="12" y1="138" x2="60" y2="138"/><line x1="12" y1="162" x2="60" y2="162"/>
+        <path d="M16 200 C14 190 11 186 14 181 C17 176 23 177 24 182 L42 200 C45 196 50 197 52 202 C54 207 51 212 47 211 L29 193 C27 196 20 200 16 200Z" fill="#22364d"/>
+      </g>
+      <!-- animated sparks -->
+      <g transform="translate(568,360)">
+        <circle class="jr-sp" r="5" fill="#f59e0b"/>
+        <circle class="jr-sp" cx="14" cy="-10" r="4" fill="#fbbf24"/>
+        <circle class="jr-sp" cx="-12" cy="-14" r="3" fill="#dc2626"/>
+        <circle class="jr-sp" cx="20" cy="8" r="3.5" fill="#f59e0b"/>
+      </g>
+      <ellipse cx="568" cy="362" rx="24" ry="9" fill="#f59e0b" opacity=".2"/>
+    </svg>
+    <div class="hero-overlay"></div>
+
+    <!-- Animated weld spark path -->
+    <svg class="weld" viewBox="0 0 1440 810" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="wg" x1="0" x2="1">
+          <stop offset="0%" stop-color="transparent"/>
+          <stop offset="60%" stop-color="#f59e0b" stop-opacity=".5"/>
+          <stop offset="85%" stop-color="#f59e0b"/>
+          <stop offset="100%" stop-color="#dc2626"/>
+        </linearGradient>
+      </defs>
+      <path class="weld-line" d="M-100 600 C200 480 380 620 620 500 S900 360 1200 440 S1380 510 1540 460"
+        fill="none" stroke="url(#wg)" stroke-width="2.5" stroke-linecap="round"/>
+      <path class="weld-glow" d="M-100 600 C200 480 380 620 620 500 S900 360 1200 440 S1380 510 1540 460"
+        fill="none" stroke="#f59e0b" stroke-width="8" stroke-linecap="round" opacity=".4"/>
+    </svg>
+
+    <div class="hero-content">
+      <div class="eyebrow">24-hour towing · Collision repair · Shirley, NY</div>
+      <h1>Body work done <em>right.</em></h1>
+      <p class="hero-p">Decades of collision repair, insurance handling, mechanical service, and round-the-clock towing — all from one trusted Shirley shop. Straight answers from intake to keys.</p>
+      <div class="btns">
+        <a class="btn btn-red" href="#contact">Start an estimate</a>
+        <a class="btn btn-ghost" href="#services">View services</a>
+      </div>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat"><strong>5.0</strong><span>Google Rating</span></div>
+      <div class="stat"><strong>24h</strong><span>Towing</span></div>
+      <div class="stat"><strong>30+</strong><span>Years serving</span></div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="sec-head">
+      <div>
+        <div class="sec-label">What we do</div>
+        <h2>Collision, repair &amp; towing.</h2>
+      </div>
+      <p class="sub">Fast answers, fair estimates, and real workmanship after a stressful day on the road.</p>
+    </div>
+    <div class="grid4">
+      <article class="svc">
+        <svg class="svc-ico" viewBox="0 0 48 48" fill="none">
+          <path fill="currentColor" d="M8 28h32l-5-12H13L8 28Zm2 4v8h6v-3h16v3h6v-8H10Zm6 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm16 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/>
+        </svg>
+        <h3>Collision Repair</h3>
+        <p>Panel work, frame alignment, paint matching, and finish detail — all handled in house.</p>
+      </article>
+      <article class="svc">
+        <svg class="svc-ico" viewBox="0 0 48 48" fill="none">
+          <path fill="currentColor" d="M35 9l5 5-9 9-5-5 9-9ZM8 40l13-13 5 5-13 13H8v-5Z"/>
+        </svg>
+        <h3>Insurance Estimates</h3>
+        <p>Photo intake, supplements, and a repair plan explained in plain terms before you sign anything.</p>
+      </article>
+      <article class="svc">
+        <svg class="svc-ico" viewBox="0 0 48 48" fill="none">
+          <path fill="currentColor" d="M22 7h4v4l5 2v4l-4-1v14l4-1v4l-5 2v4h-4v-4l-5-2v-4l4 1V16l-4 1V13l5-2V7Z"/>
+        </svg>
+        <h3>Mechanical Repair</h3>
+        <p>Routine service, diagnostics, brakes, fluids, and full road-readiness checks.</p>
+      </article>
+      <article class="svc">
+        <svg class="svc-ico" viewBox="0 0 48 48" fill="none">
+          <path fill="currentColor" d="M8 30h20l7-9 4 3-9 12H8v-6Zm1 7h8v6H9v-6Zm20 0h8v6h-8v-6Z"/>
+        </svg>
+        <h3>24-Hour Towing</h3>
+        <p>Round-the-clock response for breakdowns, accidents, and roadside emergencies.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="rating-wrap">
+      <div class="sec-label">Our reputation</div>
+      <div class="big-rating">5.0</div>
+      <div class="stars">
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </div>
+      <p class="rating-note">Highly rated on Google Maps. Decades serving Shirley drivers who need real answers, not runaround.</p>
+    </div>
+    <div>
+      <div class="sec-label">How it works</div>
+      <h2 style="margin-bottom:32px">From damage to delivery — clearly.</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-n">1</div>
+          <div><h3>Document</h3><p>Photos, VIN, symptoms, and insurance info captured at intake — nothing left to memory or guesswork.</p></div>
+        </div>
+        <div class="step">
+          <div class="step-n">2</div>
+          <div><h3>Estimate</h3><p>You get a clear repair path with timing, parts context, and cost breakdown before anything moves.</p></div>
+        </div>
+        <div class="step">
+          <div class="step-n">3</div>
+          <div><h3>Repair</h3><p>Body, paint, mechanical, and road test all handled in one place. One shop, one conversation.</p></div>
+        </div>
+        <div class="step">
+          <div class="step-n">4</div>
+          <div><h3>Deliver</h3><p>Final walk-through with you, no surprises on the bill, and keys back in your hand with documentation.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="sec-head">
+      <div>
+        <div class="sec-label">Our work</div>
+        <h2>Restored with intention.</h2>
+      </div>
+      <p class="sub">Every vehicle leaves the shop in better condition than it arrived. That is the standard.</p>
+    </div>
+    <div class="pair">
+      <div class="photo-card">
+        <svg style="display:block;width:100%;height:100%" viewBox="0 0 900 700" preserveAspectRatio="xMidYMid slice" aria-label="Vehicle before repair - collision damage">
+          <defs>
+            <linearGradient id="jrb-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#16202e"/><stop offset="100%" stop-color="#0d1117"/></linearGradient>
+          </defs>
+          <style>
+            .jrb-warn{animation:jrb-blink 1.8s ease-in-out infinite}
+            @keyframes jrb-blink{0%,100%{opacity:.15}50%{opacity:.85}}
+            .jrb-shard{animation:jrb-drift 5s ease-in-out infinite;transform-origin:center}
+            .jrb-shard:nth-child(2){animation-delay:1.2s}.jrb-shard:nth-child(3){animation-delay:2.5s}
+            @keyframes jrb-drift{0%,100%{transform:translateY(0)rotate(0deg)}50%{transform:translateY(-9px)rotate(6deg)}}
+          </style>
+          <rect width="900" height="700" fill="url(#jrb-bg)"/>
+          <rect x="0" y="500" width="900" height="200" fill="#0e141c"/>
+          <line x1="0" y1="500" x2="900" y2="500" stroke="#222d3a" stroke-width="1"/>
+          <ellipse cx="240" cy="518" rx="190" ry="16" fill="#dc2626" fill-opacity=".07"/>
+          <rect x="18" y="18" width="100" height="32" rx="5" fill="#dc2626"/>
+          <text x="68" y="39" text-anchor="middle" fill="#fff" font-size="13" font-weight="900" font-family="system-ui,sans-serif">BEFORE</text>
+          <g class="jrb-warn" transform="translate(806,65)">
+            <polygon points="0,-28 24,20 -24,20" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linejoin="round"/>
+            <text y="15" text-anchor="middle" fill="#f59e0b" font-size="20" font-weight="900" font-family="sans-serif">!</text>
+          </g>
+          <!-- Car body -->
+          <path d="M80 500 L80 395 Q85 345 165 318 L320 288 Q400 260 490 258 L665 268 Q735 274 765 310 L785 355 L798 430 L805 500Z" fill="#2a3548"/>
+          <path d="M265 315 Q305 272 408 256 L568 252 Q645 253 690 272 L665 268 Q590 262 490 258 Q400 260 320 288Z" fill="#1f2d3f"/>
+          <!-- Cracked windshield -->
+          <path d="M282 312 L322 268 L553 262 L591 312Z" fill="#1a2840" fill-opacity=".9"/>
+          <line x1="400" y1="266" x2="310" y2="312" stroke="#88aacc" stroke-width="1.5" stroke-opacity=".6"/>
+          <line x1="400" y1="266" x2="370" y2="290" stroke="#88aacc" stroke-width="1" stroke-opacity=".5"/>
+          <line x1="400" y1="266" x2="444" y2="312" stroke="#88aacc" stroke-width="1" stroke-opacity=".45"/>
+          <line x1="355" y1="274" x2="330" y2="312" stroke="#88aacc" stroke-width=".8" stroke-opacity=".4"/>
+          <path d="M618 270 L658 270 Q680 274 698 296 L685 312 L614 312Z" fill="#1a2840" fill-opacity=".85"/>
+          <line x1="365" y1="315" x2="375" y2="500" stroke="#1a2032" stroke-width="3"/>
+          <line x1="545" y1="310" x2="555" y2="500" stroke="#1a2032" stroke-width="3"/>
+          <!-- Crumpled front end -->
+          <path d="M80 395 Q52 376 48 408 Q44 435 84 462 L80 500" fill="#212e42"/>
+          <path d="M85 368 Q60 356 56 390 Q52 418 86 438" fill="none" stroke="#dc2626" stroke-width="2" stroke-opacity=".5" stroke-linecap="round"/>
+          <ellipse cx="86" cy="402" rx="22" ry="14" fill="#000" fill-opacity=".4"/>
+          <ellipse cx="80" cy="442" rx="18" ry="10" fill="#000" fill-opacity=".38"/>
+          <path d="M85 358 Q132 338 222 328" fill="none" stroke="#dc4040" stroke-width="2.5" stroke-linecap="round" stroke-opacity=".45"/>
+          <path d="M88 376 Q148 356 212 350" fill="none" stroke="#dc4040" stroke-width="1.5" stroke-linecap="round" stroke-opacity=".3"/>
+          <ellipse cx="302" cy="428" rx="52" ry="26" fill="#000" fill-opacity=".3"/>
+          <ellipse cx="482" cy="410" rx="36" ry="18" fill="#000" fill-opacity=".18"/>
+          <!-- Broken headlight -->
+          <ellipse cx="90" cy="368" rx="16" ry="11" fill="#1a1a28"/>
+          <line x1="80" y1="360" x2="100" y2="376" stroke="#555" stroke-width="1.5"/>
+          <line x1="80" y1="376" x2="100" y2="360" stroke="#555" stroke-width="1.5"/>
+          <!-- Wheels -->
+          <circle cx="212" cy="506" r="50" fill="#0e0e16"/><circle cx="212" cy="506" r="38" fill="#181820"/><circle cx="212" cy="506" r="25" fill="#222"/>
+          <circle cx="666" cy="506" r="48" fill="#0e0e16"/><circle cx="666" cy="506" r="36" fill="#181820"/><circle cx="666" cy="506" r="23" fill="#222"/>
+          <ellipse cx="212" cy="528" rx="50" ry="11" fill="#000" fill-opacity=".45"/>
+          <!-- Debris -->
+          <g class="jrb-shard" transform="translate(145,455)"><polygon points="0,-5 5,3 -5,3" fill="#f59e0b" fill-opacity=".7"/></g>
+          <g class="jrb-shard" transform="translate(170,440)"><rect x="-4" y="-3" width="8" height="5" rx="1" fill="#888" fill-opacity=".6" transform="rotate(20)"/></g>
+          <g class="jrb-shard" transform="translate(120,462)"><circle r="3" fill="#aaa" fill-opacity=".5"/></g>
+        </svg>
+        <div class="photo-label"><span class="badge badge-before">Before</span><span>Intake condition</span></div>
+      </div>
+      <div class="photo-card">
+        <svg style="display:block;width:100%;height:100%" viewBox="0 0 900 700" preserveAspectRatio="xMidYMid slice" aria-label="Vehicle after repair - showroom condition">
+          <defs>
+            <linearGradient id="jra-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0d1117"/><stop offset="100%" stop-color="#060a10"/></linearGradient>
+            <linearGradient id="jra-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#c82020"/><stop offset="45%" stop-color="#9a1515"/><stop offset="100%" stop-color="#660e0e"/></linearGradient>
+            <linearGradient id="jra-sweep" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="white" stop-opacity="0"/>
+              <stop offset="48%" stop-color="white" stop-opacity="0"/>
+              <stop offset="50%" stop-color="white" stop-opacity=".75"/>
+              <stop offset="52%" stop-color="white" stop-opacity="0"/>
+              <stop offset="100%" stop-color="white" stop-opacity="0"/>
+            </linearGradient>
+            <clipPath id="jra-clip"><path d="M80 500 L80 395 Q85 345 165 318 L320 288 Q400 260 490 258 L665 268 Q735 274 765 310 L785 355 L798 430 L805 500Z"/></clipPath>
+          </defs>
+          <style>
+            .jra-sw{animation:jra-sweep 2.6s ease-in-out infinite}
+            @keyframes jra-sweep{0%{transform:translateX(-700px)}100%{transform:translateX(700px)}}
+            .jra-star{animation:jra-twk 2.5s ease-in-out infinite;transform-origin:center}
+            .jra-star:nth-child(2){animation-delay:.8s}.jra-star:nth-child(3){animation-delay:1.6s}
+            @keyframes jra-twk{0%,100%{opacity:0;transform:scale(0)}50%{opacity:1;transform:scale(1)}}
+            .jra-fl{animation:jra-flp 3s ease-in-out infinite}
+            @keyframes jra-flp{0%,100%{fill-opacity:.08}50%{fill-opacity:.18}}
+          </style>
+          <rect width="900" height="700" fill="url(#jra-bg)"/>
+          <!-- Showroom floor -->
+          <rect x="0" y="490" width="900" height="210" fill="#080a10"/>
+          <line x1="0" y1="490" x2="900" y2="490" stroke="#1a2030" stroke-width="1"/>
+          <line x1="180" y1="490" x2="180" y2="700" stroke="#12181e" stroke-width=".5"/>
+          <line x1="360" y1="490" x2="360" y2="700" stroke="#12181e" stroke-width=".5"/>
+          <line x1="540" y1="490" x2="540" y2="700" stroke="#12181e" stroke-width=".5"/>
+          <line x1="720" y1="490" x2="720" y2="700" stroke="#12181e" stroke-width=".5"/>
+          <ellipse class="jra-fl" cx="445" cy="508" rx="310" ry="20" fill="#c82020"/>
+          <!-- AFTER badge -->
+          <rect x="18" y="18" width="92" height="32" rx="5" fill="#16a34a"/>
+          <text x="64" y="39" text-anchor="middle" fill="#fff" font-size="13" font-weight="900" font-family="system-ui,sans-serif">AFTER</text>
+          <!-- Car body pristine red -->
+          <path d="M80 500 L80 395 Q85 345 165 318 L320 288 Q400 260 490 258 L665 268 Q735 274 765 310 L785 355 L798 430 L805 500Z" fill="url(#jra-body)"/>
+          <path d="M265 315 Q305 272 408 256 L568 252 Q645 253 690 272 L665 268 Q590 262 490 258 Q400 260 320 288Z" fill="#cc2a2a"/>
+          <path d="M82 400 Q300 378 560 372 Q700 375 795 392" fill="none" stroke="#e04444" stroke-width="1.5" stroke-opacity=".4"/>
+          <!-- Windshield -->
+          <path d="M282 312 L322 268 L553 262 L591 312Z" fill="#1e304a" fill-opacity=".9"/>
+          <path d="M282 312 L322 268 L338 270 L298 312Z" fill="#263d5a" fill-opacity=".5"/>
+          <path d="M618 270 L658 270 Q680 274 698 296 L685 312 L614 312Z" fill="#1e304a" fill-opacity=".85"/>
+          <!-- Door lines -->
+          <line x1="365" y1="315" x2="375" y2="500" stroke="#880f0f" stroke-width="2"/>
+          <line x1="545" y1="310" x2="555" y2="500" stroke="#880f0f" stroke-width="2"/>
+          <!-- Chrome trim -->
+          <path d="M82 435 L800 420" stroke="silver" stroke-width="1.2" stroke-opacity=".3"/>
+          <!-- Headlights bright -->
+          <ellipse cx="92" cy="366" rx="17" ry="12" fill="#ffffdd" fill-opacity=".95"/>
+          <ellipse cx="92" cy="366" rx="8" ry="6" fill="white"/>
+          <!-- Wheels with spokes -->
+          <circle cx="212" cy="500" r="50" fill="#0e0e16"/><circle cx="212" cy="500" r="38" fill="#18181e"/><circle cx="212" cy="500" r="24" fill="#26262e"/>
+          <line x1="212" y1="476" x2="212" y2="524" stroke="#444" stroke-width="2"/><line x1="188" y1="500" x2="236" y2="500" stroke="#444" stroke-width="2"/>
+          <line x1="195" y1="483" x2="229" y2="517" stroke="#444" stroke-width="1.5"/><line x1="195" y1="517" x2="229" y2="483" stroke="#444" stroke-width="1.5"/>
+          <circle cx="666" cy="500" r="48" fill="#0e0e16"/><circle cx="666" cy="500" r="36" fill="#18181e"/><circle cx="666" cy="500" r="22" fill="#26262e"/>
+          <line x1="666" y1="478" x2="666" y2="522" stroke="#444" stroke-width="2"/><line x1="642" y1="500" x2="690" y2="500" stroke="#444" stroke-width="2"/>
+          <line x1="650" y1="484" x2="682" y2="516" stroke="#444" stroke-width="1.5"/><line x1="650" y1="516" x2="682" y2="484" stroke="#444" stroke-width="1.5"/>
+          <!-- Shine sweep -->
+          <rect class="jra-sw" x="-150" y="255" width="220" height="252" fill="url(#jra-sweep)" clip-path="url(#jra-clip)"/>
+          <!-- Sparkle stars -->
+          <g class="jra-star" transform="translate(185,340)"><path d="M0-7L2-2L7,0L2,2L0,7L-2,2L-7,0L-2,-2Z" fill="white"/></g>
+          <g class="jra-star" transform="translate(450,290)"><path d="M0-5L1.5-1.5L5,0L1.5,1.5L0,5L-1.5,1.5L-5,0L-1.5,-1.5Z" fill="white"/></g>
+          <g class="jra-star" transform="translate(680,330)"><path d="M0-7L2-2L7,0L2,2L0,7L-2,2L-7,0L-2,-2Z" fill="white"/></g>
+        </svg>
+        <div class="photo-label"><span class="badge badge-after">After</span><span>Delivery ready</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="cta-row">
+      <div>
+        <div class="cta-addr">52 McGraw St, Shirley, NY 11967</div>
+        <h2>Need an estimate today?</h2>
+        <p class="sub">Call the shop or drop by. We are here to give straight answers and get you back on the road.</p>
+      </div>
+      <div class="cta-btns">
+        <a class="btn btn-wh" href="tel:6312817261">(631) 281-7261</a>
+        <a class="btn btn-wr" href="#services">View all services</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <strong>J&amp;R Auto Body &amp; Repair</strong>
+    <span>52 McGraw St, Shirley, NY &nbsp;·&nbsp; (631) 281-7261</span>
+    <span>Collision · Mechanical · 24h Towing</span>
+  </footer>
+</body>
+</html>

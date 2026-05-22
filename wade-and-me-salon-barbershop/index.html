@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wade and Me Salon and Barbershop | Rochester, NY</title>
+  <style>
+    :root{
+      --black:#0c0a09;--charcoal:#1a1614;--rose:#c9966a;--cream:#f8f0e4;
+      --warm:#f5ebe0;--teal:#3d8a82;--line:#ddd0c0;--muted:#7a6858;--ink:#1e1610;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:system-ui,'Inter',sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden}
+    a{color:inherit;text-decoration:none}
+    img{display:block;max-width:100%}
+
+    /* ── HEADER ── */
+    header{
+      position:sticky;top:0;z-index:20;
+      display:flex;align-items:center;justify-content:space-between;gap:24px;
+      padding:14px clamp(18px,5vw,72px);
+      background:rgba(248,240,228,.96);backdrop-filter:blur(16px);
+      border-bottom:1px solid rgba(201,150,106,.2);
+    }
+    .brand{display:flex;align-items:center;gap:12px;font-weight:900;font-size:1rem;letter-spacing:-.01em}
+    nav{display:flex;gap:24px;font-size:.88rem;color:var(--muted)}
+    nav a:hover{color:var(--rose)}
+    .hdr-cta{background:var(--black);color:#fff;border-radius:6px;padding:10px 18px;font-weight:800;font-size:.88rem}
+
+    /* ── HERO ── */
+    .hero{min-height:88vh;display:grid;grid-template-columns:.95fr 1.05fr;background:var(--charcoal);color:#fff;overflow:hidden}
+    .hero-photo{min-height:500px;position:relative;overflow:hidden}
+    .hero-photo img{width:100%;height:100%;object-fit:cover;filter:saturate(.85)}
+    .hero-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(26,22,20,.7))}
+
+    .hero-copy{
+      padding:clamp(64px,9vw,120px) clamp(22px,5vw,72px);
+      display:flex;flex-direction:column;justify-content:center;
+      position:relative;overflow:hidden;
+    }
+
+    /* Barber pole stripe — premium version */
+    .pole{
+      position:absolute;right:0;top:0;bottom:0;width:22px;overflow:hidden;
+    }
+    .pole-inner{
+      position:absolute;inset:0;
+      background:repeating-linear-gradient(
+        160deg,
+        #fff 0px, #fff 10px,
+        var(--rose) 10px, var(--rose) 22px,
+        #2a6860 22px, #2a6860 34px
+      );
+      animation:pole-scroll 3.5s linear infinite;
+    }
+    @keyframes pole-scroll{to{background-position:0 102px}}
+
+    /* Animated scissors SVG */
+    .scissors-deco{
+      position:absolute;left:5%;bottom:8%;pointer-events:none;opacity:.12;
+    }
+    .blade-top{transform-origin:30px 30px;animation:snip 2.5s ease-in-out infinite alternate}
+    .blade-bot{transform-origin:30px 30px;animation:snip 2.5s ease-in-out infinite alternate-reverse}
+    @keyframes snip{
+      0%{transform:rotate(-18deg)}
+      100%{transform:rotate(18deg)}
+    }
+
+    .eyebrow{color:var(--rose);font-size:.72rem;font-weight:900;text-transform:uppercase;letter-spacing:.12em;margin-bottom:20px;display:flex;align-items:center;gap:10px}
+    .eyebrow::before{content:'';display:block;width:28px;height:1px;background:var(--rose);border-radius:2px}
+    h1{font-size:clamp(2.8rem,6.5vw,5.5rem);line-height:.92;font-weight:900;letter-spacing:-.04em;max-width:12ch}
+    h1 em{color:var(--rose);font-style:normal}
+    .hero-p{margin:22px 0 34px;max-width:520px;color:#e0cfc0;line-height:1.72;font-size:1.03rem}
+    .btns{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{padding:14px 24px;border-radius:6px;font-weight:800;font-size:.92rem;display:inline-flex;align-items:center;gap:8px;transition:.2s}
+    .btn-rose{background:var(--rose);color:var(--ink);border:2px solid var(--rose)}
+    .btn-rose:hover{background:#b88050}
+    .btn-ghost{border:2px solid rgba(255,255,255,.22);color:#fff}
+    .btn-ghost:hover{border-color:rgba(255,255,255,.45)}
+
+    /* ── SERVICES ── */
+    #services{padding:clamp(56px,8vw,100px) clamp(20px,5vw,72px);background:var(--warm)}
+    .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:44px;flex-wrap:wrap}
+    .sec-label{font-size:.72rem;font-weight:900;text-transform:uppercase;letter-spacing:.12em;color:var(--rose);margin-bottom:10px}
+    h2{font-size:clamp(2rem,5vw,3.2rem);font-weight:900;letter-spacing:-.03em;line-height:1.05}
+    .sub{color:var(--muted);line-height:1.65;max-width:400px;font-size:.95rem}
+    .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .svc{
+      background:#fff;border:1px solid var(--line);border-radius:10px;padding:28px 22px;
+      position:relative;overflow:hidden;transition:box-shadow .25s;
+    }
+    .svc:hover{box-shadow:0 8px 32px rgba(201,150,106,.15)}
+    .svc-ico{width:44px;height:44px;color:var(--rose);margin-bottom:20px}
+    .svc h3{font-size:1rem;font-weight:800;margin-bottom:10px}
+    .svc p{color:var(--muted);font-size:.88rem;line-height:1.65}
+    .svc::before{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--rose),var(--teal))}
+
+    /* ── BOOKING / PRICE ── */
+    #booking{
+      padding:clamp(56px,8vw,100px) clamp(20px,5vw,72px);
+      background:#fff;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;
+    }
+    .booking-copy .sec-label{color:var(--teal)}
+    .booking-copy .sub{color:var(--muted);margin-top:14px;font-size:1rem;max-width:440px}
+    .price-list{display:grid;gap:0}
+    .price-row{
+      display:grid;grid-template-columns:1fr auto;gap:20px;
+      padding:16px 0;border-bottom:1px solid var(--line);align-items:center;
+    }
+    .price-row:last-child{border:none}
+    .price-row .name{font-weight:700;font-size:.95rem}
+    .price-row .time{
+      font-size:.82rem;font-weight:700;color:var(--rose);
+      background:rgba(201,150,106,.1);padding:4px 10px;border-radius:20px;white-space:nowrap;
+    }
+
+    /* Marble texture divider using CSS */
+    .marble{
+      height:6px;
+      background:linear-gradient(90deg,
+        #e8d8c0 0%, #f0e0c8 15%, #d0c0a0 30%,
+        #f8f0e0 45%, #e0c8a8 60%,
+        #f0d8b8 75%, #d8c8a0 100%
+      );
+    }
+
+    /* ── GALLERY ── */
+    #gallery{padding:clamp(56px,8vw,100px) clamp(20px,5vw,72px);background:var(--warm)}
+    .pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:44px}
+    .pair img{width:100%;height:380px;object-fit:cover;border-radius:10px}
+
+    /* ── CTA ── */
+    #contact{
+      padding:clamp(56px,8vw,100px) clamp(20px,5vw,72px);
+      background:var(--charcoal);color:#fff;
+      display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center;
+    }
+    .cta-addr{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:rgba(255,255,255,.45);margin-bottom:10px}
+    #contact .sub{color:#d8c8b8;margin-top:10px}
+    .cta-side{display:flex;flex-direction:column;gap:10px}
+    .btn-rose-lg{background:var(--rose);color:var(--ink);border:2px solid var(--rose);padding:15px 26px;border-radius:6px;font-weight:800;font-size:.95rem;text-align:center}
+    .btn-wire{border:2px solid rgba(255,255,255,.25);color:#fff;padding:13px 24px;border-radius:6px;font-weight:700;font-size:.9rem;text-align:center}
+
+    /* ── FOOTER ── */
+    footer{background:#080604;color:#8a7868;padding:28px clamp(20px,5vw,72px);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;font-size:.86rem}
+    footer strong{color:var(--cream)}
+
+    @media(max-width:900px){
+      nav{display:none}
+      .hero{grid-template-columns:1fr}
+      .hero-photo{min-height:340px}
+      .grid4{grid-template-columns:1fr 1fr}
+      #booking{grid-template-columns:1fr}
+      #contact{grid-template-columns:1fr}
+    }
+    @media(max-width:560px){
+      .grid4,.pair{grid-template-columns:1fr}
+      .hdr-cta{display:none}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#">
+      <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="6" fill="#1a1614"/>
+        <rect x="11" y="4" width="10" height="24" rx="2" fill="#fff" opacity=".9"/>
+        <rect x="13" y="4" width="3" height="24" fill="#c9966a"/>
+        <rect x="18" y="4" width="3" height="24" fill="#3d8a82"/>
+        <rect x="9" y="6" width="14" height="4" rx="1" fill="#8a7868"/>
+        <rect x="9" y="22" width="14" height="4" rx="1" fill="#8a7868"/>
+      </svg>
+      Wade &amp; Me
+    </a>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#booking">Booking</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="hdr-cta" href="tel:5854345422">(585) 434-5422</a>
+  </header>
+
+  <section class="hero">
+    <div class="hero-photo">
+      <svg viewBox="0 0 700 500" preserveAspectRatio="xMidYMid slice" style="display:block;width:100%;height:100%" aria-label="Barbershop and salon interior">
+        <style>
+          .pole-stripe{animation:pole-scroll 3s linear infinite}
+          @keyframes pole-scroll{to{background-position:0 90px}}
+          .mirror-shimmer{animation:shimmer 6s ease-in-out infinite}
+          @keyframes shimmer{0%,100%{opacity:.05}50%{opacity:.15}}
+        </style>
+        <defs>
+          <linearGradient id="wm-bg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1c1410"/><stop offset="100%" stop-color="#0e0c08"/>
+          </linearGradient>
+          <linearGradient id="wm-floor" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#2a2016"/><stop offset="100%" stop-color="#1e1610"/>
+          </linearGradient>
+          <radialGradient id="wm-light" cx="50%" cy="10%" r="55%">
+            <stop offset="0%" stop-color="rgba(201,150,106,.18)"/><stop offset="100%" stop-color="transparent"/>
+          </radialGradient>
+          <linearGradient id="mirror-grad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#2a2030"/><stop offset="100%" stop-color="#1a1828"/>
+          </linearGradient>
+        </defs>
+        <!-- room background -->
+        <rect width="700" height="500" fill="url(#wm-bg)"/>
+        <rect width="700" height="500" fill="url(#wm-light)"/>
+        <!-- back wall -->
+        <rect y="0" width="700" height="330" fill="#1a1410"/>
+        <!-- wainscoting panels -->
+        <rect y="270" width="700" height="60" fill="#242018"/>
+        <line x1="0" y1="270" x2="700" y2="270" stroke="#3a2e1e" stroke-width="3"/>
+        <line x1="0" y1="330" x2="700" y2="330" stroke="#3a2e1e" stroke-width="2"/>
+        <!-- floor -->
+        <rect y="330" width="700" height="170" fill="url(#wm-floor)"/>
+        <!-- floor checkerboard -->
+        <g opacity=".2">
+          <rect x="0" y="330" width="50" height="50" fill="#fff"/>
+          <rect x="100" y="330" width="50" height="50" fill="#fff"/>
+          <rect x="200" y="330" width="50" height="50" fill="#fff"/>
+          <rect x="300" y="330" width="50" height="50" fill="#fff"/>
+          <rect x="400" y="330" width="50" height="50" fill="#fff"/>
+          <rect x="500" y="330" width="50" height="50" fill="#fff"/>
+          <rect x="600" y="330" width="50" height="50" fill="#fff"/>
+          <rect x="50" y="380" width="50" height="50" fill="#fff"/>
+          <rect x="150" y="380" width="50" height="50" fill="#fff"/>
+          <rect x="250" y="380" width="50" height="50" fill="#fff"/>
+          <rect x="350" y="380" width="50" height="50" fill="#fff"/>
+          <rect x="450" y="380" width="50" height="50" fill="#fff"/>
+          <rect x="550" y="380" width="50" height="50" fill="#fff"/>
+          <rect x="650" y="380" width="50" height="50" fill="#fff"/>
+          <rect x="0" y="430" width="50" height="50" fill="#fff"/>
+          <rect x="100" y="430" width="50" height="50" fill="#fff"/>
+          <rect x="200" y="430" width="50" height="50" fill="#fff"/>
+          <rect x="300" y="430" width="50" height="50" fill="#fff"/>
+          <rect x="400" y="430" width="50" height="50" fill="#fff"/>
+          <rect x="500" y="430" width="50" height="50" fill="#fff"/>
+          <rect x="600" y="430" width="50" height="50" fill="#fff"/>
+        </g>
+        <!-- large mirror -->
+        <rect x="230" y="30" width="240" height="250" rx="4" fill="url(#mirror-grad)"/>
+        <rect x="230" y="30" width="240" height="250" rx="4" fill="none" stroke="#c9966a" stroke-width="5"/>
+        <!-- mirror shimmer effect -->
+        <rect class="mirror-shimmer" x="240" y="40" width="80" height="230" rx="4" fill="rgba(255,255,255,1)"/>
+        <rect x="230" y="30" width="240" height="250" rx="4" fill="rgba(255,255,255,.03)"/>
+        <!-- mirror frame corners -->
+        <g fill="#c9966a">
+          <circle cx="230" cy="30" r="6"/><circle cx="470" cy="30" r="6"/>
+          <circle cx="230" cy="280" r="6"/><circle cx="470" cy="280" r="6"/>
+        </g>
+        <!-- product shelf under mirror -->
+        <rect x="210" y="282" width="280" height="14" rx="3" fill="#3a2e1e"/>
+        <!-- products -->
+        <g transform="translate(230,256)">
+          <rect width="18" height="30" rx="3" fill="#c9966a"/><rect x="2" y="0" width="5" height="6" rx="1" fill="#e8b880"/>
+          <rect x="22" width="14" height="26" rx="3" fill="#3d8a82"/>
+          <rect x="40" width="20" height="32" rx="3" fill="#222"/>
+          <rect x="64" width="16" height="28" rx="3" fill="#c9966a"/>
+          <rect x="84" width="12" height="24" rx="3" fill="#3d8a82"/>
+          <rect x="100" width="18" height="30" rx="3" fill="#5a4030"/>
+          <rect x="122" width="14" height="26" rx="3" fill="#222"/>
+          <rect x="140" width="20" height="32" rx="3" fill="#c9966a"/>
+          <rect x="164" width="16" height="28" rx="3" fill="#3d8a82"/>
+          <rect x="184" width="18" height="24" rx="3" fill="#222"/>
+          <rect x="206" width="14" height="30" rx="3" fill="#5a4030"/>
+        </g>
+        <!-- Barber chair left -->
+        <g transform="translate(60,210)">
+          <!-- footrest -->
+          <rect x="5" y="150" width="110" height="12" rx="4" fill="#c9966a"/>
+          <rect x="20" y="162" width="12" height="30" rx="3" fill="#8a6040"/>
+          <rect x="88" y="162" width="12" height="30" rx="3" fill="#8a6040"/>
+          <!-- seat -->
+          <rect x="0" y="100" width="120" height="52" rx="8" fill="#8a3a1a"/>
+          <rect x="0" y="100" width="120" height="20" rx="8" fill="#a04020"/>
+          <!-- back -->
+          <rect x="10" y="30" width="100" height="72" rx="8" fill="#8a3a1a"/>
+          <rect x="10" y="30" width="100" height="72" rx="8" fill="none" stroke="#c9966a" stroke-width="2"/>
+          <!-- headrest -->
+          <rect x="30" y="10" width="60" height="24" rx="6" fill="#8a3a1a"/>
+          <!-- chrome pole base -->
+          <rect x="50" y="152" width="20" height="15" rx="2" fill="#d0d0d0"/>
+          <rect x="40" y="167" width="40" height="10" rx="3" fill="#b0b0b0"/>
+          <!-- arm rests -->
+          <rect x="0" y="82" width="120" height="18" rx="6" fill="#703018"/>
+          <!-- button tufts -->
+          <g fill="#9a4422" opacity=".6">
+            <circle cx="35" cy="62" r="4"/><circle cx="60" cy="55" r="4"/><circle cx="85" cy="62" r="4"/>
+            <circle cx="35" cy="80" r="4"/><circle cx="60" cy="73" r="4"/><circle cx="85" cy="80" r="4"/>
+          </g>
+        </g>
+        <!-- Barber chair right (slightly different styling) -->
+        <g transform="translate(500,210)">
+          <rect x="5" y="150" width="110" height="12" rx="4" fill="#c9966a"/>
+          <rect x="20" y="162" width="12" height="30" rx="3" fill="#8a6040"/>
+          <rect x="88" y="162" width="12" height="30" rx="3" fill="#8a6040"/>
+          <rect x="0" y="100" width="120" height="52" rx="8" fill="#1e1e28"/>
+          <rect x="0" y="100" width="120" height="20" rx="8" fill="#2a2a38"/>
+          <rect x="10" y="30" width="100" height="72" rx="8" fill="#1e1e28"/>
+          <rect x="10" y="30" width="100" height="72" rx="8" fill="none" stroke="#c9966a" stroke-width="2"/>
+          <rect x="30" y="10" width="60" height="24" rx="6" fill="#1e1e28"/>
+          <rect x="50" y="152" width="20" height="15" rx="2" fill="#d0d0d0"/>
+          <rect x="40" y="167" width="40" height="10" rx="3" fill="#b0b0b0"/>
+          <rect x="0" y="82" width="120" height="18" rx="6" fill="#141420"/>
+          <g fill="#2a2a38" opacity=".8">
+            <circle cx="35" cy="62" r="4"/><circle cx="60" cy="55" r="4"/><circle cx="85" cy="62" r="4"/>
+            <circle cx="35" cy="80" r="4"/><circle cx="60" cy="73" r="4"/><circle cx="85" cy="80" r="4"/>
+          </g>
+        </g>
+        <!-- barber pole right side -->
+        <g transform="translate(658,30)">
+          <rect width="24" height="260" rx="12" fill="#f0f0f0"/>
+          <clipPath id="pole-clip"><rect width="24" height="260" rx="12"/></clipPath>
+          <g clip-path="url(#pole-clip)">
+            <rect width="8" height="260" fill="white"/>
+            <rect x="8" width="8" height="260" fill="#e8604e"/>
+            <rect x="16" width="8" height="260" fill="#1e5a9a"/>
+          </g>
+          <rect width="24" height="20" rx="10" fill="#c0c0c0"/>
+          <rect y="240" width="24" height="20" rx="10" fill="#c0c0c0"/>
+        </g>
+        <!-- pendant lamp -->
+        <rect x="346" y="0" width="8" height="60" fill="#2a2020"/>
+        <path d="M320 60 L380 60 L370 100 L330 100Z" fill="#c0a060"/>
+        <ellipse cx="350" cy="100" rx="24" ry="8" fill="#e8c070"/>
+        <ellipse cx="350" cy="60" rx="36" ry="14" fill="rgba(240,200,100,.22)"/>
+      </svg>
+    </div>
+    <div class="hero-copy">
+      <!-- Premium barber pole -->
+      <div class="pole" aria-hidden="true"><div class="pole-inner"></div></div>
+
+      <!-- Animated scissors decoration -->
+      <svg class="scissors-deco" width="80" height="80" viewBox="0 0 60 60" aria-hidden="true">
+        <g class="blade-top">
+          <path d="M30 30 L10 5 Q8 2 12 2 Q16 2 16 6 L34 28Z" fill="#fff"/>
+          <circle cx="30" cy="30" r="5" fill="none" stroke="#fff" stroke-width="2"/>
+        </g>
+        <g class="blade-bot">
+          <path d="M30 30 L10 55 Q8 58 12 58 Q16 58 16 54 L34 32Z" fill="#fff"/>
+        </g>
+        <circle cx="30" cy="30" r="3" fill="#c9966a"/>
+      </svg>
+
+      <div class="eyebrow">Rochester cuts, grooming &amp; salon care</div>
+      <h1>Sharp work. <em>Warm chair.</em></h1>
+      <p class="hero-p">A polished salon and barbershop at 1365 Culver Rd serving Rochester with precision cuts, styling, color services, and a chair that feels like yours from the first visit.</p>
+      <div class="btns">
+        <a class="btn btn-rose" href="#booking">Plan a visit</a>
+        <a class="btn btn-ghost" href="#services">View services</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="sec-head">
+      <div>
+        <div class="sec-label">Services</div>
+        <h2>Easy to choose, easy to book.</h2>
+      </div>
+      <p class="sub">Cuts, styling, color, and care organized so you pick the right service before you even call.</p>
+    </div>
+    <div class="grid4">
+      <article class="svc">
+        <svg class="svc-ico" viewBox="0 0 48 48" fill="none">
+          <path fill="currentColor" d="M15 8a7 7 0 1 1 0 14 7 7 0 0 1 0-14Zm18 0a7 7 0 1 1 0 14 7 7 0 0 1 0-14ZM8 40l14-14 4 4-14 14H8v-4Zm18-10 14 14h-8L22 34l4-4Z"/>
+        </svg>
+        <h3>Barber Cuts</h3>
+        <p>Clean fades, taper cuts, shape-ups, line work, and classic grooming done right every time.</p>
+      </article>
+      <article class="svc">
+        <svg class="svc-ico" viewBox="0 0 48 48" fill="none">
+          <path fill="currentColor" d="M24 7c8 7 12 13 12 21a12 12 0 0 1-24 0c0-8 4-14 12-21Z"/>
+        </svg>
+        <h3>Salon Styling</h3>
+        <p>Hair styling, texture care, blowouts, finishing, and recurring maintenance appointments.</p>
+      </article>
+      <article class="svc">
+        <svg class="svc-ico" viewBox="0 0 48 48" fill="none">
+          <path fill="currentColor" d="M14 10h20l5 11-15 16L9 21l5-11Z"/>
+        </svg>
+        <h3>Color &amp; Care</h3>
+        <p>Consultation-led color services, highlights, toning, and healthy-finish results.</p>
+      </article>
+      <article class="svc">
+        <svg class="svc-ico" viewBox="0 0 48 48" fill="none">
+          <path fill="currentColor" d="M11 14h26v6H11v-6Zm4 10h18v10H15V24Zm3 14h12v4H18v-4Z"/>
+        </svg>
+        <h3>Grooming Add-ons</h3>
+        <p>Beard shaping, hot towel treatment, edge touch-ups, and scalp massage add-ons.</p>
+      </article>
+    </div>
+  </section>
+
+  <div class="marble"></div>
+
+  <section id="booking">
+    <div class="booking-copy">
+      <div class="sec-label">Service menu</div>
+      <h2>A menu that answers the first question.</h2>
+      <p class="sub">Clear service names and timing help guests pick the right chair and the right time — fewer calls, fewer surprises.</p>
+    </div>
+    <div class="price-list">
+      <div class="price-row"><span class="name">Consultation</span><span class="time">15 min</span></div>
+      <div class="price-row"><span class="name">Barber cut &amp; style</span><span class="time">45 min</span></div>
+      <div class="price-row"><span class="name">Salon cut &amp; finish</span><span class="time">60 min</span></div>
+      <div class="price-row"><span class="name">Color service</span><span class="time">90–120 min</span></div>
+      <div class="price-row"><span class="name">Beard &amp; shape-up</span><span class="time">30 min</span></div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="sec-head">
+      <div>
+        <div class="sec-label">The work</div>
+        <h2>Let the work do the talking.</h2>
+      </div>
+      <p class="sub">Cuts, texture, finished styles, and the shop atmosphere — so guests know what to expect before they sit down.</p>
+    </div>
+    <div class="pair">
+      <svg style="display:block;width:100%;height:380px;border-radius:10px" viewBox="0 0 900 380" preserveAspectRatio="xMidYMid slice" aria-label="Barber fade haircut">
+        <defs>
+          <linearGradient id="wm-f1-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1a1a1a"/><stop offset="100%" stop-color="#0a0a0a"/></linearGradient>
+          <radialGradient id="wm-f1-spot" cx="50%" cy="30%" r="55%"><stop offset="0%" stop-color="#c9966a" stop-opacity=".18"/><stop offset="100%" stop-color="transparent"/></radialGradient>
+          <linearGradient id="wm-f1-fade" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1a1210"/>
+            <stop offset="35%" stop-color="#2a1e18"/>
+            <stop offset="65%" stop-color="#1a1210"/>
+            <stop offset="100%" stop-color="#0a0a0a"/>
+          </linearGradient>
+        </defs>
+        <style>
+          .wm-clipper{animation:wm-clip 3s ease-in-out infinite;transform-origin:0 100%}
+          @keyframes wm-clip{0%,100%{transform:rotate(-15deg)}50%{transform:rotate(5deg)}}
+        </style>
+        <rect width="900" height="380" fill="url(#wm-f1-bg)"/>
+        <rect width="900" height="380" fill="url(#wm-f1-spot)"/>
+        <!-- Subtle grid background -->
+        <g stroke="rgba(255,255,255,.03)" stroke-width="1">
+          <line x1="225" y1="0" x2="225" y2="380"/><line x1="450" y1="0" x2="450" y2="380"/>
+          <line x1="675" y1="0" x2="675" y2="380"/>
+          <line x1="0" y1="95" x2="900" y2="95"/><line x1="0" y1="190" x2="900" y2="190"/><line x1="0" y1="285" x2="900" y2="285"/>
+        </g>
+        <!-- Head silhouette - low fade profile -->
+        <!-- Neck -->
+        <rect x="388" y="295" width="124" height="85" rx="20" fill="#2a1e18"/>
+        <!-- Head shape -->
+        <ellipse cx="450" cy="200" rx="130" ry="148" fill="#2a1e18"/>
+        <!-- Ear -->
+        <ellipse cx="582" cy="215" rx="18" ry="24" fill="#2a1e18"/>
+        <ellipse cx="588" cy="215" rx="10" ry="16" fill="#1e1410"/>
+        <ellipse cx="320" cy="215" rx="18" ry="24" fill="#2a1e18"/>
+        <!-- Skin tone head top (skin showing through short hair) -->
+        <ellipse cx="450" cy="165" rx="118" ry="105" fill="#c9966a" fill-opacity=".12"/>
+        <!-- Hair gradient - clean fade -->
+        <!-- Short hair on top (dark) -->
+        <path d="M340 105 Q380 62 450 55 Q520 62 560 105 Q580 130 575 160 L570 195 Q560 130 450 118 Q340 130 330 195 L325 160 Q320 130 340 105Z" fill="#1a1210" fill-opacity=".9"/>
+        <!-- Fade zones -->
+        <path d="M325 195 Q325 228 340 260 Q360 280 385 290 L385 295 Q350 280 328 250 Q316 228 322 200Z" fill="url(#wm-f1-fade)"/>
+        <path d="M575 195 Q575 228 560 260 Q540 280 515 290 L515 295 Q550 280 572 250 Q584 228 578 200Z" fill="url(#wm-f1-fade)"/>
+        <!-- Fade gradient strips (light to dark going down) -->
+        <path d="M328 240 Q340 270 365 288 L370 285 Q345 267 335 238Z" fill="#c9966a" fill-opacity=".08"/>
+        <path d="M572 240 Q560 270 535 288 L530 285 Q555 267 565 238Z" fill="#c9966a" fill-opacity=".08"/>
+        <!-- Clean line / taper line visual -->
+        <path d="M342 258 Q380 268 450 268 Q520 268 558 258" fill="none" stroke="#c9966a" stroke-width="1.5" stroke-opacity=".35" stroke-dasharray="4 3"/>
+        <!-- Clipper tool -->
+        <g class="wm-clipper" transform="translate(660,180)">
+          <rect x="-12" y="-45" width="24" height="75" rx="10" fill="#2a2a2a"/>
+          <rect x="-14" y="25" width="28" height="12" rx="3" fill="#444"/>
+          <rect x="-16" y="34" width="32" height="6" rx="2" fill="#888"/>
+          <rect x="-4" y="-52" width="8" height="12" rx="2" fill="#555"/>
+          <!-- Power light -->
+          <circle cx="0" cy="-20" r="4" fill="#c9966a"/>
+        </g>
+        <!-- Rose gold accent strip -->
+        <rect x="0" y="370" width="900" height="10" fill="#c9966a" fill-opacity=".12"/>
+        <!-- Badge -->
+        <rect x="18" y="18" width="120" height="32" rx="5" fill="#c9966a" fill-opacity=".9"/>
+        <text x="78" y="39" text-anchor="middle" fill="#1a1a1a" font-size="12" font-weight="900" font-family="system-ui,sans-serif">FRESH FADE</text>
+      </svg>
+      <svg style="display:block;width:100%;height:380px;border-radius:10px" viewBox="0 0 900 380" preserveAspectRatio="xMidYMid slice" aria-label="Hair stylist working">
+        <defs>
+          <linearGradient id="wm-f2-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1a1215"/><stop offset="100%" stop-color="#0e0a0c"/></linearGradient>
+          <radialGradient id="wm-f2-glow" cx="50%" cy="40%" r="50%"><stop offset="0%" stop-color="#c9966a" stop-opacity=".12"/><stop offset="100%" stop-color="transparent"/></radialGradient>
+        </defs>
+        <style>
+          .wm-bottle{animation:wm-btl 5s ease-in-out infinite alternate;transform-origin:center bottom}
+          @keyframes wm-btl{0%{transform:rotate(-2deg)}100%{transform:rotate(2deg)}}
+          .wm-foil{animation:wm-fl 4s ease-in-out infinite}
+          @keyframes wm-fl{0%,100%{fill-opacity:.6}50%{fill-opacity:.9}}
+        </style>
+        <rect width="900" height="380" fill="url(#wm-f2-bg)"/>
+        <rect width="900" height="380" fill="url(#wm-f2-glow)"/>
+        <!-- Mirror reflection backdrop -->
+        <rect x="180" y="0" width="540" height="340" fill="#111" fill-opacity=".5" rx="4"/>
+        <rect x="185" y="5" width="530" height="330" fill="#1a1a22" rx="3"/>
+        <path d="M185 5 L220 5 L185 40Z" fill="white" fill-opacity=".06"/>
+        <!-- Salon chair silhouette in mirror -->
+        <rect x="360" y="220" width="180" height="110" rx="8" fill="#2a2020" fill-opacity=".7"/>
+        <ellipse cx="450" cy="205" rx="80" ry="25" fill="#2a2020" fill-opacity=".6"/>
+        <rect x="420" y="330" width="60" height="20" rx="4" fill="#222"/>
+        <!-- Client head in mirror (with foils) -->
+        <ellipse cx="450" cy="160" rx="65" ry="72" fill="#2a1e18"/>
+        <!-- Foils in hair -->
+        <g class="wm-foil">
+          <rect x="400" y="110" width="18" height="55" rx="2" fill="#e8c870" fill-opacity=".7" transform="rotate(-8,409,138)"/>
+          <rect x="428" y="105" width="18" height="50" rx="2" fill="#c9d870" fill-opacity=".65" transform="rotate(-2,437,130)"/>
+          <rect x="456" y="108" width="18" height="52" rx="2" fill="#e8a870" fill-opacity=".7" transform="rotate(4,465,134)"/>
+          <rect x="484" y="112" width="18" height="48" rx="2" fill="#d0c8e8" fill-opacity=".7" transform="rotate(8,493,136)"/>
+        </g>
+        <!-- Product shelf -->
+        <rect x="0" y="295" width="165" height="85" fill="#111"/>
+        <rect x="0" y="292" width="165" height="5" fill="#2a2020"/>
+        <!-- Product bottles on shelf -->
+        <g class="wm-bottle">
+          <rect x="20" y="248" width="22" height="50" rx="6" fill="#8a1040"/>
+          <rect x="26" y="242" width="10" height="10" rx="3" fill="#6a0828"/>
+          <rect x="28" y="237" width="6" height="7" rx="2" fill="#5a0820"/>
+        </g>
+        <rect x="52" y="258" width="20" height="40" rx="5" fill="#c9966a"/>
+        <rect x="58" y="252" width="8" height="8" rx="2" fill="#b08050"/>
+        <rect x="82" y="252" width="22" height="46" rx="6" fill="#1a3a5a"/>
+        <rect x="88" y="246" width="10" height="8" rx="2" fill="#142a40"/>
+        <rect x="114" y="255" width="20" height="43" rx="5" fill="#2a4020"/>
+        <rect x="120" y="249" width="8" height="8" rx="2" fill="#1e3018"/>
+        <!-- Color swatches fan -->
+        <g transform="translate(760,200)">
+          <path d="M0,0 L60,-30" stroke="#f0a0a0" stroke-width="8" stroke-linecap="round"/>
+          <path d="M0,0 L65,-10" stroke="#f0c0a0" stroke-width="8" stroke-linecap="round"/>
+          <path d="M0,0 L65,8" stroke="#f0f0a0" stroke-width="8" stroke-linecap="round"/>
+          <path d="M0,0 L60,24" stroke="#a0c0f0" stroke-width="8" stroke-linecap="round"/>
+          <path d="M0,0 L50,38" stroke="#c0a0f0" stroke-width="8" stroke-linecap="round"/>
+          <circle cx="0" cy="0" r="10" fill="#2a2020"/>
+        </g>
+        <!-- Scissors on counter -->
+        <g transform="translate(700,300) rotate(-30)">
+          <line x1="0" y1="-30" x2="0" y2="30" stroke="#c0c0c8" stroke-width="3" stroke-linecap="round"/>
+          <line x1="-16" y1="-25" x2="16" y2="25" stroke="#c0c0c8" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="0" cy="0" r="5" fill="#888"/>
+        </g>
+        <!-- Counter surface -->
+        <rect x="0" y="340" width="900" height="40" fill="#161014"/>
+        <line x1="0" y1="340" x2="900" y2="340" stroke="#2a2020" stroke-width="1.5"/>
+        <!-- Rose gold label -->
+        <rect x="18" y="18" width="148" height="32" rx="5" fill="#c9966a" fill-opacity=".9"/>
+        <text x="92" y="39" text-anchor="middle" fill="#1a1a1a" font-size="12" font-weight="900" font-family="system-ui,sans-serif">COLOR STUDIO</text>
+      </svg>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div>
+      <div class="cta-addr">1365 Culver Rd, Rochester, NY</div>
+      <h2>Open Tue–Sat for appointments.</h2>
+      <p class="sub">Call to plan a cut, style, consult, or recurring grooming visit. Walk-ins welcome when the chair is open.</p>
+    </div>
+    <div class="cta-side">
+      <a class="btn-rose-lg" href="tel:5854345422">(585) 434-5422</a>
+      <a class="btn-wire" href="#services">View services</a>
+    </div>
+  </section>
+
+  <footer>
+    <strong>Wade and Me Salon &amp; Barbershop</strong>
+    <span>1365 Culver Rd, Rochester, NY &nbsp;·&nbsp; (585) 434-5422</span>
+    <span>Tue–Sat · Cuts · Styling · Color</span>
+  </footer>
+</body>
+</html>

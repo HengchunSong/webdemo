@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Supreme Auto Repair | Port Washington, NY</title>
+  <style>
+    :root{
+      --navy:#0f2035;--deep:#08121e;--lime:#7cc420;--electric:#a3e635;
+      --steel:#1e3a55;--card:#162840;--border:rgba(255,255,255,.07);
+      --text:#e2eaf0;--muted:#7a98b0;--orange:#f07830;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:system-ui,'Inter',sans-serif;background:var(--deep);color:var(--text);overflow-x:hidden}
+    a{color:inherit;text-decoration:none}
+    img{display:block;max-width:100%}
+
+    /* ── HEADER ── */
+    header{
+      position:sticky;top:0;z-index:20;
+      display:flex;align-items:center;justify-content:space-between;gap:24px;
+      padding:14px clamp(18px,5vw,72px);
+      background:rgba(8,18,30,.96);backdrop-filter:blur(16px);
+      border-bottom:1px solid rgba(122,196,32,.25);
+    }
+    .brand{display:flex;align-items:center;gap:12px;font-weight:900;font-size:.97rem;letter-spacing:-.01em}
+    nav{display:flex;gap:24px;font-size:.88rem;color:var(--muted)}
+    nav a:hover{color:var(--lime)}
+    .hdr-cta{background:var(--lime);color:var(--deep);border-radius:6px;padding:10px 18px;font-weight:800;font-size:.88rem}
+
+    /* ── HERO ── */
+    .hero{position:relative;min-height:88vh;overflow:hidden;display:flex;align-items:center;background:var(--navy)}
+    .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.2;mix-blend-mode:screen}
+    .hero-overlay{position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,18,30,.98) 0%,rgba(8,18,30,.75) 55%,rgba(8,18,30,.3) 100%)}
+
+    /* Scan line animation */
+    .scanline{
+      position:absolute;inset:0;
+      background:linear-gradient(transparent 0 49%, rgba(122,196,32,.08) 49.5%, transparent 50%);
+      background-size:100% 56px;
+      animation:scan 4s linear infinite;
+      pointer-events:none;
+    }
+    @keyframes scan{to{background-position:0 168px}}
+
+    /* Grid dot pattern */
+    .grid-dots{
+      position:absolute;inset:0;
+      background-image:radial-gradient(circle,rgba(122,196,32,.15) 1px,transparent 1px);
+      background-size:36px 36px;
+      pointer-events:none;mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.5) 40%,transparent 100%);
+    }
+
+    .hero-inner{position:relative;z-index:2;padding:clamp(60px,9vw,110px) clamp(20px,6vw,80px)}
+    .eyebrow{color:var(--lime);font-size:.72rem;font-weight:900;text-transform:uppercase;letter-spacing:.14em;margin-bottom:20px;display:flex;align-items:center;gap:10px}
+    .eyebrow::before{content:'●';font-size:.5rem;animation:blink 1.2s step-end infinite}
+    @keyframes blink{50%{opacity:0}}
+    h1{font-size:clamp(2.8rem,7vw,6rem);line-height:.92;font-weight:900;letter-spacing:-.04em;max-width:10ch}
+    h1 em{color:var(--lime);font-style:normal}
+    .hero-p{margin:24px 0 36px;max-width:560px;color:#9ab8cc;line-height:1.72;font-size:1.05rem}
+    .btns{display:flex;gap:14px;flex-wrap:wrap}
+    .btn{padding:14px 24px;border-radius:8px;font-weight:800;font-size:.92rem;display:inline-flex;align-items:center;gap:8px;transition:.2s}
+    .btn-lime{background:var(--lime);color:var(--deep);border:2px solid var(--lime)}
+    .btn-lime:hover{background:var(--electric)}
+    .btn-ghost{border:2px solid rgba(255,255,255,.18);color:var(--text)}
+
+    /* Animated speedometer SVG */
+    .gauge-wrap{
+      position:absolute;right:clamp(20px,6vw,80px);top:50%;transform:translateY(-50%);
+      width:min(340px,38vw);
+    }
+    .gauge-bg{fill:var(--card);stroke:rgba(122,196,32,.2);stroke-width:1}
+    .gauge-track{fill:none;stroke:var(--steel);stroke-width:14;stroke-linecap:round}
+    .gauge-fill{
+      fill:none;stroke:url(#gauge-grad);stroke-width:14;stroke-linecap:round;
+      stroke-dasharray:0 283;
+      animation:gauge-spin 2s cubic-bezier(.4,0,.2,1) 1s forwards;
+    }
+    @keyframes gauge-spin{to{stroke-dasharray:200 283}}
+    .gauge-needle{
+      transform-origin:100px 100px;
+      transform:rotate(-135deg);
+      animation:needle-spin 2s cubic-bezier(.4,0,.2,1) 1s forwards;
+    }
+    @keyframes needle-spin{to{transform:rotate(22deg)}}
+    .tick{fill:none;stroke:var(--muted);stroke-width:1.5}
+    .tick-major{stroke:var(--lime);stroke-width:2}
+
+    /* ── SERVICES ── */
+    #services{padding:clamp(56px,8vw,100px) clamp(20px,6vw,80px);background:var(--navy)}
+    .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:44px;flex-wrap:wrap}
+    .sec-label{font-size:.72rem;font-weight:900;text-transform:uppercase;letter-spacing:.14em;color:var(--lime);margin-bottom:10px}
+    h2{font-size:clamp(2rem,5vw,3.2rem);font-weight:900;letter-spacing:-.03em;line-height:1.05}
+    .sub{color:var(--muted);line-height:1.65;max-width:400px;font-size:.95rem}
+    .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .svc{
+      background:var(--card);border:1px solid var(--border);border-radius:12px;padding:28px 22px;
+      position:relative;overflow:hidden;transition:border-color .25s;
+    }
+    .svc::before{
+      content:'STATUS: OK';position:absolute;top:14px;right:14px;
+      font-size:.62rem;font-weight:900;letter-spacing:.1em;
+      color:var(--lime);opacity:.6;
+    }
+    .svc-ico{width:42px;height:42px;color:var(--lime);margin-bottom:18px}
+    .svc h3{font-size:1rem;font-weight:800;margin-bottom:10px}
+    .svc p{color:var(--muted);font-size:.88rem;line-height:1.65}
+    .svc-bar{
+      position:absolute;bottom:0;left:0;right:0;height:3px;
+      background:linear-gradient(90deg,var(--lime),var(--electric));
+      transform-origin:left;animation:bar-in .6s ease both;
+    }
+    .svc:nth-child(1) .svc-bar{animation-delay:.1s}
+    .svc:nth-child(2) .svc-bar{animation-delay:.2s}
+    .svc:nth-child(3) .svc-bar{animation-delay:.3s}
+    .svc:nth-child(4) .svc-bar{animation-delay:.4s}
+    @keyframes bar-in{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+    /* ── TRUST ── */
+    #trust{
+      padding:clamp(56px,8vw,100px) clamp(20px,6vw,80px);
+      background:var(--deep);display:grid;grid-template-columns:1fr 1.4fr;gap:72px;align-items:center;
+    }
+    .score-card{
+      background:var(--card);border:1px solid var(--border);border-radius:16px;padding:40px 32px;text-align:center;
+    }
+    .score{font-size:clamp(4rem,10vw,7rem);font-weight:900;line-height:1;color:var(--lime)}
+    .score-note{color:var(--muted);font-size:.88rem;line-height:1.6;margin-top:12px}
+    .since{margin-top:16px;font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--lime)}
+    .checklist{display:grid;gap:0}
+    .check-item{display:flex;gap:16px;align-items:flex-start;padding:18px 0;border-bottom:1px solid var(--border)}
+    .check-item:first-child{padding-top:0}
+    .check-n{color:var(--lime);font-weight:900;font-size:.88rem;min-width:32px}
+    .check-item p{color:var(--muted);font-size:.92rem;line-height:1.6}
+    .check-item strong{display:block;color:var(--text);font-size:1rem;margin-bottom:4px}
+
+    /* ── CTA ── */
+    #contact{
+      padding:clamp(56px,8vw,100px) clamp(20px,6vw,80px);
+      background:var(--steel);
+      display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center;
+    }
+    .cta-addr{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:rgba(255,255,255,.5);margin-bottom:10px}
+    .cta-side{display:flex;flex-direction:column;gap:10px}
+    .btn-lime-lg{background:var(--lime);color:var(--deep);border:2px solid var(--lime);padding:16px 30px;border-radius:8px;font-weight:800;font-size:.95rem;text-align:center;white-space:nowrap}
+    .btn-ghost-sm{border:2px solid rgba(255,255,255,.2);color:#fff;padding:14px 24px;border-radius:8px;font-weight:700;font-size:.9rem;text-align:center}
+
+    /* ── FOOTER ── */
+    footer{background:#050c14;border-top:1px solid var(--border);padding:28px clamp(20px,6vw,80px);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;color:var(--muted);font-size:.86rem}
+    footer strong{color:var(--text)}
+
+    @media(max-width:960px){
+      nav{display:none}
+      .gauge-wrap{display:none}
+      .grid4{grid-template-columns:1fr 1fr}
+      #trust{grid-template-columns:1fr}
+      #contact{grid-template-columns:1fr}
+    }
+    @media(max-width:560px){
+      .grid4{grid-template-columns:1fr}
+      .hdr-cta{display:none}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#">
+      <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="6" fill="#0f2035"/>
+        <path fill="#7cc420" d="M5 11h22v5H5V11Zm3 7h16v8H8V18Z"/>
+        <path fill="#a3e635" d="M11 21h10v2H11z"/>
+        <path fill="#7cc420" d="M9 26h5v3H9zm9 0h5v3h-5z"/>
+      </svg>
+      Supreme Auto Repair
+    </a>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#trust">Trust</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="hdr-cta" href="tel:5168831746">(516) 883-1746</a>
+  </header>
+
+  <section class="hero">
+    <svg class="hero-img" viewBox="0 0 900 560" preserveAspectRatio="xMidYMid slice" aria-label="Auto repair shop diagnostic view">
+      <style>
+        .scan-ln{animation:scan-mv 5s linear infinite}
+        @keyframes scan-mv{0%{transform:translateY(-100%);opacity:0}10%{opacity:.7}90%{opacity:.7}100%{transform:translateY(800%);opacity:0}}
+        .pulse-ring{animation:pulse-r 2.5s ease-in-out infinite}
+        @keyframes pulse-r{0%,100%{r:0;opacity:.8}100%{r:40;opacity:0}}
+        .grid-dash{animation:grid-fade 4s ease-in-out infinite alternate}
+        @keyframes grid-fade{0%{opacity:.06}100%{opacity:.18}}
+      </style>
+      <defs>
+        <linearGradient id="sup-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#060e1a"/><stop offset="100%" stop-color="#0e1e30"/></linearGradient>
+        <radialGradient id="sup-hl" cx="50%" cy="40%" r="55%"><stop offset="0%" stop-color="rgba(122,196,32,.08)"/><stop offset="100%" stop-color="transparent"/></radialGradient>
+      </defs>
+      <rect width="900" height="560" fill="url(#sup-bg)"/>
+      <rect width="900" height="560" fill="url(#sup-hl)"/>
+      <!-- tech grid background -->
+      <g class="grid-dash" stroke="rgba(122,196,32,.15)" stroke-width="1">
+        <line x1="0" y1="70" x2="900" y2="70"/><line x1="0" y1="140" x2="900" y2="140"/><line x1="0" y1="210" x2="900" y2="210"/>
+        <line x1="0" y1="280" x2="900" y2="280"/><line x1="0" y1="350" x2="900" y2="350"/><line x1="0" y1="420" x2="900" y2="420"/>
+        <line x1="90" y1="0" x2="90" y2="560"/><line x1="180" y1="0" x2="180" y2="560"/><line x1="270" y1="0" x2="270" y2="560"/>
+        <line x1="360" y1="0" x2="360" y2="560"/><line x1="450" y1="0" x2="450" y2="560"/><line x1="540" y1="0" x2="540" y2="560"/>
+        <line x1="630" y1="0" x2="630" y2="560"/><line x1="720" y1="0" x2="720" y2="560"/><line x1="810" y1="0" x2="810" y2="560"/>
+      </g>
+      <!-- floor -->
+      <rect y="420" width="900" height="140" fill="#07111e"/>
+      <line x1="0" y1="420" x2="900" y2="420" stroke="#12233a" stroke-width="2"/>
+      <!-- car on lift (side view) -->
+      <g transform="translate(120,180)">
+        <path d="M0 210 L0 160 L35 90 L85 55 L280 40 L380 52 L450 100 L465 160 L465 210Z" fill="#0e1e32"/>
+        <path d="M60 160 L90 44 L275 34 L330 60" fill="#081628"/>
+        <path d="M60 160 L90 44 L275 34 L330 60Z" fill="#0a1a2c"/>
+        <path d="M74 155 L100 48 L192 40 L195 145Z" fill="#040e1c" opacity=".9"/>
+        <path d="M202 143 L200 40 L298 34 L314 70 L314 136Z" fill="#040e1c" opacity=".9"/>
+        <!-- lime accent lines -->
+        <line x1="2" y1="188" x2="462" y2="188" stroke="#3a6010" stroke-width="3"/>
+        <!-- front light -->
+        <rect x="452" y="150" width="16" height="12" rx="3" fill="#7cc420" opacity=".4"/>
+        <!-- wheels -->
+        <circle cx="85" cy="224" r="46" fill="#080e18"/>
+        <circle cx="85" cy="224" r="34" fill="#0e1a28"/>
+        <circle cx="85" cy="224" r="18" fill="#14223a"/>
+        <circle cx="85" cy="224" r="8" fill="#080e18"/>
+        <g stroke="#1e3a60" stroke-width="2" opacity=".5">
+          <line x1="85" y1="202" x2="85" y2="246"/><line x1="63" y1="224" x2="107" y2="224"/>
+          <line x1="69" y1="208" x2="101" y2="240"/><line x1="101" y1="208" x2="69" y2="240"/>
+        </g>
+        <circle cx="370" cy="224" r="46" fill="#080e18"/>
+        <circle cx="370" cy="224" r="34" fill="#0e1a28"/>
+        <circle cx="370" cy="224" r="18" fill="#14223a"/>
+        <circle cx="370" cy="224" r="8" fill="#080e18"/>
+        <g stroke="#1e3a60" stroke-width="2" opacity=".5">
+          <line x1="370" y1="202" x2="370" y2="246"/><line x1="348" y1="224" x2="392" y2="224"/>
+          <line x1="354" y1="208" x2="386" y2="240"/><line x1="386" y1="208" x2="354" y2="240"/>
+        </g>
+      </g>
+      <!-- diagnostic overlay lines -->
+      <g stroke="#7cc420" stroke-width="1.5" opacity=".35" stroke-dasharray="4 6">
+        <line x1="120" y1="180" x2="580" y2="180"/>
+        <line x1="120" y1="380" x2="580" y2="380"/>
+        <line x1="120" y1="180" x2="120" y2="380"/>
+        <line x1="580" y1="180" x2="580" y2="380"/>
+      </g>
+      <!-- corner brackets -->
+      <g stroke="#7cc420" stroke-width="2" fill="none" opacity=".7">
+        <path d="M125 185 L125 198 L138 198"/>
+        <path d="M575 185 L575 198 L562 198"/>
+        <path d="M125 375 L125 362 L138 362"/>
+        <path d="M575 375 L575 362 L562 362"/>
+      </g>
+      <!-- status readout -->
+      <rect x="680" y="120" width="190" height="140" rx="6" fill="rgba(8,18,30,.85)" stroke="#7cc420" stroke-width="1" opacity=".8"/>
+      <text x="696" y="148" font-size="9" fill="#7cc420" font-family="monospace" font-weight="900" opacity=".9">DIAGNOSTIC SCAN</text>
+      <text x="696" y="166" font-size="8" fill="#7cc420" font-family="monospace" opacity=".7">ENGINE: OK ████████</text>
+      <text x="696" y="182" font-size="8" fill="#7cc420" font-family="monospace" opacity=".7">BRAKES: OK ████████</text>
+      <text x="696" y="198" font-size="8" fill="#f07830" font-family="monospace" opacity=".7">TIRES:  !! ███░░░░░</text>
+      <text x="696" y="214" font-size="8" fill="#7cc420" font-family="monospace" opacity=".7">FLUIDS: OK ████████</text>
+      <text x="696" y="234" font-size="8" fill="#7cc420" font-family="monospace" opacity=".5">SCAN COMPLETE 4.9★</text>
+      <!-- scan line animation -->
+      <rect class="scan-ln" x="0" y="0" width="900" height="3" fill="rgba(122,196,32,.18)"/>
+    </svg>
+    <div class="hero-overlay"></div>
+    <div class="scanline"></div>
+    <div class="grid-dots"></div>
+
+    <div class="hero-inner">
+      <div class="eyebrow">Port Washington repair since 1984</div>
+      <h1>Clear fixes for real <em>drivers.</em></h1>
+      <p class="hero-p">Practical auto repair with straight talk, consistent service, and the respect of a shop that has been in Port Washington for four decades.</p>
+      <div class="btns">
+        <a class="btn btn-lime" href="#contact">Book a repair call</a>
+        <a class="btn btn-ghost" href="#services">See shop services</a>
+      </div>
+    </div>
+
+    <!-- Animated speedometer gauge -->
+    <div class="gauge-wrap" aria-hidden="true">
+      <svg viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="gauge-grad" x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0%" stop-color="#f07830"/>
+            <stop offset="50%" stop-color="#f5c542"/>
+            <stop offset="100%" stop-color="#7cc420"/>
+          </linearGradient>
+        </defs>
+        <circle class="gauge-bg" cx="100" cy="100" r="90"/>
+        <!-- Tick marks -->
+        <g transform="translate(100,100)">
+          <line class="tick tick-major" x1="0" y1="-70" x2="0" y2="-80" transform="rotate(-135)"/>
+          <line class="tick" x1="0" y1="-70" x2="0" y2="-77" transform="rotate(-108)"/>
+          <line class="tick" x1="0" y1="-70" x2="0" y2="-77" transform="rotate(-81)"/>
+          <line class="tick tick-major" x1="0" y1="-70" x2="0" y2="-80" transform="rotate(-54)"/>
+          <line class="tick" x1="0" y1="-70" x2="0" y2="-77" transform="rotate(-27)"/>
+          <line class="tick tick-major" x1="0" y1="-70" x2="0" y2="-80" transform="rotate(0)"/>
+          <line class="tick" x1="0" y1="-70" x2="0" y2="-77" transform="rotate(27)"/>
+          <line class="tick tick-major" x1="0" y1="-70" x2="0" y2="-80" transform="rotate(54)"/>
+        </g>
+        <!-- Arc track -->
+        <circle class="gauge-track" cx="100" cy="100" r="70" stroke-dasharray="283" stroke-dashoffset="-40.5" transform="rotate(-225 100 100)"/>
+        <!-- Animated fill arc -->
+        <circle class="gauge-fill" cx="100" cy="100" r="70" transform="rotate(-225 100 100)"/>
+        <!-- Needle -->
+        <g class="gauge-needle">
+          <line x1="100" y1="100" x2="100" y2="36" stroke="#e2eaf0" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="100" cy="100" r="6" fill="#7cc420"/>
+        </g>
+        <text x="100" y="126" text-anchor="middle" fill="#7a98b0" font-size="9" font-family="system-ui" letter-spacing="2">PORT WASHINGTON</text>
+        <text x="100" y="145" text-anchor="middle" fill="#7cc420" font-size="13" font-weight="900" font-family="system-ui">4.9 ★</text>
+      </svg>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="sec-head">
+      <div>
+        <div class="sec-label">Services</div>
+        <h2>Service without confusion.</h2>
+      </div>
+      <p class="sub">Straightforward categories. Plain descriptions. Direct calls to action — no mystery before you hand over the keys.</p>
+    </div>
+    <div class="grid4">
+      <article class="svc">
+        <svg class="svc-ico" viewBox="0 0 48 48" fill="none">
+          <path fill="currentColor" d="M14 8h20l5 14H9l5-14Zm-3 18h26v12h-6v-4H17v4h-6V26Z"/>
+        </svg>
+        <h3>General Repair</h3>
+        <p>Diagnosis, maintenance, fluids, belts, batteries, and full road-readiness checks.</p>
+        <div class="svc-bar"></div>
+      </article>
+      <article class="svc">
+        <svg class="svc-ico" viewBox="0 0 48 48" fill="none">
+          <path fill="currentColor" d="M22 6h4v22h-4V6Zm-9 27h22v5H13v-5Zm4-8h14l4 6H13l4-6Z"/>
+        </svg>
+        <h3>Brakes</h3>
+        <p>Pads, rotors, inspections, noise concerns, and pedal feel — diagnosed right.</p>
+        <div class="svc-bar"></div>
+      </article>
+      <article class="svc">
+        <svg class="svc-ico" viewBox="0 0 48 48" fill="none">
+          <path fill="currentColor" d="M24 6a14 14 0 1 1 0 28 14 14 0 0 1 0-28Zm0 6a8 8 0 1 0 0 16 8 8 0 0 0 0-16Z"/>
+        </svg>
+        <h3>Tires</h3>
+        <p>Rotation, pressure, wear guidance, and safety review before every long trip.</p>
+        <div class="svc-bar"></div>
+      </article>
+      <article class="svc">
+        <svg class="svc-ico" viewBox="0 0 48 48" fill="none">
+          <path fill="currentColor" d="M10 12h28v8H10v-8Zm0 12h28v12H10V24Zm6 3v6h5v-6h-5Z"/>
+        </svg>
+        <h3>Inspection Ready</h3>
+        <p>Pre-inspection fixes, warning light diagnosis, and repair planning.</p>
+        <div class="svc-bar"></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="trust">
+    <div class="score-card">
+      <div class="since">Est. 1984</div>
+      <div class="score">4.9</div>
+      <div class="score-note">Google-rated by Port Washington drivers — four decades of steady, honest work.</div>
+    </div>
+    <div>
+      <div class="sec-label">How we work</div>
+      <h2 style="margin-bottom:32px">Trusted by Port Washington for 40 years.</h2>
+      <div class="checklist">
+        <div class="check-item">
+          <span class="check-n">01</span>
+          <div><strong>Describe the issue</strong><p>Call ahead or drop in. Tell us what you are hearing, seeing, or feeling — and we take it from there.</p></div>
+        </div>
+        <div class="check-item">
+          <span class="check-n">02</span>
+          <div><strong>Get a clear diagnosis</strong><p>We check the car and give you an honest assessment with options — no pressure, no jargon.</p></div>
+        </div>
+        <div class="check-item">
+          <span class="check-n">03</span>
+          <div><strong>Pick up ready to drive</strong><p>Work is done right, double-checked, and explained when you come in. Receipts included.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div>
+      <div class="cta-addr">20 Munson St, Port Washington, NY</div>
+      <h2>Tell the shop what is going on.</h2>
+      <p class="sub" style="margin-top:12px;color:rgba(255,255,255,.65)">Mon–Fri 8 AM–6 PM · Saturday 8 AM–3 PM</p>
+    </div>
+    <div class="cta-side">
+      <a class="btn-lime-lg" href="tel:5168831746">(516) 883-1746</a>
+      <a class="btn-ghost-sm" href="#services">Browse services</a>
+    </div>
+  </section>
+
+  <footer>
+    <strong>Supreme Auto Repair</strong>
+    <span>20 Munson St, Port Washington, NY &nbsp;·&nbsp; (516) 883-1746</span>
+    <span>Mon–Fri 8–6 · Sat 8–3</span>
+  </footer>
+</body>
+</html>

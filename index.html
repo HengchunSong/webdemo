@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>New York Local Business Website Demos</title>
+  <style>
+    :root {
+      --ink: #111827;
+      --muted: #5f6b7a;
+      --paper: #f7f2e8;
+      --card: #ffffff;
+      --line: #ded8ca;
+      --rust: #b85f44;
+      --green: #2f7d4a;
+      --blue: #245a7a;
+      --gold: #d8a23a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 10%, rgba(216, 162, 58, .22), transparent 32%),
+        radial-gradient(circle at 88% 16%, rgba(36, 90, 122, .18), transparent 30%),
+        linear-gradient(135deg, #fbf8ef, var(--paper));
+      font-family: Inter, Arial, sans-serif;
+      letter-spacing: 0;
+    }
+    a { color: inherit; text-decoration: none; }
+    header {
+      padding: clamp(28px, 6vw, 72px) clamp(18px, 5vw, 72px) 18px;
+      display: grid;
+      gap: 26px;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+    }
+    .brand svg { width: 36px; height: 36px; }
+    .badge {
+      border: 1px solid rgba(17, 24, 39, .16);
+      border-radius: 999px;
+      padding: 9px 13px;
+      color: var(--muted);
+      background: rgba(255, 255, 255, .62);
+      backdrop-filter: blur(12px);
+      font-size: .9rem;
+    }
+    .hero {
+      min-height: 42vh;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      align-items: center;
+      gap: clamp(24px, 6vw, 70px);
+      padding: 22px 0 48px;
+    }
+    h1 {
+      font-size: clamp(2.55rem, 6vw, 5.6rem);
+      line-height: .95;
+      margin: 0 0 18px;
+      max-width: 12ch;
+    }
+    .lead {
+      max-width: 680px;
+      color: var(--muted);
+      font-size: 1.08rem;
+      line-height: 1.7;
+    }
+    .hero-art {
+      aspect-ratio: 1.12;
+      border: 1px solid rgba(17, 24, 39, .12);
+      border-radius: 8px;
+      background: #161414;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 28px 90px rgba(31, 34, 40, .18);
+    }
+    .hero-art:before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(255, 255, 255, .08) 1px, transparent 1px),
+        linear-gradient(rgba(255, 255, 255, .08) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: linear-gradient(135deg, #000, transparent 75%);
+    }
+    .orbit {
+      position: absolute;
+      inset: 14%;
+      border: 2px dashed rgba(216, 162, 58, .55);
+      border-radius: 50%;
+      animation: spin 28s linear infinite;
+    }
+    .tile {
+      position: absolute;
+      width: 30%;
+      aspect-ratio: 1;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      color: white;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, .28);
+    }
+    .tile svg { width: 48%; height: 48%; }
+    .tile:nth-child(2) { left: 12%; top: 15%; background: var(--rust); }
+    .tile:nth-child(3) { right: 12%; top: 23%; background: var(--green); }
+    .tile:nth-child(4) { left: 26%; bottom: 11%; background: var(--blue); }
+    .tile:nth-child(5) { right: 18%; bottom: 18%; background: var(--gold); color: #20160d; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    main {
+      padding: 0 clamp(18px, 5vw, 72px) clamp(48px, 7vw, 86px);
+    }
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 20px;
+    }
+    h2 {
+      font-size: clamp(1.8rem, 4vw, 3.1rem);
+      line-height: 1;
+      margin: 0;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+    }
+    .card {
+      min-height: 210px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 20px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, .82);
+      border: 1px solid var(--line);
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .card:before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 5px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 45px rgba(31, 34, 40, .13);
+      border-color: rgba(17, 24, 39, .24);
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.02rem;
+      line-height: 1.2;
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.55;
+      font-size: .94rem;
+    }
+    .meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--accent);
+      font-weight: 900;
+      font-size: .88rem;
+    }
+    .arrow {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      border: 1px solid color-mix(in srgb, var(--accent), #fff 55%);
+    }
+    footer {
+      padding: 26px clamp(18px, 5vw, 72px);
+      color: var(--muted);
+      border-top: 1px solid rgba(17, 24, 39, .12);
+      background: rgba(255, 255, 255, .45);
+    }
+    @media (max-width: 1100px) {
+      .grid { grid-template-columns: repeat(3, 1fr); }
+      .hero { grid-template-columns: 1fr; }
+      .hero-art { max-width: 560px; }
+    }
+    @media (max-width: 720px) {
+      .grid { grid-template-columns: 1fr; }
+      .nav, .section-head { align-items: flex-start; flex-direction: column; }
+      .badge { border-radius: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a class="brand" href="./">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="8" y="10" width="48" height="38" rx="8" fill="#245a7a"/>
+          <path d="M15 42 29 28l9 9 7-7 4 12H15Z" fill="#d8a23a"/>
+          <circle cx="43" cy="21" r="5" fill="#f7f2e8"/>
+        </svg>
+        NY Web Demo Index
+      </a>
+      <span class="badge">10 static business website demos</span>
+    </div>
+    <section class="hero" aria-label="Project overview">
+      <div>
+        <h1>Local business sites, ready to browse.</h1>
+        <p class="lead">A collection of one-page website demos for highly rated New York businesses without dedicated websites. Use the project index below to open each concept.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit"></div>
+        <div class="tile"><svg viewBox="0 0 48 48"><path fill="currentColor" d="M9 28h30l-5-12H14L9 28Zm2 4h26v8h-6v-3H17v3h-6v-8Z"/></svg></div>
+        <div class="tile"><svg viewBox="0 0 48 48"><path fill="currentColor" d="M8 34c8-18 21-25 32-20-2 18-14 27-32 20Z"/></svg></div>
+        <div class="tile"><svg viewBox="0 0 48 48"><path fill="currentColor" d="M12 7h18a6 6 0 0 1 6 6v28H18a6 6 0 0 1-6-6V7Z"/></svg></div>
+        <div class="tile"><svg viewBox="0 0 48 48"><path fill="currentColor" d="M7 26c5-11 28-14 34-1-5 12-28 14-34 1Z"/></svg></div>
+      </div>
+    </section>
+  </header>
+  <main>
+    <div class="section-head">
+      <h2>Project Home</h2>
+      <p class="lead">Click any card to enter the corresponding website.</p>
+    </div>
+    <section class="grid" aria-label="Website demo links">
+      <a class="card" href="./j-and-r-auto-body/" style="--accent:#c62828"><div><h3>J &amp; R Auto Body &amp; Repair</h3><p>Collision repair, towing, and mechanical service in Shirley.</p></div><div class="meta"><span>Auto body</span><span class="arrow">&rarr;</span></div></a>
+      <a class="card" href="./slack-automotive-collision-paint/" style="--accent:#1f5b4d"><div><h3>Slack Automotive Collision &amp; Paint</h3><p>Collision, paint, and restoration services in Gasport.</p></div><div class="meta"><span>Paint shop</span><span class="arrow">&rarr;</span></div></a>
+      <a class="card" href="./supreme-auto-repair/" style="--accent:#245a7a"><div><h3>Supreme Auto Repair</h3><p>General repair and diagnostic-focused local auto service.</p></div><div class="meta"><span>Repair shop</span><span class="arrow">&rarr;</span></div></a>
+      <a class="card" href="./big-landscaping/" style="--accent:#2f7d4a"><div><h3>BIG Landscaping</h3><p>Rochester lawn care, cleanups, beds, and outdoor work.</p></div><div class="meta"><span>Landscaping</span><span class="arrow">&rarr;</span></div></a>
+      <a class="card" href="./henry-bookbinding-co/" style="--accent:#7f2d2a"><div><h3>Henry Bookbinding Co</h3><p>Custom binding, repair, portfolios, and archival projects.</p></div><div class="meta"><span>Bookbinding</span><span class="arrow">&rarr;</span></div></a>
+      <a class="card" href="./little-einstein-daycare/" style="--accent:#2b8c8c"><div><h3>Little Einstein Daycare</h3><p>Warm parent-focused childcare page for Middle Village families.</p></div><div class="meta"><span>Daycare</span><span class="arrow">&rarr;</span></div></a>
+      <a class="card" href="./wade-and-me-salon-barbershop/" style="--accent:#b85f44"><div><h3>Wade and Me Salon and Barbershop</h3><p>Salon, barbering, appointments, and style-forward services.</p></div><div class="meta"><span>Salon</span><span class="arrow">&rarr;</span></div></a>
+      <a class="card" href="./happy-pappi-arepas-bar/" style="--accent:#e64b2e"><div><h3>Happy Pappi Arepas Bar</h3><p>Venezuelan arepas, pop-up schedule, and catering page.</p></div><div class="meta"><span>Food</span><span class="arrow">&rarr;</span></div></a>
+      <a class="card" href="./back-bar-beer-garden-cabin/" style="--accent:#4e6b3d"><div><h3>Back Bar Beer Garden &amp; The Cabin</h3><p>Beer garden, cabin nights, menus, events, and visits.</p></div><div class="meta"><span>Beer garden</span><span class="arrow">&rarr;</span></div></a>
+      <a class="card" href="./black-river-cattle-company/" style="--accent:#5f7f45"><div><h3>Black River Cattle Company</h3><p>Farm-direct meat ordering, bulk beef, and availability.</p></div><div class="meta"><span>Farm food</span><span class="arrow">&rarr;</span></div></a>
+    </section>
+  </main>
+  <footer>Published as a static demo project for GitHub Pages.</footer>
+</body>
+</html>

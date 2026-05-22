@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Henry Bookbinding Co | New York, NY</title>
+  <style>
+    :root{
+      --oxblood:#6e1c1c;--deep:#1c0e08;--gold:#c9913a;--pale:#f9f3e5;
+      --cream:#fdf8ed;--parchment:#f0e8d0;--ink:#2a1810;--muted:#7a6458;--line:#d8c8a8;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:Georgia,'Times New Roman',serif;background:var(--cream);color:var(--ink);overflow-x:hidden}
+    a{color:inherit;text-decoration:none}
+    img{display:block;max-width:100%}
+
+    /* ── HEADER ── */
+    header{
+      position:sticky;top:0;z-index:20;
+      display:flex;align-items:center;justify-content:space-between;gap:24px;
+      padding:14px clamp(18px,5vw,72px);
+      background:rgba(253,248,237,.96);backdrop-filter:blur(16px);
+      border-bottom:1px solid rgba(110,28,28,.15);
+    }
+    .brand{display:flex;align-items:center;gap:12px;font-family:Georgia,serif;font-weight:700;font-size:1rem;letter-spacing:.01em}
+    nav{display:flex;gap:24px;font-family:system-ui,'Inter',sans-serif;font-size:.88rem;color:var(--muted)}
+    nav a:hover{color:var(--oxblood)}
+    .hdr-cta{background:var(--oxblood);color:#fff;border-radius:4px;padding:10px 18px;font-family:system-ui;font-weight:800;font-size:.88rem;letter-spacing:.01em}
+
+    /* ── HERO ── */
+    .hero{min-height:88vh;display:grid;grid-template-columns:1fr .88fr;overflow:hidden;background:var(--cream)}
+    .hero-copy{
+      padding:clamp(64px,9vw,120px) clamp(22px,5vw,72px);
+      display:flex;flex-direction:column;justify-content:center;
+      background:linear-gradient(90deg,rgba(255,255,255,.3) 0 1px,transparent 1px) 0 0/22px 22px,var(--cream);
+      position:relative;
+    }
+    .eyebrow{color:var(--oxblood);font-family:system-ui,'Inter',sans-serif;font-size:.72rem;font-weight:900;text-transform:uppercase;letter-spacing:.14em;margin-bottom:20px;display:flex;align-items:center;gap:10px}
+    .eyebrow::before{content:'';display:block;width:28px;height:1px;background:var(--oxblood);border-radius:2px}
+    h1{font-size:clamp(2.6rem,6.5vw,5.5rem);line-height:.92;font-weight:700;letter-spacing:-.02em;max-width:11ch}
+    /* Gold foil effect on highlighted text */
+    h1 em{
+      font-style:normal;
+      background:linear-gradient(135deg,#c9913a 0%,#f0d080 40%,#c9913a 60%,#a07020 100%);
+      -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+    }
+    .hero-p{margin:24px 0 36px;max-width:540px;color:var(--muted);line-height:1.78;font-size:1.04rem}
+    .btns{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{padding:14px 24px;border-radius:4px;font-family:system-ui,'Inter',sans-serif;font-weight:800;font-size:.92rem;display:inline-flex;align-items:center;gap:8px;transition:.2s;letter-spacing:.01em}
+    .btn-primary{background:var(--oxblood);color:#fff;border:2px solid var(--oxblood)}
+    .btn-primary:hover{background:#5a1616}
+    .btn-outline{border:2px solid var(--oxblood);color:var(--oxblood)}
+    .btn-outline:hover{background:rgba(110,28,28,.05)}
+
+    /* Book art column — animated spine stacks */
+    .hero-art{
+      background:var(--deep);display:grid;place-items:center;
+      position:relative;overflow:hidden;min-height:480px;
+    }
+    .hero-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.28;mix-blend-mode:screen;filter:sepia(.4)}
+    .spines{
+      position:relative;display:flex;align-items:flex-end;gap:11px;
+      width:min(380px,75%);height:320px;
+    }
+    .sp{
+      flex:1;border-radius:5px 5px 2px 2px;
+      box-shadow:inset 5px 0 rgba(255,255,255,.1),inset -8px 0 rgba(0,0,0,.22),2px 4px 12px rgba(0,0,0,.5);
+      animation:spine-rise .9s cubic-bezier(.4,0,.2,1) both;
+    }
+    .sp:nth-child(1){height:72%;background:var(--oxblood);animation-delay:.05s}
+    .sp:nth-child(2){height:90%;background:#4a6b7a;animation-delay:.13s}
+    .sp:nth-child(3){height:100%;background:#2d4d63;animation-delay:.21s}
+    .sp:nth-child(4){height:80%;background:#7a6020;animation-delay:.29s}
+    .sp:nth-child(5){height:94%;background:#5a3a20;animation-delay:.37s}
+    .sp:nth-child(6){height:76%;background:#6e3c4a;animation-delay:.45s}
+    @keyframes spine-rise{from{transform:translateY(60px);opacity:0}to{transform:translateY(0);opacity:1}}
+
+    /* Animated stitch SVG across a "page" */
+    .stitch-svg{position:absolute;bottom:20px;left:0;right:0;height:30px;pointer-events:none}
+    .stitch{
+      stroke-dasharray:600;stroke-dashoffset:600;
+      animation:stitch-draw 3s ease-out 1s forwards;
+    }
+    @keyframes stitch-draw{to{stroke-dashoffset:0}}
+
+    /* ── CRAFT ── */
+    #craft{padding:clamp(56px,8vw,100px) clamp(20px,5vw,72px);background:var(--pale)}
+    .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:44px;flex-wrap:wrap}
+    .sec-label{font-family:system-ui,'Inter',sans-serif;font-size:.72rem;font-weight:900;text-transform:uppercase;letter-spacing:.14em;color:var(--gold);margin-bottom:10px}
+    h2{font-size:clamp(2rem,5vw,3.2rem);font-weight:700;letter-spacing:-.02em;line-height:1.05}
+    .sub{color:var(--muted);line-height:1.7;max-width:400px;font-size:.95rem;font-family:system-ui}
+    .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .svc{
+      background:var(--parchment);border:1px solid var(--line);border-radius:8px;padding:32px 26px;
+      position:relative;overflow:hidden;transition:box-shadow .25s;
+    }
+    .svc:hover{box-shadow:0 8px 32px rgba(110,28,28,.1)}
+    .svc-ico{width:46px;height:46px;color:var(--oxblood);margin-bottom:22px}
+    .svc h3{font-size:1.2rem;font-weight:700;margin-bottom:10px}
+    .svc p{color:var(--muted);font-family:system-ui;font-size:.9rem;line-height:1.65}
+    /* Decorative ruled line */
+    .svc::after{content:'';display:block;margin-top:20px;height:1px;background:repeating-linear-gradient(90deg,var(--gold) 0 14px,transparent 14px 20px)}
+
+    /* ── PROCESS ── */
+    #process{
+      padding:clamp(56px,8vw,100px) clamp(20px,5vw,72px);
+      background:var(--deep);color:#fff;
+      display:grid;grid-template-columns:.95fr 1.05fr;gap:56px;align-items:center;
+    }
+    #process .sec-label{color:var(--gold)}
+    #process h2{color:#fff}
+    #process .sub{color:#d8c8b0;margin-top:14px;font-size:1rem;max-width:480px}
+    .ruler{display:grid;gap:0}
+    .ruler-row{
+      display:grid;grid-template-columns:80px 1fr;gap:20px;align-items:center;
+      padding:18px 0;border-bottom:1px solid rgba(255,255,255,.1);
+    }
+    .ruler-row:last-child{border:none}
+    .ruler-row span{color:var(--gold);font-family:system-ui;font-weight:900;font-size:.88rem;text-transform:uppercase;letter-spacing:.08em}
+    .ruler-row i{
+      display:block;height:2px;
+      background:repeating-linear-gradient(90deg,var(--gold) 0 14px,transparent 14px 22px);
+      animation:rule-draw 1.5s ease both;
+    }
+    .ruler-row:nth-child(1) i{animation-delay:.3s}
+    .ruler-row:nth-child(2) i{animation-delay:.5s}
+    .ruler-row:nth-child(3) i{animation-delay:.7s}
+    .ruler-row:nth-child(4) i{animation-delay:.9s}
+    @keyframes rule-draw{from{transform:scaleX(0);transform-origin:left}to{transform:scaleX(1)}}
+
+    /* ── GALLERY ── */
+    #gallery{padding:clamp(56px,8vw,100px) clamp(20px,5vw,72px);background:var(--cream)}
+    .gallery{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:44px}
+    .gallery img{width:100%;height:360px;object-fit:cover;border-radius:8px}
+
+    /* ── CTA ── */
+    #contact{
+      padding:clamp(56px,8vw,100px) clamp(20px,5vw,72px);
+      background:var(--parchment);border-top:2px solid var(--line);
+      display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center;
+    }
+    .cta-addr{font-family:system-ui;font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin-bottom:10px}
+    #contact .sub{color:var(--muted);margin-top:10px;font-family:system-ui}
+    .cta-side{display:flex;flex-direction:column;gap:10px}
+
+    /* ── FOOTER ── */
+    footer{background:var(--deep);color:#a08070;padding:28px clamp(20px,5vw,72px);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;font-family:system-ui;font-size:.86rem}
+    footer strong{color:#f9f3e5}
+
+    @media(max-width:900px){
+      nav{display:none}
+      .hero,.#process,.gallery{grid-template-columns:1fr}
+      .hero-art{min-height:340px}
+      .grid3{grid-template-columns:1fr 1fr}
+      #process{grid-template-columns:1fr}
+      #contact{grid-template-columns:1fr}
+    }
+    @media(max-width:560px){
+      .grid3,.gallery{grid-template-columns:1fr}
+      .hdr-cta{display:none}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#">
+      <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="4" fill="#6e1c1c"/>
+        <path fill="#f9f3e5" d="M10 6h14a4 4 0 0 1 4 4v18H14a4 4 0 0 1-4-4V6Z"/>
+        <path fill="#6e1c1c" d="M13 11h10v2H13zm0 4h11v2H13zm0 4h8v2h-8z"/>
+      </svg>
+      Henry Bookbinding Co
+    </a>
+    <nav>
+      <a href="#craft">Craft</a>
+      <a href="#process">Process</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="hdr-cta" href="tel:2129621977">(212) 962-1977</a>
+  </header>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow">Custom binding · New York City</div>
+      <h1>Books made to be <em>kept.</em></h1>
+      <p class="hero-p">Tactile, quietly premium bookbinding for special volumes, restoration, portfolios, archives, and unusual requests that deserve careful, unhurried hands in New York City.</p>
+      <div class="btns">
+        <a class="btn btn-primary" href="#contact">Discuss a project</a>
+        <a class="btn btn-outline" href="#craft">Explore craft</a>
+      </div>
+    </div>
+
+    <div class="hero-art">
+      <svg viewBox="0 0 600 450" preserveAspectRatio="xMidYMid slice" style="display:block;width:100%;height:100%;position:absolute;inset:0" aria-label="Bookbinding craft workshop">
+        <style>
+          .needle-mv{animation:needle-stitch 4s ease-in-out infinite}
+          @keyframes needle-stitch{0%,100%{transform:translateY(0)}50%{transform:translateY(60px)}}
+          .thread{stroke-dasharray:400;stroke-dashoffset:400;animation:thread-draw 4s ease-in-out infinite}
+          @keyframes thread-draw{0%,100%{stroke-dashoffset:400}50%{stroke-dashoffset:0}}
+          .candle{animation:candle-flicker 1.5s ease-in-out infinite alternate}
+          @keyframes candle-flicker{0%{transform:scale(1,1) rotate(-2deg)}100%{transform:scale(.8,1.2) rotate(3deg)}}
+        </style>
+        <defs>
+          <linearGradient id="hb-bg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#2a1c10"/><stop offset="100%" stop-color="#1a0e06"/>
+          </linearGradient>
+          <radialGradient id="hb-lamp" cx="55%" cy="15%" r="45%">
+            <stop offset="0%" stop-color="rgba(240,200,100,.22)"/><stop offset="100%" stop-color="transparent"/>
+          </radialGradient>
+          <radialGradient id="hb-candle-glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="rgba(255,200,80,.4)"/><stop offset="100%" stop-color="transparent"/>
+          </radialGradient>
+        </defs>
+        <!-- workshop background -->
+        <rect width="600" height="450" fill="url(#hb-bg)"/>
+        <rect width="600" height="450" fill="url(#hb-lamp)"/>
+        <!-- wood shelf background -->
+        <rect y="0" width="600" height="180" fill="#1e1008" opacity=".6"/>
+        <!-- books on shelf -->
+        <g transform="translate(30,30)">
+          <rect width="28" height="130" rx="3" fill="#6e1c1c"/>
+          <rect x="2" y="0" width="6" height="130" fill="rgba(255,255,255,.06)"/>
+          <rect x="32" width="22" height="115" rx="3" fill="#2d4d63"/>
+          <rect x="56" width="32" height="140" rx="3" fill="#4a6b7a"/>
+          <rect x="90" width="24" height="108" rx="3" fill="#7a6020"/>
+          <rect x="116" width="18" height="122" rx="3" fill="#5a3a20"/>
+          <rect x="136" width="28" height="134" rx="3" fill="#6e1c1c"/>
+          <rect x="166" width="20" height="110" rx="3" fill="#3a5a3a"/>
+          <rect x="188" width="24" height="126" rx="3" fill="#4a3060"/>
+          <rect x="214" width="30" height="118" rx="3" fill="#2d4d63"/>
+          <!-- gold spine lines -->
+          <g stroke="rgba(201,145,58,.5)" stroke-width="1">
+            <line x1="0" y1="15" x2="28" y2="15"/><line x1="0" y1="25" x2="28" y2="25"/>
+            <line x1="56" y1="15" x2="88" y2="15"/>
+            <line x1="136" y1="18" x2="164" y2="18"/><line x1="136" y1="28" x2="164" y2="28"/>
+          </g>
+        </g>
+        <!-- craft table surface -->
+        <rect y="185" width="600" height="265" fill="#2e1a0a"/>
+        <rect y="185" width="600" height="10" fill="#3a2210"/>
+        <!-- table surface highlight -->
+        <rect y="195" width="600" height="5" fill="rgba(255,220,150,.06)"/>
+        <!-- leather piece on table -->
+        <path d="M80 230 L420 220 L440 360 L60 368Z" fill="#4a2010" opacity=".9"/>
+        <!-- book being bound (half-open) -->
+        <g transform="translate(140,240)">
+          <!-- pages stack -->
+          <rect width="200" height="120" rx="2" fill="#f9f0e0"/>
+          <g stroke="rgba(0,0,0,.08)" stroke-width="1">
+            <line x1="0" y1="20" x2="200" y2="20"/><line x1="0" y1="40" x2="200" y2="40"/>
+            <line x1="0" y1="60" x2="200" y2="60"/><line x1="0" y1="80" x2="200" y2="80"/>
+            <line x1="0" y1="100" x2="200" y2="100"/>
+          </g>
+          <!-- leather cover front -->
+          <rect x="-12" y="-8" width="14" height="136" rx="3" fill="#6e1c1c"/>
+          <rect x="-10" y="0" width="6" height="120" fill="rgba(255,255,255,.08)"/>
+          <!-- spine stitching visible -->
+          <g class="thread" stroke="#c9913a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M-5 10 L-5 18 L-8 18 L-8 26 L-5 26 L-5 34 L-8 34 L-8 42 L-5 42 L-5 50 L-8 50 L-8 58 L-5 58 L-5 66 L-8 66 L-8 74 L-5 74 L-5 82 L-8 82 L-8 90 L-5 90 L-5 98 L-8 98 L-8 106 L-5 106 L-5 114"/>
+          </g>
+        </g>
+        <!-- tools on table -->
+        <!-- bone folder -->
+        <path d="M380 300 L440 280 L445 290 L385 312Z" fill="#e8d0a0" opacity=".9"/>
+        <!-- awl -->
+        <line x1="440" y1="250" x2="460" y2="380" stroke="#8a6030" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="440" cy="250" r="12" fill="#5a3018"/>
+        <!-- thread spool -->
+        <g transform="translate(480,310)">
+          <ellipse cx="0" cy="0" rx="22" ry="10" fill="#c9913a"/>
+          <rect x="-16" y="0" width="32" height="28" fill="#c9913a"/>
+          <ellipse cx="0" cy="28" rx="22" ry="10" fill="#a07028"/>
+          <ellipse cx="0" cy="14" rx="12" ry="6" fill="#e8b860"/>
+        </g>
+        <!-- candle -->
+        <g transform="translate(540,215)">
+          <rect x="-6" y="0" width="12" height="50" rx="2" fill="#f8f0e0"/>
+          <rect x="-5" y="5" width="10" height="40" fill="rgba(240,200,100,.15)"/>
+          <!-- flame -->
+          <g class="candle">
+            <path d="M0 0 C-5,-15 -8,-28 0,-36 C8,-28 5,-15 0,0" fill="#f0a020"/>
+            <path d="M0 -2 C-3,-12 -5,-22 0,-28 C5,-22 3,-12 0,-2" fill="#ffe070"/>
+            <ellipse cx="0" cy="0" rx="4" ry="3" fill="#ff8010" opacity=".7"/>
+          </g>
+          <!-- candle glow -->
+          <ellipse cx="0" cy="10" rx="40" ry="30" fill="url(#hb-candle-glow)"/>
+        </g>
+        <!-- ruler on table -->
+        <rect x="50" y="390" width="280" height="12" rx="2" fill="#d4b870" opacity=".8"/>
+        <g stroke="rgba(0,0,0,.3)" stroke-width="1" opacity=".7">
+          <line x1="70" y1="390" x2="70" y2="402"/><line x1="90" y1="390" x2="90" y2="398"/>
+          <line x1="110" y1="390" x2="110" y2="402"/><line x1="130" y1="390" x2="130" y2="398"/>
+          <line x1="150" y1="390" x2="150" y2="402"/>
+        </g>
+      </svg>
+      <div class="spines" aria-hidden="true">
+        <div class="sp"></div>
+        <div class="sp"></div>
+        <div class="sp"></div>
+        <div class="sp"></div>
+        <div class="sp"></div>
+        <div class="sp"></div>
+      </div>
+      <!-- Animated stitching -->
+      <svg class="stitch-svg" viewBox="0 0 600 30" aria-hidden="true">
+        <path class="stitch" d="M0 15 L12 6 L24 24 L36 6 L48 24 L60 6 L72 24 L84 6 L96 24 L108 6 L120 24 L132 6 L144 24 L156 6 L168 24 L180 6 L192 24 L204 6 L216 24 L228 6 L240 24 L252 6 L264 24 L276 6 L288 24 L300 6 L312 24 L324 6 L336 24 L348 6 L360 24 L372 6 L384 24 L396 6 L408 24 L420 6 L432 24 L444 6 L456 24 L468 6 L480 24 L492 6 L504 24 L516 6 L528 24 L540 6 L552 24 L564 6 L576 24 L588 6 L600 15"
+          fill="none" stroke="#c9913a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </section>
+
+  <section id="craft">
+    <div class="sec-head">
+      <div>
+        <div class="sec-label">Services</div>
+        <h2>Quietly exacting craft.</h2>
+      </div>
+      <p class="sub">Every project gets the material, structure, and finish decisions it deserves — nothing rushed, nothing generic.</p>
+    </div>
+    <div class="grid3">
+      <article class="svc">
+        <svg class="svc-ico" viewBox="0 0 48 48" fill="none">
+          <path fill="currentColor" d="M12 7h18a6 6 0 0 1 6 6v28H18a6 6 0 0 1-6-6V7Z"/>
+        </svg>
+        <h3>Custom Binding</h3>
+        <p>Presentation books, family volumes, journals, and special editions — made for the shelf and the hand.</p>
+      </article>
+      <article class="svc">
+        <svg class="svc-ico" viewBox="0 0 48 48" fill="none">
+          <path fill="currentColor" d="M10 12h28v6H10v-6Zm0 10h28v14H10V22Zm6 4v6h16v-6H16Z"/>
+        </svg>
+        <h3>Restoration &amp; Repair</h3>
+        <p>Careful, structure-first work for books that have come apart and need to last another century.</p>
+      </article>
+      <article class="svc">
+        <svg class="svc-ico" viewBox="0 0 48 48" fill="none">
+          <path fill="currentColor" d="M8 17h32v22H8V17Zm6-8h20v5H14V9Z"/>
+        </svg>
+        <h3>Commercial &amp; Archive</h3>
+        <p>Small runs, portfolios, institutional requests, and archival projects with proper documentation.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="process">
+    <div>
+      <div class="sec-label">Project intake</div>
+      <h2>Good binding begins with a good brief.</h2>
+      <p class="sub">We collect dimensions, materials, photos, deadlines, and shipping needs before the first conversation — so the call is about craft, not logistics.</p>
+    </div>
+    <div class="ruler">
+      <div class="ruler-row"><span>Measure</span><i></i></div>
+      <div class="ruler-row"><span>Material</span><i></i></div>
+      <div class="ruler-row"><span>Construct</span><i></i></div>
+      <div class="ruler-row"><span>Finish</span><i></i></div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="sec-head">
+      <div>
+        <div class="sec-label">The work</div>
+        <h2>A gallery that feels tactile.</h2>
+      </div>
+      <p class="sub">Large, warm images show the difference between a print shop and a craft shop.</p>
+    </div>
+    <div class="gallery">
+      <svg style="display:block;width:100%;height:360px;border-radius:8px" viewBox="0 0 900 360" preserveAspectRatio="xMidYMid slice" aria-label="Leather bound book">
+        <defs>
+          <linearGradient id="hb-g1-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2a1a0e"/><stop offset="100%" stop-color="#1a0e06"/></linearGradient>
+          <linearGradient id="hb-g1-cover" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a1a1a"/><stop offset="45%" stop-color="#7a2020"/><stop offset="100%" stop-color="#3a0e0e"/></linearGradient>
+          <radialGradient id="hb-g1-light" cx="45%" cy="35%" r="55%"><stop offset="0%" stop-color="#f0d080" stop-opacity=".35"/><stop offset="100%" stop-color="transparent"/></radialGradient>
+        </defs>
+        <style>
+          .hb-g1-shim{animation:hb-g1-sh 4s ease-in-out infinite}
+          @keyframes hb-g1-sh{0%,100%{opacity:.15}50%{opacity:.55}}
+        </style>
+        <rect width="900" height="360" fill="url(#hb-g1-bg)"/>
+        <rect width="900" height="360" fill="url(#hb-g1-light)"/>
+        <!-- Book standing upright, slightly angled -->
+        <!-- Back cover -->
+        <path d="M290 40 L290 320 L620 332 L620 28Z" fill="#3a0e0e"/>
+        <!-- Spine -->
+        <path d="M260 46 L260 318 L290 320 L290 40Z" fill="#4a1414" fill-opacity=".9"/>
+        <line x1="272" y1="46" x2="272" y2="318" stroke="#8a3020" stroke-width="1" stroke-opacity=".4"/>
+        <!-- Front cover -->
+        <path d="M260 46 L260 318 L580 332 L580 32Z" fill="url(#hb-g1-cover)"/>
+        <!-- Embossed border frame -->
+        <path d="M280 62 L280 306 L558 318 L558 48Z" fill="none" stroke="#c8a040" stroke-width="2" stroke-opacity=".7"/>
+        <path d="M292 72 L292 296 L546 308 L546 58Z" fill="none" stroke="#c8a040" stroke-width="1" stroke-opacity=".45"/>
+        <!-- Central medallion -->
+        <g transform="translate(420,185)">
+          <circle cx="0" cy="0" r="58" fill="none" stroke="#c8a040" stroke-width="1.5" stroke-opacity=".6"/>
+          <circle cx="0" cy="0" r="46" fill="none" stroke="#c8a040" stroke-width="1" stroke-opacity=".45"/>
+          <!-- Fleur de lis style ornament -->
+          <path d="M0,-36 C-8,-24 -12,-14 0,-8 C12,-14 8,-24 0,-36Z" fill="#c8a040" fill-opacity=".7"/>
+          <path d="M0,36 C-8,24 -12,14 0,8 C12,14 8,24 0,36Z" fill="#c8a040" fill-opacity=".7"/>
+          <path d="M-36,0 C-24,-8 -14,-12 -8,0 C-14,12 -24,8 -36,0Z" fill="#c8a040" fill-opacity=".7"/>
+          <path d="M36,0 C24,-8 14,-12 8,0 C14,12 24,8 36,0Z" fill="#c8a040" fill-opacity=".7"/>
+          <circle cx="0" cy="0" r="12" fill="none" stroke="#c8a040" stroke-width="1.5" stroke-opacity=".6"/>
+          <circle cx="0" cy="0" r="5" fill="#c8a040" fill-opacity=".6"/>
+        </g>
+        <!-- Corner ornaments -->
+        <path d="M294 64 L294 84 L314 64Z" fill="#c8a040" fill-opacity=".5"/>
+        <path d="M540 60 L540 80 L520 60Z" fill="#c8a040" fill-opacity=".5"/>
+        <path d="M294 294 L294 274 L314 294Z" fill="#c8a040" fill-opacity=".5"/>
+        <path d="M540 306 L540 286 L520 306Z" fill="#c8a040" fill-opacity=".5"/>
+        <!-- Title lines -->
+        <rect x="310" y="110" width="228" height="3" rx="1.5" fill="#c8a040" fill-opacity=".55"/>
+        <rect x="330" y="120" width="188" height="2" rx="1" fill="#c8a040" fill-opacity=".4"/>
+        <rect x="310" y="250" width="228" height="3" rx="1.5" fill="#c8a040" fill-opacity=".55"/>
+        <!-- Gold shimmer overlay -->
+        <path class="hb-g1-shim" d="M260 46 L580 32 L580 180 L260 190Z" fill="url(#hb-g1-light)" fill-opacity=".4"/>
+        <!-- Ribbon bookmark -->
+        <rect x="528" y="318" width="8" height="50" fill="#c82020"/>
+        <path d="M524 368 L532 380 L540 368Z" fill="#c82020"/>
+        <!-- Pages edge (right side) -->
+        <path d="M580 32 L620 28 L620 332 L580 332Z" fill="#f5ecd8"/>
+        <g stroke="#e8d8c0" stroke-width=".8" stroke-opacity=".6">
+          <line x1="580" y1="45" x2="620" y2="42"/><line x1="580" y1="58" x2="620" y2="55"/>
+          <line x1="580" y1="70" x2="620" y2="67"/><line x1="580" y1="83" x2="620" y2="80"/>
+          <line x1="580" y1="96" x2="620" y2="93"/>
+        </g>
+        <!-- Ambient light table surface -->
+        <rect x="0" y="320" width="900" height="40" fill="#180e06"/>
+        <ellipse cx="430" cy="335" rx="200" ry="12" fill="#c8a040" fill-opacity=".06"/>
+      </svg>
+      <svg style="display:block;width:100%;height:360px;border-radius:8px" viewBox="0 0 900 360" preserveAspectRatio="xMidYMid slice" aria-label="Hand-crafted book">
+        <defs>
+          <linearGradient id="hb-g2-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2a1e12"/><stop offset="100%" stop-color="#1a1208"/></linearGradient>
+          <linearGradient id="hb-g2-paper" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f5ecd8"/><stop offset="100%" stop-color="#e8d8c4"/></linearGradient>
+        </defs>
+        <style>
+          .hb-g2-mote{animation:hb-g2-float 8s ease-in-out infinite;opacity:0}
+          .hb-g2-mote:nth-child(2){animation-delay:2s}.hb-g2-mote:nth-child(3){animation-delay:4.5s}
+          @keyframes hb-g2-float{0%{transform:translateY(10px);opacity:0}20%{opacity:.6}80%{opacity:.4}100%{transform:translateY(-80px);opacity:0}}
+        </style>
+        <rect width="900" height="360" fill="url(#hb-g2-bg)"/>
+        <!-- Warm lamp light from upper left -->
+        <ellipse cx="150" cy="0" rx="300" ry="200" fill="#f0c060" fill-opacity=".08"/>
+        <!-- Table surface -->
+        <rect x="0" y="280" width="900" height="80" fill="#1a0e06"/>
+        <line x1="0" y1="280" x2="900" y2="280" stroke="#2a1a0e" stroke-width="1"/>
+        <!-- Stack of handmade paper books/journals -->
+        <!-- Bottom book - widest, tan leather -->
+        <rect x="180" y="240" width="540" height="42" rx="3" fill="#c8a060"/>
+        <rect x="180" y="240" width="540" height="42" rx="3" fill="none" stroke="#a08040" stroke-width="1.5"/>
+        <!-- Deckled edge texture on bottom book -->
+        <path d="M180 240 Q188 238 195 241 Q202 238 210 241 Q218 238 225 241 Q233 238 240 241 L720 241 Q727 238 734 241 Q742 238 749 241 L720 240 L180 240Z" fill="#d8b070" fill-opacity=".6"/>
+        <!-- Middle book - burgundy leather -->
+        <rect x="200" y="196" width="500" height="46" rx="3" fill="#7a2020"/>
+        <rect x="200" y="196" width="500" height="46" rx="3" fill="none" stroke="#5a1010" stroke-width="1.5"/>
+        <!-- Gold title lines on middle book -->
+        <rect x="240" y="210" width="180" height="3" rx="1.5" fill="#c8a040" fill-opacity=".7"/>
+        <rect x="240" y="220" width="140" height="2" rx="1" fill="#c8a040" fill-opacity=".5"/>
+        <!-- Spine stitching visible -->
+        <g stroke="#8a4020" stroke-width="1.5">
+          <line x1="215" y1="198" x2="215" y2="240"/>
+          <line x1="212" y1="204" x2="218" y2="204"/><line x1="212" y1="212" x2="218" y2="212"/>
+          <line x1="212" y1="220" x2="218" y2="220"/><line x1="212" y1="228" x2="218" y2="228"/>
+          <line x1="212" y1="236" x2="218" y2="236"/>
+        </g>
+        <!-- Top book - cream/ivory paper pages fanned slightly -->
+        <path d="M220 155 L680 155 L680 198 L220 198Z" fill="url(#hb-g2-paper)"/>
+        <!-- Page lines -->
+        <g stroke="#d8c8aa" stroke-width=".8">
+          <line x1="220" y1="162" x2="680" y2="162"/><line x1="220" y1="169" x2="680" y2="169"/>
+          <line x1="220" y1="176" x2="680" y2="176"/><line x1="220" y1="183" x2="680" y2="183"/>
+          <line x1="220" y1="190" x2="680" y2="190"/>
+        </g>
+        <!-- Top cover of uppermost book (open) -->
+        <path d="M220 120 L680 120 L680 157 L220 157Z" fill="#f0e8d0"/>
+        <!-- Handwritten-look ruled lines on open page -->
+        <g stroke="#d0b880" stroke-width="1" stroke-dasharray="3 4">
+          <line x1="240" y1="130" x2="480" y2="130"/><line x1="240" y1="137" x2="480" y2="137"/>
+          <line x1="240" y1="144" x2="480" y2="144"/>
+        </g>
+        <rect x="240" y="126" width="2" height="32" fill="#e8b080" fill-opacity=".5"/>
+        <!-- Craft tools on table -->
+        <!-- Awl -->
+        <line x1="740" y1="150" x2="780" y2="285" stroke="#8a6040" stroke-width="6" stroke-linecap="round"/>
+        <ellipse cx="740" cy="148" rx="8" ry="8" fill="#5a3820"/>
+        <line x1="780" y1="284" x2="785" y2="294" stroke="#c0c0c0" stroke-width="3" stroke-linecap="round"/>
+        <!-- Bone folder -->
+        <path d="M130 130 L175 280 L185 278 L140 128Z" fill="#e8d8b0"/>
+        <line x1="152" y1="205" x2="163" y2="200" stroke="#c8b890" stroke-width="1"/>
+        <!-- Thread spool -->
+        <ellipse cx="810" cy="265" rx="26" ry="10" fill="#8a4020"/>
+        <rect x="784" y="212" width="52" height="53" rx="5" fill="#6a3010"/>
+        <ellipse cx="810" cy="212" rx="26" ry="10" fill="#8a4020"/>
+        <ellipse cx="810" cy="238" rx="18" ry="6" fill="#c87040" fill-opacity=".7"/>
+        <!-- Floating dust motes -->
+        <circle class="hb-g2-mote" cx="400" cy="160" r="2" fill="#f0d080"/>
+        <circle class="hb-g2-mote" cx="520" cy="140" r="1.5" fill="#f0d080"/>
+        <circle class="hb-g2-mote" cx="330" cy="170" r="2" fill="#f0d080"/>
+      </svg>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div>
+      <div class="cta-addr">135 Henry St, New York, NY</div>
+      <h2>Bring the book, archive, or idea.</h2>
+      <p class="sub">Open Mon–Thu and Sunday. Shorter hours Friday. Call ahead for project discussion.</p>
+    </div>
+    <div class="cta-side">
+      <a class="btn btn-primary" href="tel:2129621977">(212) 962-1977</a>
+      <a class="btn btn-outline" href="#craft">View services</a>
+    </div>
+  </section>
+
+  <footer>
+    <strong>Henry Bookbinding Co</strong>
+    <span>135 Henry St, New York, NY &nbsp;·&nbsp; (212) 962-1977</span>
+    <span>Custom Binding · Restoration · Archive</span>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Black River Cattle Company | Northern NY</title>
+  <style>
+    :root{
+      --charcoal:#0e0e0c;--dark:#1a1a16;--field:#4a6828;--river:#1e5070;
+      --hay:#c8a030;--rust:#8a3a1a;--cream:#f8f2e0;--warm:#f0e8cc;
+      --muted:#7a6a50;--line:#d4c090;--ink:#1e1a0e;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:system-ui,'Inter',sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden}
+    a{color:inherit;text-decoration:none}
+    img{display:block;max-width:100%}
+
+    /* ── HEADER ── */
+    header{
+      position:sticky;top:0;z-index:20;
+      display:flex;align-items:center;justify-content:space-between;gap:24px;
+      padding:14px clamp(18px,5vw,72px);
+      background:rgba(248,242,224,.96);backdrop-filter:blur(16px);
+      border-bottom:1px solid rgba(74,104,40,.2);
+    }
+    .brand{display:flex;align-items:center;gap:12px;font-weight:900;font-size:1rem;letter-spacing:-.01em}
+    nav{display:flex;gap:24px;font-size:.88rem;color:var(--muted)}
+    nav a:hover{color:var(--field)}
+    .hdr-cta{background:var(--field);color:#fff;border-radius:6px;padding:10px 18px;font-weight:800;font-size:.88rem}
+
+    /* ── HERO ── */
+    .hero{
+      min-height:90vh;display:grid;grid-template-columns:1fr 1fr;
+      background:var(--charcoal);color:#fff;overflow:hidden;
+    }
+    .hero-copy{
+      padding:clamp(64px,9vw,120px) clamp(22px,5vw,72px);
+      display:flex;flex-direction:column;justify-content:center;position:relative;
+    }
+
+    /* Wide-open pasture landscape SVG background decoration */
+    .pasture-deco{
+      position:absolute;right:4%;bottom:6%;width:min(380px,48%);
+      opacity:.18;pointer-events:none;
+    }
+    /* Flowing river with animated dashes */
+    .river-flow{
+      stroke-dasharray:16 12;stroke-dashoffset:0;
+      animation:flow-along 5s linear infinite;
+    }
+    @keyframes flow-along{to{stroke-dashoffset:-112}}
+
+    /* Brand mark SVG - stamp animation */
+    .brand-mark{
+      position:absolute;left:5%;top:8%;pointer-events:none;
+      animation:brand-stamp .6s cubic-bezier(.36,.07,.19,.97) .5s both;
+    }
+    @keyframes brand-stamp{
+      0%{transform:scale(1.6) rotate(-8deg);opacity:0}
+      60%{transform:scale(.92) rotate(1deg);opacity:.22}
+      100%{transform:scale(1) rotate(0);opacity:.15}
+    }
+
+    .eyebrow{color:var(--hay);font-size:.72rem;font-weight:900;text-transform:uppercase;letter-spacing:.12em;margin-bottom:20px;display:flex;align-items:center;gap:10px}
+    .eyebrow::before{content:'';display:block;width:28px;height:2px;background:var(--hay);border-radius:2px}
+    h1{font-size:clamp(2.8rem,7vw,6rem);line-height:.91;font-weight:900;letter-spacing:-.04em;max-width:11ch}
+    h1 em{color:var(--hay);font-style:normal}
+    .hero-p{margin:22px 0 34px;max-width:540px;color:#d8c8a0;line-height:1.72;font-size:1.05rem}
+    .btns{display:flex;gap:14px;flex-wrap:wrap}
+    .btn{padding:15px 26px;border-radius:6px;font-weight:800;font-size:.93rem;display:inline-flex;align-items:center;gap:8px;transition:.2s}
+    .btn-hay{background:var(--hay);color:var(--charcoal);border:2px solid var(--hay)}
+    .btn-hay:hover{background:#e0b838}
+    .btn-ghost{border:2px solid rgba(255,255,255,.25);color:#fff}
+    .btn-ghost:hover{border-color:rgba(255,255,255,.5)}
+
+    .hero-photo{min-height:500px;position:relative;overflow:hidden}
+    .hero-photo img{width:100%;height:100%;object-fit:cover;opacity:.85}
+    .hero-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,14,12,.85),transparent 50%)}
+
+    /* Cattle silhouette at horizon */
+    .cattle-silhouette{
+      position:absolute;bottom:0;left:0;right:0;pointer-events:none;
+    }
+
+    /* ── PRODUCTS ── */
+    #products{padding:clamp(56px,8vw,100px) clamp(20px,5vw,72px);background:var(--warm)}
+    .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:44px;flex-wrap:wrap}
+    .sec-label{font-size:.72rem;font-weight:900;text-transform:uppercase;letter-spacing:.12em;color:var(--rust);margin-bottom:10px}
+    h2{font-size:clamp(2rem,5vw,3.2rem);font-weight:900;letter-spacing:-.03em;line-height:1.05}
+    .sub{color:var(--muted);line-height:1.65;max-width:400px;font-size:.95rem}
+    .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .cut-card{
+      background:#fff;border:1px solid var(--line);border-radius:10px;padding:30px 24px;
+      position:relative;overflow:hidden;transition:box-shadow .25s,transform .25s;
+    }
+    .cut-card:hover{box-shadow:0 8px 32px rgba(74,104,40,.12);transform:translateY(-4px)}
+    .cut-ico{width:48px;height:48px;color:var(--field);margin-bottom:20px}
+    .cut-card h3{font-size:1.05rem;font-weight:800;margin-bottom:10px}
+    .cut-card p{color:var(--muted);font-size:.9rem;line-height:1.65}
+    /* Brand mark style accent */
+    .cut-card::before{
+      content:'';position:absolute;top:0;left:0;right:0;height:4px;
+      background:linear-gradient(90deg,var(--field),var(--hay));
+    }
+
+    /* ── ORDER STEPS ── */
+    #order{
+      padding:clamp(56px,8vw,100px) clamp(20px,5vw,72px);
+      background:#fff;display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center;
+    }
+    .order-copy .sec-label{color:var(--field)}
+    .order-copy .sub{color:var(--muted);margin-top:14px;font-size:1rem;max-width:440px}
+    .steps{display:grid;gap:0}
+    .step{
+      display:grid;grid-template-columns:60px 1fr;gap:20px;
+      padding:22px 0;border-bottom:1px solid var(--line);align-items:start;
+    }
+    .step:last-child{border:none}
+    .step-n{
+      width:48px;height:48px;border-radius:10px;
+      background:var(--field);color:#fff;
+      display:grid;place-items:center;font-weight:900;font-size:1.1rem;flex-shrink:0;
+    }
+    .step h3{font-size:1rem;font-weight:800;margin-bottom:8px}
+    .step p{color:var(--muted);font-size:.9rem;line-height:1.62}
+
+    /* ── GALLERY ── */
+    #source{padding:clamp(56px,8vw,100px) clamp(20px,5vw,72px);background:var(--warm)}
+    .pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:44px}
+    .pair img{width:100%;height:360px;object-fit:cover;border-radius:10px}
+
+    /* ── CTA ── */
+    #contact{
+      padding:clamp(56px,8vw,100px) clamp(20px,5vw,72px);
+      background:var(--charcoal);color:#fff;
+      display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center;
+    }
+    .cta-addr{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:rgba(255,255,255,.45);margin-bottom:10px}
+    #contact .sub{color:#d8c8a0;margin-top:10px}
+    .cta-side{display:flex;flex-direction:column;gap:10px}
+    .btn-hay-sm{background:var(--hay);color:var(--charcoal);border:2px solid var(--hay);padding:14px 24px;border-radius:6px;font-weight:800;font-size:.92rem;text-align:center;white-space:nowrap}
+    .btn-ghost-sm{border:2px solid rgba(255,255,255,.25);color:#fff;padding:13px 24px;border-radius:6px;font-weight:700;font-size:.9rem;text-align:center}
+
+    /* ── FOOTER ── */
+    footer{background:#080806;color:#9a8860;padding:28px clamp(20px,5vw,72px);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;font-size:.86rem}
+    footer strong{color:var(--cream)}
+
+    @media(max-width:900px){
+      nav{display:none}
+      .hero,#order{grid-template-columns:1fr}
+      .hero-photo{min-height:340px}
+      .grid3,.pair{grid-template-columns:1fr 1fr}
+      #contact{grid-template-columns:1fr}
+      .pasture-deco,.brand-mark{display:none}
+    }
+    @media(max-width:560px){
+      .grid3,.pair{grid-template-columns:1fr}
+      .hdr-cta{display:none}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#">
+      <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="6" fill="#1a1a16"/>
+        <path fill="#4a6828" d="M7 14c4-6 18-8 22 0v8H7V14Z"/>
+        <path fill="#c8a030" d="M5 12 1 8h7zm22 0 4-4h-7z"/>
+        <path fill="#4a6828" d="M9 22h5v6H9zm9 0h5v6h-5z"/>
+      </svg>
+      Black River Cattle Co
+    </a>
+    <nav>
+      <a href="#products">Products</a>
+      <a href="#order">Order</a>
+      <a href="#source">From the Farm</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="hdr-cta" href="tel:3157786998">(315) 778-6998</a>
+  </header>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <!-- Brand mark stamp animation -->
+      <svg class="brand-mark" width="180" height="180" viewBox="0 0 180 180" aria-hidden="true">
+        <circle cx="90" cy="90" r="74" fill="none" stroke="#c8a030" stroke-width="5" stroke-dasharray="10 12"/>
+        <circle cx="90" cy="90" r="58" fill="none" stroke="#c8a030" stroke-width="2"/>
+        <text x="90" y="74" text-anchor="middle" font-size="13" font-family="system-ui" font-weight="900" fill="#c8a030" letter-spacing="2">BLACK RIVER</text>
+        <text x="90" y="96" text-anchor="middle" font-size="24" font-family="system-ui" font-weight="900" fill="#c8a030">BRCCO</text>
+        <text x="90" y="116" text-anchor="middle" font-size="10" font-family="system-ui" fill="#c8a030" letter-spacing="3">N. NEW YORK</text>
+      </svg>
+
+      <!-- Pasture landscape SVG background -->
+      <svg class="pasture-deco" viewBox="0 0 380 220" aria-hidden="true">
+        <!-- Hills -->
+        <path d="M0 140 Q80 80 160 120 S280 80 380 110 L380 220 L0 220Z" fill="#4a6828" opacity=".6"/>
+        <!-- River with flowing animation -->
+        <path class="river-flow" d="M20 180 C80 150 140 200 200 160 S300 140 360 170"
+          fill="none" stroke="#1e5070" stroke-width="7" stroke-linecap="round"/>
+        <!-- Cattle silhouettes -->
+        <g fill="#1a1a16">
+          <ellipse cx="80" cy="128" rx="20" ry="10"/>
+          <rect x="72" y="128" width="5" height="14" rx="2"/>
+          <rect x="83" y="128" width="5" height="14" rx="2"/>
+          <ellipse cx="72" cy="125" rx="12" ry="8"/>
+          <ellipse cx="180" cy="118" rx="22" ry="11"/>
+          <rect x="171" y="118" width="5" height="15" rx="2"/>
+          <rect x="182" y="118" width="5" height="15" rx="2"/>
+          <ellipse cx="170" cy="114" rx="13" ry="8"/>
+          <ellipse cx="300" cy="110" rx="18" ry="9"/>
+          <rect x="293" y="110" width="4" height="12" rx="2"/>
+          <rect x="302" y="110" width="4" height="12" rx="2"/>
+          <ellipse cx="292" cy="107" rx="10" ry="7"/>
+        </g>
+      </svg>
+
+      <div class="eyebrow">Northern NY · Beef &amp; Pork · Farm Direct</div>
+      <h1>Local meat, <em>clear path to order.</em></h1>
+      <p class="hero-p">Retail cuts, bulk beef, farm-direct pork, and a straightforward ordering process from a northern New York cattle operation that knows its customers by name.</p>
+      <div class="btns">
+        <a class="btn btn-hay" href="#products">View products</a>
+        <a class="btn btn-ghost" href="#contact">Place an inquiry</a>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <svg style="display:block;width:100%;height:100%;opacity:.85" viewBox="0 0 1400 1000" preserveAspectRatio="xMidYMid slice" aria-label="Cattle on pasture">
+        <defs>
+          <linearGradient id="brc-hero-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1a2e4a"/><stop offset="40%" stop-color="#4a7aa0"/><stop offset="70%" stop-color="#c87820"/><stop offset="100%" stop-color="#e8a840"/></linearGradient>
+          <linearGradient id="brc-hero-hills" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3a6020"/><stop offset="100%" stop-color="#2a4818"/></linearGradient>
+          <radialGradient id="brc-hero-sun" cx="22%" cy="65%" r="18%"><stop offset="0%" stop-color="#f0c040" stop-opacity=".7"/><stop offset="100%" stop-color="transparent"/></radialGradient>
+        </defs>
+        <style>
+          .brc-cloud{animation:brc-cd 30s linear infinite}
+          .brc-cloud:nth-child(2){animation-delay:-12s;animation-duration:38s}
+          @keyframes brc-cd{0%{transform:translateX(-250px)}100%{transform:translateX(1650px)}}
+          .brc-bird{animation:brc-bd 20s linear infinite}
+          .brc-bird:nth-child(2){animation-delay:-8s}
+          @keyframes brc-bd{0%{transform:translateX(-100px)}100%{transform:translateX(1500px)}}
+          .brc-grass{animation:brc-gw 4s ease-in-out infinite alternate;transform-origin:50% 100%}
+          .brc-grass:nth-child(2n){animation-delay:.5s;animation-duration:5s}
+          @keyframes brc-gw{0%{transform:rotate(-3deg)}100%{transform:rotate(3deg)}}
+        </style>
+        <!-- Dawn sky -->
+        <rect width="1400" height="1000" fill="url(#brc-hero-sky)"/>
+        <!-- Sun glow on horizon -->
+        <rect width="1400" height="1000" fill="url(#brc-hero-sun)"/>
+        <!-- Rising sun -->
+        <circle cx="300" cy="648" r="55" fill="#f0c040" fill-opacity=".75"/>
+        <circle cx="300" cy="648" r="36" fill="#f8d860" fill-opacity=".9"/>
+        <!-- Clouds -->
+        <g class="brc-cloud">
+          <ellipse cx="200" cy="180" rx="110" ry="40" fill="white" fill-opacity=".7"/>
+          <ellipse cx="270" cy="165" rx="80" ry="35" fill="white" fill-opacity=".7"/>
+          <ellipse cx="140" cy="188" rx="70" ry="30" fill="white" fill-opacity=".65"/>
+        </g>
+        <g class="brc-cloud">
+          <ellipse cx="900" cy="150" rx="90" ry="34" fill="white" fill-opacity=".6"/>
+          <ellipse cx="960" cy="138" rx="65" ry="28" fill="white" fill-opacity=".6"/>
+        </g>
+        <!-- Rolling hills background -->
+        <path d="M0 680 Q180 580 380 640 S660 580 900 620 S1150 570 1400 610 L1400 1000 L0 1000Z" fill="#2a4818"/>
+        <!-- Mid hills -->
+        <path d="M0 730 Q200 660 420 700 S680 650 900 690 S1200 648 1400 678 L1400 1000 L0 1000Z" fill="url(#brc-hero-hills)"/>
+        <!-- Foreground pasture -->
+        <path d="M0 800 Q300 760 600 780 S900 750 1200 775 S1350 768 1400 775 L1400 1000 L0 1000Z" fill="#3d6828"/>
+        <!-- Fence line -->
+        <line x1="0" y1="820" x2="1400" y2="820" stroke="#5a3a18" stroke-width="3"/>
+        <g fill="#5a3a18">
+          <rect x="80" y="800" width="10" height="38" rx="2"/><rect x="240" y="800" width="10" height="38" rx="2"/>
+          <rect x="400" y="800" width="10" height="38" rx="2"/><rect x="560" y="800" width="10" height="38" rx="2"/>
+          <rect x="720" y="800" width="10" height="38" rx="2"/><rect x="880" y="800" width="10" height="38" rx="2"/>
+          <rect x="1040" y="800" width="10" height="38" rx="2"/><rect x="1200" y="800" width="10" height="38" rx="2"/>
+          <rect x="1360" y="800" width="10" height="38" rx="2"/>
+        </g>
+        <line x1="0" y1="810" x2="1400" y2="810" stroke="#5a3a18" stroke-width="1.5" stroke-dasharray="0" stroke-opacity=".6"/>
+        <!-- Cattle silhouettes (large) -->
+        <g fill="#1a1a16">
+          <!-- Cow 1 - large, center left -->
+          <ellipse cx="320" cy="790" rx="75" ry="38"/>
+          <ellipse cx="260" cy="780" rx="42" ry="32"/>
+          <rect x="285" y="820" width="14" height="38" rx="4"/><rect x="310" y="822" width="14" height="38" rx="4"/>
+          <rect x="350" y="820" width="14" height="38" rx="4"/><rect x="375" y="822" width="14" height="38" rx="4"/>
+          <ellipse cx="232" cy="784" rx="28" ry="18"/>
+          <path d="M228 778 Q222 768 218 775" stroke="#1a1a16" stroke-width="6" stroke-linecap="round" fill="none"/>
+          <!-- Cow 2 - mid -->
+          <ellipse cx="680" cy="782" rx="68" ry="34"/>
+          <ellipse cx="622" cy="772" rx="38" ry="28"/>
+          <rect x="648" y="812" width="12" height="34" rx="4"/><rect x="670" y="814" width="12" height="34" rx="4"/>
+          <rect x="706" y="812" width="12" height="34" rx="4"/><rect x="728" y="814" width="12" height="34" rx="4"/>
+          <ellipse cx="596" cy="776" rx="25" ry="16"/>
+          <!-- Cow 3 - right, smaller (farther away) -->
+          <ellipse cx="1050" cy="770" rx="54" ry="27"/>
+          <ellipse cx="1002" cy="762" rx="30" ry="22"/>
+          <rect x="1022" y="795" width="10" height="28" rx="3"/><rect x="1040" y="796" width="10" height="28" rx="3"/>
+          <rect x="1065" y="795" width="10" height="28" rx="3"/><rect x="1082" y="796" width="10" height="28" rx="3"/>
+          <ellipse cx="978" cy="766" rx="20" ry="14"/>
+          <!-- Cow 4 - distant, smallest -->
+          <ellipse cx="1280" cy="750" rx="38" ry="19"/>
+          <ellipse cx="1246" cy="744" rx="22" ry="16"/>
+          <rect x="1258" y="768" width="8" height="22" rx="3"/><rect x="1272" y="769" width="8" height="22" rx="3"/>
+          <rect x="1292" y="768" width="8" height="22" rx="3"/><rect x="1306" y="769" width="8" height="22" rx="3"/>
+        </g>
+        <!-- Foreground grass blades -->
+        <g fill="#3a8030" opacity=".85">
+          <path class="brc-grass" d="M20 1000 Q17 950 22 900 Q27 950 25 1000Z"/>
+          <path class="brc-grass" d="M60 1000 Q57 955 62 908 Q67 955 65 1000Z"/>
+          <path class="brc-grass" d="M1340 1000 Q1337 952 1342 906 Q1347 952 1345 1000Z"/>
+          <path class="brc-grass" d="M1380 1000 Q1377 956 1382 910 Q1387 956 1385 1000Z"/>
+        </g>
+        <!-- Birds in distance -->
+        <g class="brc-bird" fill="none" stroke="#1a2a3a" stroke-width="2" stroke-linecap="round">
+          <path d="M0,0 Q8,-6 16,0"/><path d="M22,-2 Q30,-8 38,-2"/>
+        </g>
+        <g class="brc-bird" fill="none" stroke="#1a2a3a" stroke-width="1.5" stroke-linecap="round" transform="translate(0,40)">
+          <path d="M0,0 Q6,-4 12,0"/><path d="M16,-1 Q22,-5 28,-1"/>
+        </g>
+      </svg>
+      <!-- Cattle silhouette overlay at horizon line -->
+      <svg class="cattle-silhouette" viewBox="0 0 1400 80" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <path d="M0 80 Q200 40 400 60 S600 30 800 50 S1000 20 1200 45 S1380 55 1400 48 L1400 80Z" fill="rgba(14,14,12,.6)"/>
+      </svg>
+    </div>
+  </section>
+
+  <section id="products">
+    <div class="sec-head">
+      <div>
+        <div class="sec-label">Products</div>
+        <h2>Know what you are buying.</h2>
+      </div>
+      <p class="sub">Cuts, packaging, pickup options, and seasonal availability explained before you order — no confusion at the counter.</p>
+    </div>
+    <div class="grid3">
+      <article class="cut-card">
+        <svg class="cut-ico" viewBox="0 0 48 48" fill="none">
+          <path fill="currentColor" d="M9 30c0-10 10-19 23-17 9 2 9 14 2 21-8 8-25 7-25-4Z"/>
+        </svg>
+        <h3>Retail Cuts</h3>
+        <p>Premium steaks, roasts, ground beef, and rotating availability — bought by the cut or in small bundles.</p>
+      </article>
+      <article class="cut-card">
+        <svg class="cut-ico" viewBox="0 0 48 48" fill="none">
+          <path fill="currentColor" d="M8 19h32v17H8V19Zm6-8h20v6H14v-6Z"/>
+        </svg>
+        <h3>Bulk Beef</h3>
+        <p>Whole, half, and quarter orders with clear cut-sheet options, pricing, and freezer guidance included.</p>
+      </article>
+      <article class="cut-card">
+        <svg class="cut-ico" viewBox="0 0 48 48" fill="none">
+          <path fill="currentColor" d="M14 12h20l5 11-15 14L9 23l5-11Z"/>
+        </svg>
+        <h3>Pork &amp; Specials</h3>
+        <p>Seasonal pork, house sausage blends, custom cut requests, and packaged farm-direct meat orders.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="order">
+    <div class="order-copy">
+      <div class="sec-label">Ordering flow</div>
+      <h2>Make the farm easier to buy from.</h2>
+      <p class="sub">A clear three-step path handles quantity, preferred cuts, pickup timing, and delivery questions before the first call.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-n">1</div>
+        <div>
+          <h3>Choose your cuts</h3>
+          <p>Browse current inventory — retail cuts available now, bulk orders by seasonal schedule.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-n">2</div>
+        <div>
+          <h3>Confirm pickup or delivery</h3>
+          <p>Pickup points in the Watertown area, local delivery options, and packaging details confirmed upfront.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-n">3</div>
+        <div>
+          <h3>Stay stocked</h3>
+          <p>Leave your contact and get notified when new cuts, seasonal pork, or bulk availability opens up.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="source">
+    <div class="sec-head">
+      <div>
+        <div class="sec-label">From the farm</div>
+        <h2>Show the source.</h2>
+      </div>
+      <p class="sub">Pasture photos, packaging photos, and cut guides make local food feel trustworthy and worth the extra step.</p>
+    </div>
+    <div class="pair">
+      <svg style="display:block;width:100%;height:360px;border-radius:10px" viewBox="0 0 900 360" preserveAspectRatio="xMidYMid slice" aria-label="Fresh beef cuts - ribeye steak">
+        <defs>
+          <linearGradient id="brc-stk-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1a1208"/><stop offset="100%" stop-color="#0e0a04"/></linearGradient>
+          <linearGradient id="brc-stk-wood" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#3a2010"/><stop offset="40%" stop-color="#4a2c14"/><stop offset="100%" stop-color="#3a2010"/></linearGradient>
+          <radialGradient id="brc-stk-light" cx="40%" cy="30%" r="50%"><stop offset="0%" stop-color="#f0c070" stop-opacity=".3"/><stop offset="100%" stop-color="transparent"/></radialGradient>
+        </defs>
+        <style>
+          .brc-steam{animation:brc-stm 3s ease-out infinite;opacity:0}
+          .brc-steam:nth-child(2){animation-delay:1s;animation-duration:3.5s}
+          .brc-steam:nth-child(3){animation-delay:2s;animation-duration:2.8s}
+          @keyframes brc-stm{0%{transform:translateY(0) scaleX(1);opacity:0}20%{opacity:.5}80%{opacity:.25}100%{transform:translateY(-55px) scaleX(1.8);opacity:0}}
+          .brc-sizzle{animation:brc-szl 1.5s ease-in-out infinite}
+          @keyframes brc-szl{0%,100%{fill-opacity:.06}50%{fill-opacity:.14}}
+        </style>
+        <rect width="900" height="360" fill="url(#brc-stk-bg)"/>
+        <rect width="900" height="360" fill="url(#brc-stk-light)"/>
+        <!-- Cutting board -->
+        <rect x="120" y="140" width="660" height="170" rx="10" fill="url(#brc-stk-wood)"/>
+        <!-- Wood grain lines -->
+        <g stroke="#2a1808" stroke-width="1" stroke-opacity=".4">
+          <line x1="130" y1="155" x2="770" y2="152"/><line x1="130" y1="170" x2="770" y2="167"/>
+          <line x1="130" y1="188" x2="770" y2="185"/><line x1="130" y1="205" x2="770" y2="202"/>
+          <line x1="130" y1="222" x2="770" y2="220"/><line x1="130" y1="240" x2="770" y2="238"/>
+          <line x1="130" y1="258" x2="770" y2="256"/><line x1="130" y1="276" x2="770" y2="274"/>
+          <line x1="130" y1="293" x2="770" y2="291"/>
+        </g>
+        <!-- Board shadow -->
+        <rect x="120" y="305" width="660" height="8" rx="4" fill="#0e0804" fill-opacity=".5"/>
+        <!-- Ribeye steak (top view angled slightly) -->
+        <!-- Main steak silhouette -->
+        <path d="M260 175 Q280 155 360 148 Q440 142 520 150 Q600 158 640 170 Q670 182 665 220 Q658 258 630 275 Q590 292 510 295 Q430 298 360 290 Q280 280 252 260 Q230 240 235 210 Q238 190 260 175Z" fill="#8a2020"/>
+        <!-- Fat marbling streaks -->
+        <path d="M300 180 Q340 175 380 182 Q420 190 440 178" fill="none" stroke="#e8d0a8" stroke-width="3" stroke-opacity=".5" stroke-linecap="round"/>
+        <path d="M380 210 Q420 205 460 212 Q490 218 520 208" fill="none" stroke="#e8d0a8" stroke-width="2.5" stroke-opacity=".45" stroke-linecap="round"/>
+        <path d="M430 240 Q470 235 510 242" fill="none" stroke="#e8d0a8" stroke-width="2" stroke-opacity=".4" stroke-linecap="round"/>
+        <path d="M280 220 Q310 215 330 225" fill="none" stroke="#e8d0a8" stroke-width="2" stroke-opacity=".35" stroke-linecap="round"/>
+        <!-- Seared crust highlight -->
+        <path d="M260 175 Q280 155 360 148 Q440 142 520 150 Q600 158 640 170 Q655 177 660 190 Q630 165 520 158 Q420 150 320 158 Q270 163 255 185Z" fill="#5a1408" fill-opacity=".6"/>
+        <!-- Fat cap edge -->
+        <path d="M640 170 Q675 185 665 220 Q670 198 652 178Z" fill="#e8d0a8" fill-opacity=".55"/>
+        <path d="M260 175 Q242 192 238 212 Q236 200 248 182Z" fill="#e8d0a8" fill-opacity=".45"/>
+        <!-- Rib bone hint -->
+        <ellipse cx="355" cy="220" rx="18" ry="60" fill="#f0e0c0" fill-opacity=".25" transform="rotate(-5,355,220)"/>
+        <!-- Sizzle heat distortion overlay -->
+        <ellipse class="brc-sizzle" cx="450" cy="222" rx="200" ry="70" fill="#f07020"/>
+        <!-- Steam rising -->
+        <path class="brc-steam" d="M380 160 Q372 140 380 120 Q388 100 376 82" fill="none" stroke="rgba(255,240,220,.45)" stroke-width="6" stroke-linecap="round"/>
+        <path class="brc-steam" d="M450 148 Q442 128 450 108 Q458 88 446 70" fill="none" stroke="rgba(255,240,220,.4)" stroke-width="5" stroke-linecap="round"/>
+        <path class="brc-steam" d="M530 158 Q522 136 530 116 Q538 96 526 78" fill="none" stroke="rgba(255,240,220,.42)" stroke-width="5" stroke-linecap="round"/>
+        <!-- Herb sprigs (rosemary) -->
+        <g transform="translate(660,230)">
+          <line x1="0" y1="0" x2="-45" y2="-55" stroke="#3a6820" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="-10" y1="-10" x2="-22" y2="-8" stroke="#4a7828" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="-18" y1="-20" x2="-30" y2="-18" stroke="#4a7828" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="-26" y1="-30" x2="-38" y2="-28" stroke="#4a7828" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="-34" y1="-40" x2="-46" y2="-38" stroke="#4a7828" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="-10" y1="-10" x2="-2" y2="-8" stroke="#4a7828" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="-18" y1="-20" x2="-8" y2="-18" stroke="#4a7828" stroke-width="1.5" stroke-linecap="round"/>
+        </g>
+        <g transform="translate(680,250)">
+          <line x1="0" y1="0" x2="-35" y2="-42" stroke="#3a6820" stroke-width="2" stroke-linecap="round"/>
+          <line x1="-8" y1="-10" x2="-18" y2="-8" stroke="#4a7828" stroke-width="1" stroke-linecap="round"/>
+          <line x1="-16" y1="-22" x2="-26" y2="-20" stroke="#4a7828" stroke-width="1" stroke-linecap="round"/>
+          <line x1="-24" y1="-33" x2="-34" y2="-31" stroke="#4a7828" stroke-width="1" stroke-linecap="round"/>
+        </g>
+        <!-- Fleur de sel (salt crystals) -->
+        <g fill="white" fill-opacity=".6">
+          <rect x="590" y="192" width="4" height="4" rx="1" transform="rotate(15,592,194)"/>
+          <rect x="605" y="205" width="3" height="3" rx="1" transform="rotate(30,607,207)"/>
+          <rect x="618" y="195" width="4" height="4" rx="1" transform="rotate(45,620,197)"/>
+          <rect x="598" y="215" width="3" height="3" rx="1" transform="rotate(20,600,217)"/>
+        </g>
+        <!-- Knife handle (partially in frame) -->
+        <rect x="710" y="160" width="160" height="26" rx="8" fill="#2a1a0e"/>
+        <rect x="706" y="163" width="10" height="20" rx="2" fill="#6a6060"/>
+        <!-- Table surface under board -->
+        <rect x="0" y="316" width="900" height="44" fill="#0e0a04"/>
+        <!-- Grade stamp (prime) -->
+        <g transform="translate(755,228)">
+          <circle cx="0" cy="0" r="30" fill="none" stroke="#c8a040" stroke-width="2" stroke-opacity=".6"/>
+          <text x="0" y="-6" text-anchor="middle" fill="#c8a040" font-size="9" font-weight="900" font-family="system-ui,sans-serif" fill-opacity=".7">USDA</text>
+          <text x="0" y="8" text-anchor="middle" fill="#c8a040" font-size="9" font-weight="900" font-family="system-ui,sans-serif" fill-opacity=".7">PRIME</text>
+        </g>
+      </svg>
+      <svg style="display:block;width:100%;height:360px;border-radius:10px" viewBox="0 0 900 360" preserveAspectRatio="xMidYMid slice" aria-label="Cattle farm pasture landscape">
+        <defs>
+          <linearGradient id="brc-frm-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6ab0d8"/><stop offset="55%" stop-color="#a0cce0"/><stop offset="100%" stop-color="#c8e8f0"/></linearGradient>
+          <linearGradient id="brc-frm-hills" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a8830"/><stop offset="100%" stop-color="#3a6020"/></linearGradient>
+        </defs>
+        <style>
+          .brc-frm-cloud{animation:brc-frm-cd 22s linear infinite}
+          .brc-frm-cloud:nth-child(2){animation-delay:-9s;animation-duration:28s}
+          @keyframes brc-frm-cd{0%{transform:translateX(-200px)}100%{transform:translateX(1100px)}}
+          .brc-frm-blade{animation:brc-frm-sw 3.5s ease-in-out infinite alternate;transform-origin:50% 100%}
+          .brc-frm-blade:nth-child(2n){animation-delay:.4s}
+          @keyframes brc-frm-sw{0%{transform:rotate(-3deg)}100%{transform:rotate(3deg)}}
+        </style>
+        <!-- Sky -->
+        <rect width="900" height="360" fill="url(#brc-frm-sky)"/>
+        <!-- Clouds -->
+        <g class="brc-frm-cloud">
+          <ellipse cx="120" cy="55" rx="90" ry="32" fill="white" fill-opacity=".85"/>
+          <ellipse cx="185" cy="44" rx="65" ry="28" fill="white" fill-opacity=".85"/>
+          <ellipse cx="72" cy="62" rx="55" ry="22" fill="white" fill-opacity=".8"/>
+        </g>
+        <g class="brc-frm-cloud">
+          <ellipse cx="700" cy="40" rx="75" ry="28" fill="white" fill-opacity=".75"/>
+          <ellipse cx="760" cy="30" rx="55" ry="24" fill="white" fill-opacity=".75"/>
+        </g>
+        <!-- Hills background -->
+        <path d="M0 220 Q120 165 260 195 S480 160 660 190 S820 168 900 185 L900 360 L0 360Z" fill="#3a6020"/>
+        <!-- Mid ground -->
+        <path d="M0 255 Q180 215 380 240 S620 210 900 238 L900 360 L0 360Z" fill="url(#brc-frm-hills)"/>
+        <!-- Foreground pasture -->
+        <rect x="0" y="280" width="900" height="80" fill="#4a7828"/>
+        <!-- Pasture stripes -->
+        <rect x="0" y="280" width="900" height="14" fill="rgba(30,70,10,.2)"/>
+        <rect x="0" y="307" width="900" height="14" fill="rgba(30,70,10,.2)"/>
+        <rect x="0" y="334" width="900" height="14" fill="rgba(30,70,10,.2)"/>
+        <!-- Red barn -->
+        <rect x="580" y="190" width="180" height="120" fill="#8a1a1a"/>
+        <!-- Barn roof -->
+        <polygon points="565,195 670,140 795,195" fill="#6a1010"/>
+        <line x1="565" y1="195" x2="795" y2="195" stroke="#5a0e0e" stroke-width="3"/>
+        <!-- Barn doors (large sliding doors) -->
+        <rect x="622" y="240" width="55" height="70" fill="#5a1010"/>
+        <rect x="679" y="240" width="55" height="70" fill="#5a1010"/>
+        <line x1="649" y1="240" x2="649" y2="310" stroke="#6a1818" stroke-width="1.5"/>
+        <line x1="706" y1="240" x2="706" y2="310" stroke="#6a1818" stroke-width="1.5"/>
+        <!-- Barn windows -->
+        <rect x="588" y="210" width="30" height="24" rx="2" fill="#88aacc" fill-opacity=".4"/>
+        <rect x="740" y="210" width="30" height="24" rx="2" fill="#88aacc" fill-opacity=".4"/>
+        <!-- Barn weathervane -->
+        <line x1="670" y1="140" x2="670" y2="120" stroke="#5a1010" stroke-width="2"/>
+        <line x1="655" y1="122" x2="685" y2="122" stroke="#5a1010" stroke-width="1.5"/>
+        <!-- White silo -->
+        <rect x="490" y="185" width="68" height="125" rx="4" fill="#e8e4da"/>
+        <path d="M490 185 Q524 165 558 185Z" fill="#c8c4ba"/>
+        <rect x="508" y="200" width="32" height="8" rx="2" fill="#c8c0b0"/>
+        <rect x="508" y="220" width="32" height="8" rx="2" fill="#c8c0b0"/>
+        <!-- Fence in foreground -->
+        <line x1="0" y1="298" x2="900" y2="298" stroke="#5a3a18" stroke-width="2.5"/>
+        <line x1="0" y1="310" x2="900" y2="310" stroke="#5a3a18" stroke-width="1.5"/>
+        <g fill="#5a3a18">
+          <rect x="40" y="284" width="8" height="30" rx="2"/><rect x="160" y="284" width="8" height="30" rx="2"/>
+          <rect x="280" y="284" width="8" height="30" rx="2"/><rect x="400" y="284" width="8" height="30" rx="2"/>
+          <rect x="520" y="284" width="8" height="30" rx="2"/><rect x="640" y="284" width="8" height="30" rx="2"/>
+          <rect x="760" y="284" width="8" height="30" rx="2"/><rect x="880" y="284" width="8" height="30" rx="2"/>
+        </g>
+        <!-- Maple trees (Northern NY character) -->
+        <g fill="#3a6020">
+          <circle cx="120" cy="228" r="52"/>
+          <circle cx="95" cy="240" r="40"/>
+          <circle cx="148" cy="235" r="44"/>
+        </g>
+        <rect x="112" y="272" width="14" height="28" rx="3" fill="#5a3818"/>
+        <g fill="#3a6020">
+          <circle cx="800" cy="232" r="48"/>
+          <circle cx="778" cy="244" r="38"/>
+          <circle cx="828" cy="240" r="42"/>
+        </g>
+        <rect x="793" y="272" width="14" height="28" rx="3" fill="#5a3818"/>
+        <!-- Small cattle dots in distance -->
+        <ellipse cx="350" cy="265" rx="14" ry="7" fill="#1a1a16"/>
+        <ellipse cx="390" cy="260" rx="12" ry="6" fill="#1a1a16"/>
+        <ellipse cx="430" cy="267" rx="13" ry="6" fill="#1a1a16"/>
+        <!-- Grass blades foreground -->
+        <g fill="#4a8830">
+          <path class="brc-frm-blade" d="M20 360 Q18 335 22 310 Q26 335 24 360Z"/>
+          <path class="brc-frm-blade" d="M50 360 Q48 338 52 314 Q56 338 54 360Z"/>
+          <path class="brc-frm-blade" d="M850 360 Q848 336 852 312 Q856 336 854 360Z"/>
+          <path class="brc-frm-blade" d="M880 360 Q878 338 882 316 Q886 338 884 360Z"/>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div>
+      <div class="cta-addr">Watertown area, Northern New York</div>
+      <h2>Ask about the next available order.</h2>
+      <p class="sub">Tell us what you are looking for and we will confirm current availability, pricing, and pickup timing.</p>
+    </div>
+    <div class="cta-side">
+      <a class="btn-hay-sm" href="tel:3157786998">(315) 778-6998</a>
+      <a class="btn-ghost-sm" href="#products">Browse products</a>
+    </div>
+  </section>
+
+  <footer>
+    <strong>Black River Cattle Company</strong>
+    <span>Watertown area, Northern New York &nbsp;·&nbsp; (315) 778-6998</span>
+    <span>Beef · Pork · Farm Direct · Bulk Orders</span>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BIG Landscaping | Rochester, NY</title>
+  <style>
+    :root{
+      --leaf:#236e3e;--deep:#0f2a1a;--gold:#c8913a;--sky:#e4f4f7;
+      --earth:#6b4226;--cream:#f8f4eb;--mist:#eef7f1;--muted:#5a7060;--line:#ccdac4;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:system-ui,'Inter',sans-serif;background:var(--cream);color:#182e20;overflow-x:hidden}
+    a{color:inherit;text-decoration:none}
+    img{display:block;max-width:100%}
+
+    /* ── HEADER ── */
+    header{
+      position:sticky;top:0;z-index:20;
+      display:flex;align-items:center;justify-content:space-between;gap:24px;
+      padding:14px clamp(18px,5vw,72px);
+      background:rgba(248,244,235,.95);backdrop-filter:blur(16px);
+      border-bottom:1px solid rgba(35,110,62,.15);
+    }
+    .brand{display:flex;align-items:center;gap:12px;font-weight:900;font-size:1rem}
+    nav{display:flex;gap:24px;font-size:.88rem;color:var(--muted)}
+    nav a:hover{color:var(--leaf)}
+    .hdr-cta{background:var(--leaf);color:#fff;border-radius:6px;padding:10px 18px;font-weight:800;font-size:.88rem}
+
+    /* ── HERO ── */
+    .hero{
+      min-height:88vh;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;
+      background:linear-gradient(135deg,var(--sky) 0%,var(--cream) 100%);
+    }
+    .hero-copy{
+      padding:clamp(64px,9vw,120px) clamp(22px,5vw,72px);
+      display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;
+    }
+
+    /* Animated grass blades SVG in background */
+    .grass-bg{position:absolute;bottom:0;left:0;right:0;height:160px;pointer-events:none}
+    .blade{
+      transform-origin:bottom center;
+      animation:sway 3s ease-in-out infinite;
+    }
+    .blade:nth-child(even){animation-direction:alternate-reverse;animation-duration:3.6s}
+    .blade:nth-child(3n){animation-duration:4.2s;animation-delay:.3s}
+    .blade:nth-child(5n){animation-duration:2.8s;animation-delay:.6s}
+    @keyframes sway{
+      0%,100%{transform:rotate(-4deg)}
+      50%{transform:rotate(4deg)}
+    }
+
+    /* Growing vine SVG */
+    .vine-deco{position:absolute;right:5%;top:5%;width:200px;opacity:.12;pointer-events:none}
+    .vine-path{stroke-dasharray:900;stroke-dashoffset:900;animation:vine-grow 4s ease-out forwards}
+    @keyframes vine-grow{to{stroke-dashoffset:0}}
+
+    .eyebrow{color:var(--leaf);font-size:.72rem;font-weight:900;text-transform:uppercase;letter-spacing:.12em;margin-bottom:20px;display:flex;align-items:center;gap:10px}
+    .eyebrow::before{content:'';display:block;width:28px;height:2px;background:var(--leaf);border-radius:2px}
+    h1{font-size:clamp(2.6rem,6.5vw,5.5rem);line-height:.92;font-weight:900;letter-spacing:-.035em;max-width:11ch;color:#182e20}
+    h1 em{color:var(--leaf);font-style:normal}
+    .hero-p{margin:22px 0 34px;max-width:540px;color:var(--muted);line-height:1.72;font-size:1.03rem}
+    .btns{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{padding:14px 24px;border-radius:8px;font-weight:800;font-size:.92rem;display:inline-flex;align-items:center;gap:8px;transition:.2s}
+    .btn-primary{background:var(--leaf);color:#fff;border:2px solid var(--leaf)}
+    .btn-primary:hover{background:#1b5430}
+    .btn-outline{border:2px solid var(--leaf);color:var(--leaf)}
+    .btn-outline:hover{background:rgba(35,110,62,.06)}
+
+    .hero-visual{
+      min-height:500px;position:relative;overflow:hidden;
+      clip-path:ellipse(90% 86% at 58% 50%);
+    }
+    .hero-visual img{width:100%;height:100%;object-fit:cover}
+
+    /* ── SERVICES ── */
+    #services{padding:clamp(56px,8vw,100px) clamp(20px,5vw,72px);background:var(--mist)}
+    .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:44px;flex-wrap:wrap}
+    .sec-label{font-size:.72rem;font-weight:900;text-transform:uppercase;letter-spacing:.12em;color:var(--gold);margin-bottom:10px}
+    h2{font-size:clamp(2rem,5vw,3.2rem);font-weight:900;letter-spacing:-.03em;line-height:1.05;color:#182e20}
+    .sub{color:var(--muted);line-height:1.65;max-width:400px;font-size:.95rem}
+    .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .svc{
+      background:#fff;border:1px solid var(--line);border-radius:14px;padding:32px 26px;
+      position:relative;overflow:hidden;transition:box-shadow .25s,transform .25s;
+    }
+    .svc:hover{box-shadow:0 10px 40px rgba(35,110,62,.12);transform:translateY(-4px)}
+    .svc-ico{width:48px;height:48px;color:var(--leaf);margin-bottom:22px}
+    .svc h3{font-size:1.05rem;font-weight:800;margin-bottom:10px}
+    .svc p{color:var(--muted);font-size:.9rem;line-height:1.65}
+    .svc::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--leaf),var(--gold))}
+
+    /* ── SEASONS ── */
+    #seasons{
+      padding:clamp(56px,8vw,100px) clamp(20px,5vw,72px);
+      background:var(--deep);color:#fff;
+      display:grid;grid-template-columns:.95fr 1.05fr;gap:56px;align-items:center;
+    }
+    #seasons .sec-label{color:var(--gold)}
+    #seasons h2{color:#fff}
+    #seasons .sub{color:#9bc0a8;margin-top:14px;font-size:1rem;max-width:480px}
+    .season-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .season-card{
+      background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
+      border-radius:12px;padding:22px 18px;
+    }
+    .season-card b{display:block;color:var(--gold);font-size:.88rem;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+    .season-card p{color:#a8c8b0;font-size:.88rem;line-height:1.6}
+
+    /* ── GALLERY ── */
+    #work{padding:clamp(56px,8vw,100px) clamp(20px,5vw,72px);background:var(--cream)}
+    .gallery{display:grid;grid-template-columns:1.3fr .7fr;gap:14px;margin-top:44px}
+    .gallery img{width:100%;border-radius:12px;object-fit:cover}
+    .gallery img:first-child{height:400px}
+    .gallery img:last-child{height:400px}
+
+    /* ── CTA ── */
+    #contact{
+      padding:clamp(56px,8vw,100px) clamp(20px,5vw,72px);
+      background:var(--sky);
+      display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center;
+    }
+    .cta-addr{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin-bottom:10px}
+    #contact h2{color:#182e20}
+    #contact .sub{color:var(--muted);margin-top:10px}
+    .cta-side{display:flex;flex-direction:column;gap:10px;min-width:200px}
+
+    /* ── FOOTER ── */
+    footer{background:var(--deep);color:#7aab8a;padding:28px clamp(20px,5vw,72px);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;font-size:.86rem}
+    footer strong{color:#fff}
+
+    @media(max-width:900px){
+      nav{display:none}
+      .hero,.season-grid,#seasons{grid-template-columns:1fr}
+      .hero-visual{clip-path:none;min-height:340px}
+      .grid3{grid-template-columns:1fr 1fr}
+      #contact{grid-template-columns:1fr}
+      .gallery{grid-template-columns:1fr}
+    }
+    @media(max-width:560px){
+      .grid3{grid-template-columns:1fr}
+      .hdr-cta{display:none}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#">
+      <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="6" fill="#0f2a1a"/>
+        <path fill="#236e3e" d="M16 4c8 5 12 12 10 20-8 2-16-4-20-12 3-4 6-7 10-8Z"/>
+        <path fill="#c8913a" d="M8 26h18v4H8z"/>
+      </svg>
+      BIG Landscaping
+    </a>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#seasons">Seasonal</a>
+      <a href="#work">Work</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="hdr-cta" href="tel:5852165497">(585) 216-5497</a>
+  </header>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <!-- Growing vine decoration -->
+      <svg class="vine-deco" viewBox="0 0 200 280" aria-hidden="true">
+        <path class="vine-path" d="M100 270 C80 230 120 190 90 150 S60 90 100 60 S140 20 120 0" fill="none" stroke="#236e3e" stroke-width="7" stroke-linecap="round"/>
+        <path d="M94 175c-20-10-32-8-40 5 16 12 30 8 40-5Z" fill="#236e3e" opacity=".8"/>
+        <path d="M100 120c5-18 18-26 34-22-2 18-14 26-34 22Z" fill="#236e3e" opacity=".8"/>
+      </svg>
+
+      <!-- Animated grass blades -->
+      <svg class="grass-bg" viewBox="0 0 600 160" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <g fill="#236e3e" opacity=".18">
+          <path class="blade" d="M30 160 Q26 80 30 20 Q34 80 38 160Z"/>
+          <path class="blade" d="M65 160 Q60 90 66 30 Q72 90 74 160Z"/>
+          <path class="blade" d="M100 160 Q97 100 102 45 Q107 100 108 160Z"/>
+          <path class="blade" d="M140 160 Q136 85 141 25 Q146 85 150 160Z"/>
+          <path class="blade" d="M180 160 Q176 95 181 40 Q186 95 190 160Z"/>
+          <path class="blade" d="M220 160 Q216 88 222 28 Q228 88 232 160Z"/>
+          <path class="blade" d="M260 160 Q256 92 262 35 Q268 92 270 160Z"/>
+          <path class="blade" d="M300 160 Q296 80 302 20 Q308 80 310 160Z"/>
+          <path class="blade" d="M340 160 Q336 90 342 32 Q348 90 350 160Z"/>
+          <path class="blade" d="M380 160 Q376 86 382 28 Q388 86 392 160Z"/>
+          <path class="blade" d="M420 160 Q416 88 422 30 Q428 88 432 160Z"/>
+          <path class="blade" d="M460 160 Q456 92 462 36 Q468 92 472 160Z"/>
+          <path class="blade" d="M500 160 Q496 84 502 22 Q508 84 512 160Z"/>
+          <path class="blade" d="M540 160 Q536 90 542 34 Q548 90 552 160Z"/>
+          <path class="blade" d="M575 160 Q571 88 577 32 Q583 88 587 160Z"/>
+        </g>
+      </svg>
+
+      <div class="eyebrow">Rochester lawn care &amp; landscaping</div>
+      <h1>Outdoor spaces kept <em>sharp.</em></h1>
+      <p class="hero-p">Mowing, mulching, cleanups, hardscape support, and seasonal property care for Rochester homes that need a steady hand outside.</p>
+      <div class="btns">
+        <a class="btn btn-primary" href="#contact">Request a quote</a>
+        <a class="btn btn-outline" href="#services">Browse services</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <svg viewBox="0 0 700 500" preserveAspectRatio="xMidYMid slice" style="display:block;width:100%;height:100%" aria-label="Professional landscaped lawn">
+        <style>
+          .cloud-mv{animation:cloud-drift 18s linear infinite}
+          .cloud-mv:nth-child(2){animation-delay:-9s;animation-duration:22s}
+          @keyframes cloud-drift{0%{transform:translateX(-120px)}100%{transform:translateX(820px)}}
+          .bird{animation:bird-fly 12s ease-in-out infinite}
+          .bird:nth-child(2){animation-delay:3s;animation-duration:15s}
+          @keyframes bird-fly{0%{transform:translate(0,0)}50%{transform:translate(60px,-20px)}100%{transform:translate(120px,-5px);opacity:0}}
+          .blade-sw{animation:blade-sway 4s ease-in-out infinite alternate;transform-origin:bottom}
+          .blade-sw:nth-child(2n){animation-duration:3.5s;animation-direction:alternate-reverse}
+          @keyframes blade-sway{0%{transform:rotate(-4deg)}100%{transform:rotate(4deg)}}
+        </style>
+        <defs>
+          <linearGradient id="big-sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#7ec8e3"/><stop offset="60%" stop-color="#b8dff0"/><stop offset="100%" stop-color="#daeef8"/>
+          </linearGradient>
+          <linearGradient id="big-hill1" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#2d7a3a"/><stop offset="100%" stop-color="#1e5a28"/>
+          </linearGradient>
+          <linearGradient id="big-hill2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#3a9048"/><stop offset="100%" stop-color="#256832"/>
+          </linearGradient>
+          <linearGradient id="big-fore" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#4aaa58"/><stop offset="100%" stop-color="#2e7838"/>
+          </linearGradient>
+        </defs>
+        <!-- sky -->
+        <rect width="700" height="500" fill="url(#big-sky)"/>
+        <!-- sun -->
+        <circle cx="580" cy="80" r="42" fill="#fff7d0" opacity=".9"/>
+        <circle cx="580" cy="80" r="34" fill="#ffe070" opacity=".85"/>
+        <!-- clouds -->
+        <g class="cloud-mv" opacity=".85">
+          <ellipse cx="140" cy="95" rx="60" ry="22" fill="white"/>
+          <ellipse cx="175" cy="88" rx="44" ry="28" fill="white"/>
+          <ellipse cx="108" cy="98" rx="36" ry="18" fill="white"/>
+        </g>
+        <g class="cloud-mv" opacity=".75">
+          <ellipse cx="420" cy="70" rx="50" ry="18" fill="white"/>
+          <ellipse cx="455" cy="64" rx="36" ry="22" fill="white"/>
+        </g>
+        <!-- birds -->
+        <g class="bird" transform="translate(80,140)" opacity=".7">
+          <path d="M0 0 Q4,-5 8,0 Q12,-5 16,0" fill="none" stroke="#2a5a6a" stroke-width="2" stroke-linecap="round"/>
+        </g>
+        <g class="bird" transform="translate(120,120)" opacity=".6">
+          <path d="M0 0 Q3,-4 6,0 Q9,-4 12,0" fill="none" stroke="#2a5a6a" stroke-width="1.5" stroke-linecap="round"/>
+        </g>
+        <!-- background hill -->
+        <path d="M0 320 Q160 230 350 265 S560 210 700 248 L700 500 L0 500Z" fill="url(#big-hill1)"/>
+        <!-- mid hill -->
+        <path d="M0 370 Q200 300 400 335 S600 285 700 315 L700 500 L0 500Z" fill="url(#big-hill2)"/>
+        <!-- trees on hill -->
+        <g fill="#1a5028">
+          <path d="M80 320 L68 370 L92 370Z"/><path d="M80 340 L62 370 L98 370Z"/>
+          <rect x="76" y="370" width="8" height="20" fill="#3a2010"/>
+          <path d="M200 300 L188 352 L212 352Z"/><path d="M200 322 L182 352 L218 352Z"/>
+          <rect x="196" y="352" width="8" height="18" fill="#3a2010"/>
+          <path d="M560 270 L548 318 L572 318Z"/><path d="M560 290 L542 318 L578 318Z"/>
+          <rect x="556" y="318" width="8" height="22" fill="#3a2010"/>
+          <path d="M640 252 L626 305 L654 305Z"/><path d="M640 275 L620 305 L660 305Z"/>
+          <rect x="636" y="305" width="8" height="22" fill="#3a2010"/>
+        </g>
+        <!-- foreground lawn -->
+        <path d="M0 420 Q200 390 400 405 S600 375 700 395 L700 500 L0 500Z" fill="url(#big-fore)"/>
+        <!-- lawn stripe pattern -->
+        <g opacity=".2" stroke="#2e7838" stroke-width="8">
+          <line x1="0" y1="420" x2="700" y2="420"/>
+          <line x1="30" y1="435" x2="700" y2="435"/>
+          <line x1="0" y1="455" x2="700" y2="455"/>
+          <line x1="30" y1="475" x2="700" y2="475"/>
+        </g>
+        <!-- foreground grass blades -->
+        <g fill="#3a9048">
+          <path class="blade-sw" d="M0 500 Q-2 460 2 420 Q6 460 4 500Z"/>
+          <path class="blade-sw" d="M20 500 Q18 462 22 422 Q26 462 24 500Z"/>
+          <path class="blade-sw" d="M42 500 Q40 458 44 416 Q48 458 46 500Z"/>
+          <path class="blade-sw" d="M65 500 Q63 462 67 424 Q71 462 69 500Z"/>
+          <path class="blade-sw" d="M88 500 Q86 460 90 420 Q94 460 92 500Z"/>
+          <path class="blade-sw" d="M620 500 Q618 460 622 418 Q626 460 624 500Z"/>
+          <path class="blade-sw" d="M645 500 Q643 462 647 422 Q651 462 649 500Z"/>
+          <path class="blade-sw" d="M668 500 Q666 460 670 420 Q674 460 672 500Z"/>
+        </g>
+        <!-- flower accents -->
+        <g>
+          <circle cx="120" cy="425" r="6" fill="#f0c040"/><circle cx="120" cy="425" r="3" fill="#d09020"/>
+          <circle cx="300" cy="415" r="5" fill="#e87050"/><circle cx="300" cy="415" r="2.5" fill="#b84030"/>
+          <circle cx="480" cy="420" r="6" fill="#f0c040"/><circle cx="480" cy="420" r="3" fill="#d09020"/>
+          <circle cx="600" cy="410" r="5" fill="#e87050"/><circle cx="600" cy="410" r="2.5" fill="#b84030"/>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="sec-head">
+      <div>
+        <div class="sec-label">What we do</div>
+        <h2>Reliable property care.</h2>
+      </div>
+      <p class="sub">Designed so homeowners understand the service mix in seconds and can call with confidence.</p>
+    </div>
+    <div class="grid3">
+      <article class="svc">
+        <svg class="svc-ico" viewBox="0 0 48 48" fill="none">
+          <path fill="currentColor" d="M8 34c8-18 21-25 32-20-2 18-14 27-32 20Z"/>
+        </svg>
+        <h3>Lawn Mowing</h3>
+        <p>Recurring cuts, clean edges, trimming, and weekly curb appeal that neighbors notice.</p>
+      </article>
+      <article class="svc">
+        <svg class="svc-ico" viewBox="0 0 48 48" fill="none">
+          <path fill="currentColor" d="M10 34h28v8H10v-8Zm7-23h14l5 17H12l5-17Z"/>
+        </svg>
+        <h3>Mulch &amp; Beds</h3>
+        <p>Mulching, edging, bed refreshes, hedge trimming, and seasonal cleanup.</p>
+      </article>
+      <article class="svc">
+        <svg class="svc-ico" viewBox="0 0 48 48" fill="none">
+          <path fill="currentColor" d="M9 35h30v7H9v-7Zm3-8h9v6h-9v-6Zm15 0h9v6h-9v-6ZM18 19h12v6H18v-6Z"/>
+        </svg>
+        <h3>Hardscape Support</h3>
+        <p>Patio and stonework help, seasonal prep, and outdoor structural improvements.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="seasons">
+    <div>
+      <div class="sec-label">Seasonal programs</div>
+      <h2>From spring reset to fall closeout.</h2>
+      <p class="sub">Recurring care or one-time refreshes — scheduled before the busy season fills the calendar.</p>
+    </div>
+    <div class="season-grid">
+      <div class="season-card">
+        <b>Spring</b>
+        <p>Thatching, cleanup, mulch application, and first mow of the season.</p>
+      </div>
+      <div class="season-card">
+        <b>Summer</b>
+        <p>Mowing schedule, edging, bed maintenance, and irrigation check.</p>
+      </div>
+      <div class="season-card">
+        <b>Fall</b>
+        <p>Leaf removal, plant cutbacks, and final property prep before winter.</p>
+      </div>
+      <div class="season-card">
+        <b>Anytime</b>
+        <p>Storm debris cleanup and one-time property refresh services.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="sec-head">
+      <div>
+        <div class="sec-label">Our work</div>
+        <h2>See the work before you call.</h2>
+      </div>
+      <p class="sub">Fresh edges, clean beds, and healthy lawns help homeowners know what to expect.</p>
+    </div>
+    <div class="gallery">
+      <svg style="display:block;width:100%;height:400px;border-radius:12px" viewBox="0 0 1100 400" preserveAspectRatio="xMidYMid slice" aria-label="Front yard landscape">
+        <defs>
+          <linearGradient id="big-g1-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#87ceeb"/><stop offset="100%" stop-color="#c8e8f8"/></linearGradient>
+          <linearGradient id="big-g1-lawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4a9440"/><stop offset="100%" stop-color="#2e6828"/></linearGradient>
+        </defs>
+        <style>
+          .big-cl1{animation:big-cd 18s linear infinite}
+          .big-cl2{animation:big-cd 24s linear infinite;animation-delay:-6s}
+          @keyframes big-cd{0%{transform:translateX(-200px)}100%{transform:translateX(1300px)}}
+          .big-bl{animation:big-bsw 3s ease-in-out infinite alternate;transform-origin:50% 100%}
+          .big-bl:nth-child(2n){animation-duration:3.6s;animation-delay:.4s}
+          @keyframes big-bsw{0%{transform:rotate(-4deg)}100%{transform:rotate(4deg)}}
+        </style>
+        <!-- Sky -->
+        <rect width="1100" height="400" fill="url(#big-g1-sky)"/>
+        <!-- Clouds -->
+        <g class="big-cl1"><ellipse cx="100" cy="60" rx="70" ry="28" fill="white" fill-opacity=".85"/><ellipse cx="155" cy="52" rx="50" ry="22" fill="white" fill-opacity=".85"/><ellipse cx="55" cy="65" rx="45" ry="20" fill="white" fill-opacity=".8"/></g>
+        <g class="big-cl2"><ellipse cx="600" cy="45" rx="80" ry="28" fill="white" fill-opacity=".75"/><ellipse cx="660" cy="38" rx="55" ry="22" fill="white" fill-opacity=".75"/></g>
+        <!-- House facade -->
+        <rect x="260" y="100" width="580" height="210" fill="#e8dfd0"/>
+        <polygon points="200,105 550,30 900,105" fill="#8a4020"/>
+        <rect x="200" y="100" width="700" height="8" fill="#6a3010"/>
+        <!-- Windows -->
+        <rect x="300" y="130" width="80" height="80" rx="3" fill="#88aacc" fill-opacity=".7"/>
+        <line x1="340" y1="130" x2="340" y2="210" stroke="#ccc" stroke-width="1.5"/><line x1="300" y1="170" x2="380" y2="170" stroke="#ccc" stroke-width="1.5"/>
+        <rect x="720" y="130" width="80" height="80" rx="3" fill="#88aacc" fill-opacity=".7"/>
+        <line x1="760" y1="130" x2="760" y2="210" stroke="#ccc" stroke-width="1.5"/><line x1="720" y1="170" x2="800" y2="170" stroke="#ccc" stroke-width="1.5"/>
+        <!-- Front door -->
+        <rect x="500" y="170" width="100" height="140" rx="3" fill="#5a3010"/>
+        <circle cx="596" cy="242" r="5" fill="#c8a840"/>
+        <rect x="510" y="180" width="36" height="50" rx="2" fill="#88aacc" fill-opacity=".35"/>
+        <rect x="554" y="180" width="36" height="50" rx="2" fill="#88aacc" fill-opacity=".35"/>
+        <!-- Shutters -->
+        <rect x="288" y="128" width="14" height="84" rx="2" fill="#2d5020" fill-opacity=".7"/>
+        <rect x="378" y="128" width="14" height="84" rx="2" fill="#2d5020" fill-opacity=".7"/>
+        <rect x="708" y="128" width="14" height="84" rx="2" fill="#2d5020" fill-opacity=".7"/>
+        <rect x="798" y="128" width="14" height="84" rx="2" fill="#2d5020" fill-opacity=".7"/>
+        <!-- Foundation plantings -->
+        <ellipse cx="280" cy="318" rx="55" ry="35" fill="#2d6820"/>
+        <ellipse cx="365" cy="318" rx="42" ry="30" fill="#3a7828"/>
+        <ellipse cx="740" cy="318" rx="45" ry="32" fill="#2d6820"/>
+        <ellipse cx="820" cy="318" rx="52" ry="34" fill="#3a7828"/>
+        <!-- Manicured lawn -->
+        <rect x="0" y="305" width="1100" height="95" fill="url(#big-g1-lawn)"/>
+        <!-- Lawn stripes -->
+        <rect x="0" y="305" width="1100" height="16" fill="rgba(60,120,40,.25)"/>
+        <rect x="0" y="337" width="1100" height="16" fill="rgba(60,120,40,.25)"/>
+        <rect x="0" y="368" width="1100" height="16" fill="rgba(60,120,40,.25)"/>
+        <!-- Sidewalk -->
+        <path d="M460 310 L540 310 L560 400 L440 400Z" fill="#c8c0b0"/>
+        <line x1="500" y1="310" x2="500" y2="400" stroke="#b0a898" stroke-width="1"/>
+        <!-- Flower border -->
+        <rect x="0" y="298" width="1100" height="12" fill="#c47a3a"/>
+        <circle cx="80" cy="296" r="7" fill="#e85050"/><circle cx="140" cy="293" r="6" fill="#f0c840"/>
+        <circle cx="200" cy="296" r="7" fill="#e85050"/><circle cx="900" cy="295" r="7" fill="#f0c840"/>
+        <circle cx="960" cy="296" r="6" fill="#e85050"/><circle cx="1020" cy="294" r="7" fill="#9040c0"/>
+        <!-- Grass blades foreground -->
+        <g fill="#3a8830">
+          <path class="big-bl" d="M20 400 Q18 370 22 340 Q26 370 24 400Z"/>
+          <path class="big-bl" d="M55 400 Q53 372 57 345 Q61 372 59 400Z"/>
+          <path class="big-bl" d="M1060 400 Q1058 372 1062 342 Q1066 372 1064 400Z"/>
+          <path class="big-bl" d="M1030 400 Q1028 374 1032 344 Q1036 374 1034 400Z"/>
+        </g>
+      </svg>
+      <svg style="display:block;width:100%;height:400px;border-radius:12px" viewBox="0 0 900 400" preserveAspectRatio="xMidYMid slice" aria-label="Mulched garden bed">
+        <defs>
+          <radialGradient id="big-g2-bg" cx="50%" cy="50%" r="60%"><stop offset="0%" stop-color="#3a7428"/><stop offset="100%" stop-color="#1e4014"/></radialGradient>
+        </defs>
+        <style>
+          .big-bee{animation:big-bfly 8s ease-in-out infinite}
+          @keyframes big-bfly{0%{transform:translate(0,0)}25%{transform:translate(60px,-30px)}50%{transform:translate(120px,10px)}75%{transform:translate(60px,-20px)}100%{transform:translate(0,0)}}
+          .big-pt{animation:big-pettle 4s ease-in-out infinite alternate;transform-origin:center}
+          @keyframes big-pettle{0%{transform:scale(1)}100%{transform:scale(1.08)}}
+        </style>
+        <!-- Background soil/mulch -->
+        <rect width="900" height="400" fill="#3d2010"/>
+        <!-- Mulch texture -->
+        <g stroke="#5a3418" stroke-width="1.5" stroke-opacity=".5">
+          <line x1="0" y1="40" x2="120" y2="38"/><line x1="50" y1="80" x2="200" y2="75"/>
+          <line x1="680" y1="50" x2="820" y2="48"/><line x1="740" y1="90" x2="900" y2="85"/>
+          <line x1="300" y1="350" x2="500" y2="345"/><line x1="600" y1="370" x2="780" y2="365"/>
+          <line x1="100" y1="320" x2="280" y2="318"/>
+        </g>
+        <!-- Large hosta leaves (back) -->
+        <ellipse cx="200" cy="260" rx="75" ry="42" fill="#3a6820" transform="rotate(-20,200,260)"/>
+        <ellipse cx="240" cy="280" rx="70" ry="40" fill="#4a7830" transform="rotate(10,240,280)"/>
+        <line x1="200" y1="218" x2="200" y2="302" stroke="#2a5018" stroke-width="3"/>
+        <line x1="240" y1="240" x2="240" y2="320" stroke="#2a5018" stroke-width="3"/>
+        <!-- Colorful flowers - center -->
+        <!-- Red daisy cluster -->
+        <g class="big-pt" transform="translate(450,200)">
+          <circle cx="0" cy="-28" r="14" fill="#e83030"/><circle cx="20" cy="-18" r="14" fill="#e83030"/>
+          <circle cx="24" cy="4" r="14" fill="#cc2020"/><circle cx="8" cy="20" r="14" fill="#e83030"/>
+          <circle cx="-14" cy="16" r="14" fill="#cc2020"/><circle cx="-26" cy="-2" r="14" fill="#e83030"/>
+          <circle cx="-16" cy="-22" r="14" fill="#e83030"/>
+          <circle cx="0" cy="0" r="12" fill="#f0c030"/>
+          <line x1="0" y1="28" x2="0" y2="80" stroke="#3a6820" stroke-width="3"/>
+        </g>
+        <!-- Yellow sunflower -->
+        <g transform="translate(280,170)">
+          <circle cx="0" cy="-32" r="12" fill="#f0c030"/><circle cx="22" cy="-22" r="12" fill="#f0c030"/>
+          <circle cx="28" cy="2" r="12" fill="#f0c030"/><circle cx="12" cy="24" r="12" fill="#f0c030"/>
+          <circle cx="-14" cy="28" r="12" fill="#f0c030"/><circle cx="-30" cy="8" r="12" fill="#f0c030"/>
+          <circle cx="-28" cy="-16" r="12" fill="#f0c030"/><circle cx="-8" cy="-34" r="12" fill="#f0c030"/>
+          <circle cx="0" cy="0" r="16" fill="#5a3010"/>
+          <line x1="0" y1="30" x2="-10" y2="110" stroke="#3a6820" stroke-width="3"/>
+        </g>
+        <!-- Purple lavender -->
+        <g transform="translate(640,180)">
+          <rect x="-6" y="-70" width="12" height="70" rx="6" fill="#8030c0" fill-opacity=".8"/>
+          <rect x="-5" y="-100" width="10" height="40" rx="5" fill="#9040d0" fill-opacity=".9"/>
+          <rect x="-4" y="-125" width="8" height="30" rx="4" fill="#a050e0"/>
+          <line x1="0" y1="0" x2="-15" y2="80" stroke="#3a6820" stroke-width="2.5"/>
+          <line x1="0" y1="0" x2="15" y2="80" stroke="#3a6820" stroke-width="2.5"/>
+        </g>
+        <!-- Pink cosmos -->
+        <g transform="translate(160,200)">
+          <circle cx="0" cy="-22" r="10" fill="#e060a0"/><circle cx="15" cy="-15" r="10" fill="#e060a0"/>
+          <circle cx="18" cy="2" r="10" fill="#d04090"/><circle cx="5" cy="18" r="10" fill="#e060a0"/>
+          <circle cx="-12" cy="15" r="10" fill="#e060a0"/><circle cx="-20" cy="-4" r="10" fill="#d04090"/>
+          <circle cx="-10" cy="-20" r="10" fill="#e060a0"/>
+          <circle cx="0" cy="0" r="9" fill="#f0f040"/>
+          <line x1="0" y1="22" x2="5" y2="100" stroke="#3a6820" stroke-width="2.5"/>
+        </g>
+        <!-- Orange marigold -->
+        <g transform="translate(720,220)">
+          <circle cx="0" cy="-18" r="9" fill="#f07020"/><circle cx="13" cy="-12" r="9" fill="#f07020"/>
+          <circle cx="16" cy="4" r="9" fill="#e06010"/><circle cx="5" cy="16" r="9" fill="#f07020"/>
+          <circle cx="-10" cy="14" r="9" fill="#f07020"/><circle cx="-18" cy="2" r="9" fill="#e06010"/>
+          <circle cx="-12" cy="-14" r="9" fill="#f07020"/>
+          <circle cx="0" cy="0" r="8" fill="#f0c030"/>
+          <line x1="0" y1="20" x2="-5" y2="75" stroke="#3a6820" stroke-width="2.5"/>
+        </g>
+        <!-- Decorative stones border -->
+        <g fill="#8a8278">
+          <ellipse cx="0" cy="390" rx="30" ry="12"/><ellipse cx="60" cy="392" rx="28" ry="11"/>
+          <ellipse cx="130" cy="388" rx="35" ry="13"/><ellipse cx="200" cy="391" rx="28" ry="11"/>
+          <ellipse cx="780" cy="390" rx="30" ry="12"/><ellipse cx="840" cy="388" rx="32" ry="13"/><ellipse cx="900" cy="392" rx="28" ry="11"/>
+        </g>
+        <!-- Bee animation -->
+        <g class="big-bee" transform="translate(380,120)">
+          <ellipse cx="0" cy="0" rx="10" ry="7" fill="#f0c030"/>
+          <rect x="-8" y="-3" width="4" height="6" rx="1" fill="#2a2010"/>
+          <rect x="-2" y="-3" width="4" height="6" rx="1" fill="#2a2010"/>
+          <rect x="4" y="-3" width="4" height="6" rx="1" fill="#2a2010"/>
+          <ellipse cx="-3" cy="-8" rx="8" ry="5" fill="white" fill-opacity=".55" transform="rotate(-20,-3,-8)"/>
+          <ellipse cx="5" cy="-7" rx="8" ry="5" fill="white" fill-opacity=".55" transform="rotate(20,5,-7)"/>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div>
+      <div class="cta-addr">Rochester, NY</div>
+      <h2>Get the yard on the schedule.</h2>
+      <p class="sub">Call anytime for a quote. We serve Rochester and surrounding areas.</p>
+    </div>
+    <div class="cta-side">
+      <a class="btn btn-primary" href="tel:5852165497">(585) 216-5497</a>
+      <a class="btn btn-outline" href="#services">Browse services</a>
+    </div>
+  </section>
+
+  <footer>
+    <strong>BIG Landscaping</strong>
+    <span>Rochester, NY &nbsp;·&nbsp; (585) 216-5497</span>
+    <span>Mowing · Mulching · Seasonal Care</span>
+  </footer>
+</body>
+</html>

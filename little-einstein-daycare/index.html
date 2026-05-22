@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Little Einstein Daycare | Middle Village, NY</title>
+  <style>
+    :root{
+      --teal:#0f8080;--coral:#e8604e;--yellow:#f0c040;--purple:#7c44c8;
+      --soft:#f0f9f9;--light:#fff;--ink:#1e3040;--muted:#5c7080;--line:#cde8e8;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:system-ui,'Inter',sans-serif;background:var(--soft);color:var(--ink);overflow-x:hidden}
+    a{color:inherit;text-decoration:none}
+    img{display:block;max-width:100%}
+
+    /* ── HEADER ── */
+    header{
+      position:sticky;top:0;z-index:20;
+      display:flex;align-items:center;justify-content:space-between;gap:24px;
+      padding:14px clamp(18px,5vw,72px);
+      background:rgba(240,249,249,.96);backdrop-filter:blur(16px);
+      border-bottom:1px solid rgba(15,128,128,.15);
+    }
+    .brand{display:flex;align-items:center;gap:12px;font-weight:900;font-size:1rem}
+    nav{display:flex;gap:24px;font-size:.88rem;color:var(--muted)}
+    nav a:hover{color:var(--teal)}
+    .hdr-cta{background:var(--teal);color:#fff;border-radius:20px;padding:10px 20px;font-weight:800;font-size:.88rem}
+
+    /* ── HERO ── */
+    .hero{
+      min-height:88vh;display:grid;grid-template-columns:1fr 1fr;
+      overflow:hidden;background:#fff;align-items:stretch;
+    }
+    .hero-copy{
+      padding:clamp(64px,9vw,120px) clamp(22px,5vw,72px);
+      display:flex;flex-direction:column;justify-content:center;position:relative;
+    }
+
+    /* Floating bubbles background */
+    .bubbles{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+    .bubble{
+      position:absolute;border-radius:50%;opacity:.12;
+      animation:float-up linear infinite;
+    }
+    @keyframes float-up{
+      0%{transform:translateY(0) scale(1);opacity:.12}
+      100%{transform:translateY(-120%) scale(.8);opacity:0}
+    }
+
+    /* 3D CSS alphabet blocks */
+    .blocks-deco{position:absolute;right:5%;top:8%;pointer-events:none}
+    .block{
+      width:54px;height:54px;
+      position:absolute;
+      transform-style:preserve-3d;
+      animation:tumble 12s ease-in-out infinite;
+    }
+    @keyframes tumble{
+      0%,100%{transform:rotateX(-20deg) rotateY(0)}
+      25%{transform:rotateX(-20deg) rotateY(90deg)}
+      50%{transform:rotateX(-20deg) rotateY(180deg)}
+      75%{transform:rotateX(-20deg) rotateY(270deg)}
+    }
+    .face{position:absolute;width:54px;height:54px;border-radius:6px;display:grid;place-items:center;font-weight:900;font-size:24px;border:2px solid rgba(255,255,255,.4)}
+    .front{background:var(--teal);color:#fff;transform:translateZ(27px)}
+    .back{background:var(--coral);color:#fff;transform:rotateY(180deg) translateZ(27px)}
+    .right{background:var(--yellow);color:var(--ink);transform:rotateY(90deg) translateZ(27px)}
+    .left{background:var(--purple);color:#fff;transform:rotateY(-90deg) translateZ(27px)}
+    .top{background:#0a6060;color:#fff;transform:rotateX(90deg) translateZ(27px)}
+    .bottom{background:#c44a38;color:#fff;transform:rotateX(-90deg) translateZ(27px)}
+
+    .eyebrow{color:var(--coral);font-size:.72rem;font-weight:900;text-transform:uppercase;letter-spacing:.12em;margin-bottom:20px;display:flex;align-items:center;gap:10px}
+    .eyebrow::before{content:'★';font-size:.7rem;color:var(--yellow)}
+    h1{font-size:clamp(2.6rem,6.5vw,5.2rem);line-height:.94;font-weight:900;letter-spacing:-.03em;max-width:12ch}
+    h1 em{color:var(--teal);font-style:normal}
+    .hero-p{margin:22px 0 34px;max-width:540px;color:var(--muted);line-height:1.72;font-size:1.03rem}
+    .btns{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{padding:14px 24px;border-radius:24px;font-weight:800;font-size:.92rem;display:inline-flex;align-items:center;gap:8px;transition:.2s}
+    .btn-primary{background:var(--teal);color:#fff;border:2px solid var(--teal)}
+    .btn-primary:hover{background:#0a6060}
+    .btn-outline{border:2px solid var(--teal);color:var(--teal)}
+
+    .hero-photo{min-height:500px;position:relative;overflow:hidden}
+    .hero-photo img{width:100%;height:100%;object-fit:cover}
+    .hero-photo::after{
+      content:'';position:absolute;inset:auto 0 0 0;height:40%;
+      background:linear-gradient(135deg,var(--yellow),var(--coral));
+      clip-path:polygon(0 60%,100% 0,100% 100%,0 100%);opacity:.88;
+    }
+
+    /* ── PILLARS ── */
+    #care{padding:clamp(56px,8vw,100px) clamp(20px,5vw,72px);background:var(--soft)}
+    .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:44px;flex-wrap:wrap}
+    .sec-label{font-size:.72rem;font-weight:900;text-transform:uppercase;letter-spacing:.12em;color:var(--coral);margin-bottom:10px}
+    h2{font-size:clamp(2rem,5vw,3.2rem);font-weight:900;letter-spacing:-.03em;line-height:1.05}
+    .sub{color:var(--muted);line-height:1.65;max-width:420px;font-size:.95rem}
+    .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .pillar{
+      background:#fff;border:1px solid var(--line);border-radius:20px;padding:32px 26px;
+      position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s;
+    }
+    .pillar:hover{transform:translateY(-6px);box-shadow:0 12px 40px rgba(15,128,128,.12)}
+    .pillar-ico{width:52px;height:52px;margin-bottom:22px;border-radius:14px;display:grid;place-items:center}
+    .pillar-ico.teal{background:rgba(15,128,128,.1);color:var(--teal)}
+    .pillar-ico.coral{background:rgba(232,96,78,.1);color:var(--coral)}
+    .pillar-ico.yellow{background:rgba(240,192,64,.15);color:#a07000}
+    .pillar-ico svg{width:28px;height:28px}
+    .pillar h3{font-size:1.05rem;font-weight:800;margin-bottom:10px}
+    .pillar p{color:var(--muted);font-size:.9rem;line-height:1.65}
+    /* Corner squircle decoration */
+    .pillar::before{
+      content:'';position:absolute;right:-24px;top:-24px;
+      width:80px;height:80px;border-radius:50%;opacity:.15;
+    }
+    .pillar:nth-child(1)::before{background:var(--teal)}
+    .pillar:nth-child(2)::before{background:var(--coral)}
+    .pillar:nth-child(3)::before{background:var(--yellow)}
+
+    /* ── DAY RHYTHM ── */
+    #day{
+      padding:clamp(56px,8vw,100px) clamp(20px,5vw,72px);
+      background:var(--ink);color:#fff;
+      display:grid;grid-template-columns:.95fr 1.05fr;gap:56px;align-items:center;
+    }
+    #day .sec-label{color:var(--yellow)}
+    #day h2{color:#fff}
+    #day .sub{color:#a0b8c0;margin-top:14px;font-size:1rem;max-width:480px}
+    .schedule{display:grid;gap:0}
+    .sched-row{
+      display:grid;grid-template-columns:110px 1fr;gap:20px;
+      padding:18px 0;border-bottom:1px solid rgba(255,255,255,.1);
+      align-items:center;
+    }
+    .sched-row:last-child{border:none}
+    .sched-row b{color:var(--yellow);font-size:.85rem;text-transform:uppercase;letter-spacing:.06em}
+    .sched-row p{color:#cde0e8;font-size:.92rem;line-height:1.6}
+    /* Colorful timeline dot */
+    .sched-row b::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:middle}
+    .sched-row:nth-child(1) b::before{background:var(--teal)}
+    .sched-row:nth-child(2) b::before{background:var(--yellow)}
+    .sched-row:nth-child(3) b::before{background:var(--coral)}
+
+    /* ── CTA ── */
+    #contact{
+      padding:clamp(56px,8vw,100px) clamp(20px,5vw,72px);
+      background:#fff;
+      display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center;
+      border-top:4px solid;border-image:linear-gradient(90deg,var(--teal),var(--coral),var(--yellow)) 1;
+    }
+    .cta-addr{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin-bottom:10px}
+    #contact .sub{color:var(--muted);margin-top:10px}
+    .cta-side{display:flex;flex-direction:column;gap:10px}
+
+    /* ── FOOTER ── */
+    footer{background:var(--ink);color:#7a98a8;padding:28px clamp(20px,5vw,72px);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;font-size:.86rem}
+    footer strong{color:#fff}
+
+    @media(max-width:900px){
+      nav{display:none}
+      .hero,#day{grid-template-columns:1fr}
+      .hero-photo{min-height:320px}
+      .grid3{grid-template-columns:1fr 1fr}
+      #contact{grid-template-columns:1fr}
+      .blocks-deco{display:none}
+    }
+    @media(max-width:560px){
+      .grid3{grid-template-columns:1fr}
+      .hdr-cta{display:none}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+        <rect x="2" y="2" width="13" height="13" rx="4" fill="#0f8080"/>
+        <rect x="19" y="2" width="13" height="13" rx="4" fill="#e8604e"/>
+        <rect x="10" y="19" width="14" height="13" rx="4" fill="#f0c040"/>
+      </svg>
+      Little Einstein Daycare
+    </a>
+    <nav>
+      <a href="#care">Care</a>
+      <a href="#day">Daily Rhythm</a>
+      <a href="#contact">Visit</a>
+    </nav>
+    <a class="hdr-cta" href="tel:7184171024">(718) 417-1024</a>
+  </header>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <!-- Floating bubbles -->
+      <div class="bubbles" aria-hidden="true">
+        <div class="bubble" style="width:40px;height:40px;background:#0f8080;left:12%;bottom:10%;animation-duration:8s;animation-delay:0s"></div>
+        <div class="bubble" style="width:28px;height:28px;background:#e8604e;left:28%;bottom:20%;animation-duration:10s;animation-delay:2s"></div>
+        <div class="bubble" style="width:56px;height:56px;background:#f0c040;left:60%;bottom:5%;animation-duration:12s;animation-delay:1s"></div>
+        <div class="bubble" style="width:22px;height:22px;background:#7c44c8;left:45%;bottom:30%;animation-duration:9s;animation-delay:3s"></div>
+        <div class="bubble" style="width:36px;height:36px;background:#0f8080;left:75%;bottom:15%;animation-duration:11s;animation-delay:1.5s"></div>
+      </div>
+
+      <!-- Animated 3D block decoration -->
+      <div class="blocks-deco" aria-hidden="true" style="perspective:200px">
+        <div class="block" style="position:relative;animation-duration:14s">
+          <div class="face front">A</div>
+          <div class="face back">B</div>
+          <div class="face right">C</div>
+          <div class="face left">D</div>
+          <div class="face top">E</div>
+          <div class="face bottom">F</div>
+        </div>
+      </div>
+
+      <div class="eyebrow">Middle Village childcare · Queens, NY</div>
+      <h1>A calm place to <em>learn &amp; grow.</em></h1>
+      <p class="hero-p">A warm, parent-focused daycare for young children built around safety, early learning, daily rhythm, and a reassuring first visit from a team you can trust.</p>
+      <div class="btns">
+        <a class="btn btn-primary" href="#contact">Ask about openings</a>
+        <a class="btn btn-outline" href="#care">Explore care</a>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <svg viewBox="0 0 700 500" preserveAspectRatio="xMidYMid slice" style="display:block;width:100%;height:100%" aria-label="Bright daycare classroom">
+        <style>
+          .bounce{animation:letter-bounce 3s ease-in-out infinite}
+          .bounce:nth-child(2){animation-delay:.2s}.bounce:nth-child(3){animation-delay:.4s}
+          .bounce:nth-child(4){animation-delay:.6s}.bounce:nth-child(5){animation-delay:.8s}
+          @keyframes letter-bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+          .sun-ray{animation:ray-spin 20s linear infinite;transform-origin:50px 50px}
+          @keyframes ray-spin{to{transform:rotate(360deg)}}
+        </style>
+        <defs>
+          <linearGradient id="le-bg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#e8f8f8"/><stop offset="100%" stop-color="#f0fdfd"/>
+          </linearGradient>
+        </defs>
+        <!-- room background -->
+        <rect width="700" height="500" fill="url(#le-bg)"/>
+        <!-- back wall -->
+        <rect y="0" width="700" height="320" fill="#e4f6f6"/>
+        <!-- wall decoration panels -->
+        <rect x="0" y="0" width="700" height="12" fill="#0f8080"/>
+        <!-- floor -->
+        <rect y="320" width="700" height="180" fill="#f8e8c8"/>
+        <line x1="0" y1="320" x2="700" y2="320" stroke="#d0b888" stroke-width="3"/>
+        <!-- floor tiles -->
+        <g stroke="#e0c898" stroke-width="1" opacity=".6">
+          <line x1="0" y1="370" x2="700" y2="370"/><line x1="0" y1="420" x2="700" y2="420"/>
+          <line x1="0" y1="470" x2="700" y2="470"/>
+          <line x1="70" y1="320" x2="70" y2="500"/><line x1="140" y1="320" x2="140" y2="500"/>
+          <line x1="210" y1="320" x2="210" y2="500"/><line x1="280" y1="320" x2="280" y2="500"/>
+          <line x1="350" y1="320" x2="350" y2="500"/><line x1="420" y1="320" x2="420" y2="500"/>
+          <line x1="490" y1="320" x2="490" y2="500"/><line x1="560" y1="320" x2="560" y2="500"/>
+          <line x1="630" y1="320" x2="630" y2="500"/>
+        </g>
+        <!-- sun decoration on wall -->
+        <g transform="translate(560,80)">
+          <g class="sun-ray">
+            <g fill="none" stroke="#f0c040" stroke-width="3" stroke-linecap="round">
+              <line x1="50" y1="10" x2="50" y2="-2"/><line x1="50" y1="90" x2="50" y2="102"/>
+              <line x1="10" y1="50" x2="-2" y2="50"/><line x1="90" y1="50" x2="102" y2="50"/>
+              <line x1="21" y1="21" x2="13" y2="13"/><line x1="79" y1="79" x2="87" y2="87"/>
+              <line x1="79" y1="21" x2="87" y2="13"/><line x1="21" y1="79" x2="13" y2="87"/>
+            </g>
+          </g>
+          <circle cx="50" cy="50" r="30" fill="#f0c040"/>
+          <circle cx="50" cy="50" r="22" fill="#f8d060"/>
+          <circle cx="44" cy="44" r="4" fill="#d09018"/>
+          <circle cx="58" cy="44" r="4" fill="#d09018"/>
+          <path d="M42 56 Q50 64 58 56" fill="none" stroke="#d09018" stroke-width="2.5" stroke-linecap="round"/>
+        </g>
+        <!-- ABC banner on wall -->
+        <g>
+          <line x1="100" y1="20" x2="500" y2="20" stroke="#ccc" stroke-width="1" stroke-dasharray="8 8"/>
+          <g class="bounce">
+            <rect x="100" y="18" width="48" height="48" rx="8" fill="#0f8080"/>
+            <text x="124" y="52" text-anchor="middle" font-size="28" font-weight="900" fill="white" font-family="system-ui">A</text>
+          </g>
+          <g class="bounce">
+            <rect x="162" y="18" width="48" height="48" rx="8" fill="#e8604e"/>
+            <text x="186" y="52" text-anchor="middle" font-size="28" font-weight="900" fill="white" font-family="system-ui">B</text>
+          </g>
+          <g class="bounce">
+            <rect x="224" y="18" width="48" height="48" rx="8" fill="#f0c040"/>
+            <text x="248" y="52" text-anchor="middle" font-size="28" font-weight="900" fill="#253044" font-family="system-ui">C</text>
+          </g>
+          <g class="bounce">
+            <rect x="286" y="18" width="48" height="48" rx="8" fill="#7c44c8"/>
+            <text x="310" y="52" text-anchor="middle" font-size="28" font-weight="900" fill="white" font-family="system-ui">D</text>
+          </g>
+          <g class="bounce">
+            <rect x="348" y="18" width="48" height="48" rx="8" fill="#0f8080"/>
+            <text x="372" y="52" text-anchor="middle" font-size="28" font-weight="900" fill="white" font-family="system-ui">E</text>
+          </g>
+          <g class="bounce">
+            <rect x="410" y="18" width="48" height="48" rx="8" fill="#e8604e"/>
+            <text x="434" y="52" text-anchor="middle" font-size="28" font-weight="900" fill="white" font-family="system-ui">F</text>
+          </g>
+        </g>
+        <!-- child-sized table 1 -->
+        <rect x="80" y="290" width="180" height="10" rx="3" fill="#d0a870"/>
+        <rect x="100" y="300" width="12" height="60" rx="3" fill="#c09060"/>
+        <rect x="232" y="300" width="12" height="60" rx="3" fill="#c09060"/>
+        <!-- small chairs -->
+        <g fill="#e8b870">
+          <rect x="90" y="340" width="50" height="6" rx="3"/>
+          <rect x="96" y="346" width="10" height="40" rx="2"/>
+          <rect x="128" y="346" width="10" height="40" rx="2"/>
+          <rect x="96" y="346" width="42" height="28" rx="3"/>
+        </g>
+        <g fill="#f0c840">
+          <rect x="165" y="340" width="50" height="6" rx="3"/>
+          <rect x="171" y="346" width="10" height="40" rx="2"/>
+          <rect x="203" y="346" width="10" height="40" rx="2"/>
+          <rect x="171" y="346" width="42" height="28" rx="3"/>
+        </g>
+        <!-- colorful blocks on table -->
+        <rect x="115" y="268" width="26" height="26" rx="4" fill="#0f8080"/>
+        <rect x="148" y="272" width="22" height="22" rx="4" fill="#e8604e"/>
+        <rect x="180" y="270" width="24" height="24" rx="4" fill="#f0c040"/>
+        <!-- child-sized table 2 -->
+        <rect x="420" y="290" width="200" height="10" rx="3" fill="#d0a870"/>
+        <rect x="438" y="300" width="12" height="60" rx="3" fill="#c09060"/>
+        <rect x="592" y="300" width="12" height="60" rx="3" fill="#c09060"/>
+        <!-- crayon box -->
+        <rect x="460" y="264" width="80" height="28" rx="6" fill="#e87050"/>
+        <g fill="#fff" font-size="9" font-family="system-ui">
+          <rect x="468" y="268" width="10" height="18" rx="2" fill="#f0c040"/>
+          <rect x="482" y="268" width="10" height="18" rx="2" fill="#0f8080"/>
+          <rect x="496" y="268" width="10" height="18" rx="2" fill="#7c44c8"/>
+          <rect x="510" y="268" width="10" height="18" rx="2" fill="#4aaa58"/>
+          <rect x="524" y="268" width="10" height="18" rx="2" fill="#e87050"/>
+        </g>
+        <!-- bookshelf on right wall -->
+        <rect x="620" y="100" width="80" height="200" fill="#c09060" opacity=".8"/>
+        <rect x="620" y="100" width="80" height="6" rx="2" fill="#a07040"/>
+        <rect x="620" y="164" width="80" height="6" rx="2" fill="#a07040"/>
+        <rect x="620" y="228" width="80" height="6" rx="2" fill="#a07040"/>
+        <!-- books on shelf -->
+        <g transform="translate(624, 108)">
+          <rect width="12" height="52" rx="2" fill="#0f8080"/>
+          <rect x="14" width="16" height="52" rx="2" fill="#e8604e"/>
+          <rect x="32" width="12" height="52" rx="2" fill="#f0c040"/>
+          <rect x="46" width="18" height="52" rx="2" fill="#7c44c8"/>
+          <rect x="2" y="68" width="14" height="52" rx="2" fill="#e87050"/>
+          <rect x="18" y="68" width="12" height="52" rx="2" fill="#0f8080"/>
+          <rect x="32" y="68" width="16" height="52" rx="2" fill="#4aaa58"/>
+        </g>
+        <!-- window -->
+        <rect x="20" y="100" width="120" height="160" rx="6" fill="#b8e8f0" opacity=".8"/>
+        <rect x="20" y="100" width="120" height="160" rx="6" fill="none" stroke="#d0b880" stroke-width="6"/>
+        <line x1="80" y1="100" x2="80" y2="260" stroke="#d0b880" stroke-width="4"/>
+        <line x1="20" y1="180" x2="140" y2="180" stroke="#d0b880" stroke-width="4"/>
+        <!-- sunshine through window -->
+        <rect x="20" y="100" width="120" height="160" rx="6" fill="rgba(255,240,180,.2)"/>
+      </svg>
+    </div>
+  </section>
+
+  <section id="care">
+    <div class="sec-head">
+      <div>
+        <div class="sec-label">Our approach</div>
+        <h2>Parents need clarity first.</h2>
+      </div>
+      <p class="sub">Safety, care, and early learning questions answered before the first tour — so the visit is relaxed.</p>
+    </div>
+    <div class="grid3">
+      <article class="pillar">
+        <div class="pillar-ico teal">
+          <svg viewBox="0 0 48 48" fill="none">
+            <path fill="currentColor" d="M24 5 9 12v11c0 10 6 17 15 20 9-3 15-10 15-20V12L24 5Z"/>
+          </svg>
+        </div>
+        <h3>Safe Routines</h3>
+        <p>Daily rhythms, parent communication updates, and a secure, home-like environment children feel comfortable in.</p>
+      </article>
+      <article class="pillar">
+        <div class="pillar-ico coral">
+          <svg viewBox="0 0 48 48" fill="none">
+            <path fill="currentColor" d="M10 10h28v25H16l-6 6V10Zm8 8v4h12v-4H18Zm0 8v4h17v-4H18Z"/>
+          </svg>
+        </div>
+        <h3>Learning Moments</h3>
+        <p>Play-based early literacy, movement, music, creativity, and social development built into every day.</p>
+      </article>
+      <article class="pillar">
+        <div class="pillar-ico yellow">
+          <svg viewBox="0 0 48 48" fill="none">
+            <path fill="currentColor" d="M24 8c8 0 14 6 14 14 0 9-6 18-14 18S10 31 10 22s6-14 14-14Zm0 6a8 8 0 1 0 0 16 8 8 0 0 0 0-16Z"/>
+          </svg>
+        </div>
+        <h3>Family Trust</h3>
+        <p>Tour requests, enrollment steps, and parent FAQs answered in one clear path — no guessing about next steps.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="day">
+    <div>
+      <div class="sec-label">Daily rhythm</div>
+      <h2>A schedule that reassures.</h2>
+      <p class="sub">Predictable routines help children feel settled and give parents peace of mind about how the day unfolds.</p>
+    </div>
+    <div class="schedule">
+      <div class="sched-row">
+        <b>Morning</b>
+        <p>Arrival, welcome routine, breakfast, and free choice play to ease into the day.</p>
+      </div>
+      <div class="sched-row">
+        <b>Midday</b>
+        <p>Circle time, outdoor movement, creative activities, and lunch together.</p>
+      </div>
+      <div class="sched-row">
+        <b>Afternoon</b>
+        <p>Rest time, sensory play, storytime, and pickup with a daily update for families.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div>
+      <div class="cta-addr">62-32 65th St, Middle Village, NY</div>
+      <h2>Start with a visit.</h2>
+      <p class="sub">Call to ask about current openings, tour availability, and what to expect on your first drop-off day.</p>
+    </div>
+    <div class="cta-side">
+      <a class="btn btn-primary" href="tel:7184171024">(718) 417-1024</a>
+      <a class="btn btn-outline" href="#care">Learn more</a>
+    </div>
+  </section>
+
+  <footer>
+    <strong>Little Einstein Daycare</strong>
+    <span>62-32 65th St, Middle Village, NY &nbsp;·&nbsp; (718) 417-1024</span>
+    <span>Safe · Nurturing · Early Learning</span>
+  </footer>
+</body>
+</html>
